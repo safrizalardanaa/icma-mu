@@ -1,0 +1,918 @@
+\documentclass[times]{iapress}
+
+\usepackage{moreverb}
+
+\usepackage[colorlinks,bookmarksopen,bookmarksnumbered,citecolor=red,urlcolor=red]{hyperref}
+
+
+\def\volumeyear  {202x}
+\def\volumenumber{x}
+\def\volumemonth {Month}
+\setcounter{page}{00}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\graphicspath{{./}{../}}
+\renewcommand{\baselinestretch}{1.01}
+
+\begin{document}
+
+\runningheads{Multi-Objective BPBO for Portfolio Optimization Using BSL Model}{S. A. Ardiyansa, M. Muslikh and S. Anam}
+
+\title{Multi-Objective Birds of Prey Based Algorithm for Stock Portfolio Optimization Using Multidimensional Black-Scholes-Litterman Model}
+
+\author{Safrizal Ardana Ardiyansa \affil{1},
+   Mohamad Muslikh \affil{1}$^,$\corrauth, Syaiful Anam \affil{1}
+ }
+
+\address{
+\affilnum{1}Department of Mathematics, Faculty of Science, Technology, and Mathematics, Brawijaya University, Malang, East Java, Indonesia
+}
+
+\corraddr{Mohamad Muslikh (Email: mslk@ub.ac.id. Department of Mathematics, Faculty of Science, Technology, and Mathematics, Brawijaya University, Indonesia.}
+
+\begin{abstract}
+This article proposes a multidimensional Black--Scholes--Litterman (BSL) multi-objective portfolio optimization framework solved via a Multi-Objective Birds of Prey-Based Optimization (MO-BPBO) algorithm. Option-implied volatilities are combined with empirical asset correlations to construct an implied-volatility covariance matrix for Black--Litterman posterior return estimation, and portfolio allocation is formulated to simultaneously maximize posterior expected return and minimize portfolio variance. Evaluated on 22 constituent stocks in the Financial Times Stock Exchange 100 across 30 independent runs of 1,000 generations against eight competing metaheuristics and exact Sequential Least Squares Programming solutions, MO-BPBO achieves top-tier statistical equivalence under Friedman--Nemenyi and Holm--Bonferroni Wilcoxon tests in Best Sharpe Ratio (SR), Hypervolume (HV), and Inverted Generational Distance (IGD) with minimal cross-run variance, while running substantially faster than MOEA/D and MOPSO. Model ablation confirms that the proposed BSL framework consistently outperforms both historical Black--Litterman and Black--Scholes equilibrium baselines while lowering empirical tail risk. Sensitivity analyses verify theoretical $\tau$-invariance under proportional view uncertainty, and cardinality- and floor-constrained experiments identify a five-asset portfolio as an effective balance between diversification and risk-adjusted efficiency.
+\end{abstract}
+
+\keywords{Portfolio, Birds of Prey Based Algorithm, Black-Scholes-Litterman, Implied Volatility, Metaheuristic, Multi-Objective}
+
+\maketitle
+\noindent{\bf AMS 2010 subject classifications} 91G10, 91G20, 90C29.
+\vskip 8pt%
+\noindent{\bf DOI:} 10.19139/soic-2310-5070-????
+%Please insert your article number here. We will pre-assign a DOI number for your paper.
+
+\section{Introduction}
+
+Portfolio optimization is a fundamental problem in investment management because asset allocation determines the risk and return characteristics of an investment portfolio. Stock market dynamics are influenced by macroeconomic conditions, market uncertainty, and investor behavior, making investment decisions challenging, particularly as market conditions evolve \cite{Chikwira23,Helhel26}. Therefore, portfolio construction requires a systematic framework that balances expected returns and risk while accounting for the uncertainty of financial markets.
+
+The mean-variance (MV) model provides a foundation for portfolio allocation by balancing expected returns against investment risk \cite{Guarino24,Nawlo26}. Portfolio expected return is determined by the weighted average of individual asset returns, whereas portfolio risk depends on the covariance structure of asset returns \cite{HidalgoMarin26,Lolic24}. However, the MV model is sensitive to estimation errors in expected returns and correlations, potentially resulting in unstable portfolio allocation weights. Historical estimates may also fail to reflect prevailing market expectations, motivating the incorporation of additional market information into portfolio models \cite{Mishra26,Mba22}.
+
+Estimating expected asset returns remains particularly challenging. Although the Capital Asset Pricing Model (CAPM) relates expected returns to systematic risk, empirical evidence suggests that conventional asset-pricing relationships may have limited explanatory power across different market conditions \cite{Liu25,Lalwani25}. The Black--Litterman (BL) framework addresses this limitation by combining market equilibrium returns with investor views to derive posterior expected returns. Its extensions incorporating macroeconomic views, risk measures, and generative models demonstrate its adaptability to different investment settings \cite{WuSun25,Qiao26}.
+
+Portfolio risk estimation presents a related challenge. Conventional volatility estimates rely on historical prices and may not fully reflect changing market expectations \cite{Abid25,Burkaltseva22,Pollak26}. The Black--Scholes (BS) model provides a framework for extracting implied volatility (IV) from observed option prices \cite{Chen24,MoralesB25}. Unlike historical volatility, IV represents the volatility parameter consistent with the observed option price under the assumed pricing model, thereby providing market-implied information about expected uncertainty. Nevertheless, individual asset IV estimates alone cannot capture portfolio risk because diversification also depends on cross-asset correlations.
+
+Combining option IV with historical asset correlations offers a way to incorporate both sources of information into portfolio risk estimation. Specifically, an IV-based covariance matrix can be constructed using squared IV estimates along its diagonal and pairwise correlations to determine its off-diagonal elements. This approach retains the dependence structure estimated from historical returns while incorporating market IV. Such dependence information is essential for evaluating portfolio diversification, as also reflected in alternative risk-based allocation approaches such as hierarchical risk clustering \cite{Trucios26}. Integrating this covariance structure into the BL framework therefore provides a basis for jointly estimating market equilibrium returns, posterior expected returns, and portfolio risk.
+
+Even with improved return and risk estimates, portfolio allocation involves two competing objectives. Higher expected returns do not necessarily correspond to lower risk, while minimum-variance allocations sacrifice potential returns. Multi-objective optimization addresses this trade-off by identifying non-dominated solutions that approximate the Pareto front, rather than relying only on a single optimal allocation \cite{Makhadmeh}. This formulation allows investors to examine alternative portfolios according to their respective risk and return characteristics.
+
+Various computational methods have been applied to stock portfolio optimization, including artificial neural networks (ANNs) \cite{Khan25}, reinforcement learning \cite{Espiga24}, evolutionary algorithms \cite{MillanPalacios25}, and large language models (LLMs) \cite{Mantshimuli26}. Deep learning methods have also been investigated for data-driven portfolio allocation and investment decisions \cite{Huang24}. Among these approaches, metaheuristic algorithms (MAs) are widely studied because of their flexibility in solving optimization problems without restrictive assumptions about the solution space \cite{Almufti,Houssein25,Das26,Kumari25}. Their applications include comparisons of multi-objective algorithms for identifying portfolio allocations \cite{Abdallah25}. In multi-objective settings, their effectiveness depends not only on convergence toward high-quality solutions but also on maintaining population diversity to obtain a well-distributed Pareto front.
+
+Birds of Prey-Based Optimization (BPBO) is an MA inspired by the hunting behaviors of birds of prey, using different movement mechanisms to explore and exploit the search space \cite{Ghasemi25}. However, its original formulation addresses single-objective problems and lacks the Pareto-based selection and diversity-preservation mechanisms required for multi-objective optimization. Extending BPBO to portfolio allocation therefore requires mechanisms to identify non-dominated solutions, preserve diversity, and retain high-quality candidate portfolios throughout the search. Bridging theoretical portfolio models with practical investment allocation remains an important consideration in developing applicable optimization frameworks \cite{Valle25}.
+
+To address these problems, this study develops an integrated multidimensional Black--Scholes--Litterman (BSL) model and a Multi-Objective Birds of Prey-Based Optimization (MO-BPBO) algorithm for stock portfolio optimization. The BSL framework incorporates BS implied volatility and historical asset correlations into an IV-based covariance matrix, which is subsequently integrated into the BL model to derive market equilibrium and posterior expected returns based on investor views. Portfolio allocation is then formulated as a multi-objective optimization problem that maximizes posterior expected return while minimizing portfolio variance. To solve this problem, MO-BPBO extends the original BPBO with non-dominated sorting, crowding-distance preservation, and elitist environmental selection to maintain solution quality and diversity along the approximated Pareto front.
+
+The main contributions of this study are summarized as follows:
+\begin{enumerate}
+    \item A multidimensional portfolio model is developed by incorporating BS-IV and historical asset correlations into the covariance estimation, which is subsequently integrated with the BL framework to derive market equilibrium and posterior expected returns.
+    \item Portfolio allocation is formulated to maximize posterior expected return and minimize portfolio variance using the proposed IV-based covariance matrix, thereby representing the risk--return trade-off through Pareto optimization.
+    \item Multi-Objective Birds of Prey-Based Optimization (MO-BPBO) is developed by extending BPBO with non-dominated sorting, crowding-distance preservation, and elitist environmental selection. Its performance is evaluated against established multi-objective metaheuristics and an exact optimization-based reference.
+\end{enumerate}
+
+The remainder of this article is organized as follows. Section~\ref{sec:methods} presents the proposed portfolio framework, MO-BPBO algorithm, and experimental methodology. Section~\ref{sec:results} discusses the comparative results, statistical evaluations, and portfolio analyses. Section~\ref{sec:conclusion} concludes the study and outlines directions for future research.
+
+\section{Materials and Methods}
+\label{sec:methods}
+
+\subsection{Stock Portfolio Optimization Model}
+\label{sec:model}
+
+Consider a portfolio consisting of $N_{\mathrm{asset}}$ different assets, with $\mathbf{w}=(w_1,w_2,\ldots,w_{N_{\mathrm{asset}}})^T$ denoting the portfolio weight vector, where $w_i$ represents the proportion of capital allocated to asset $i$. The portfolio weights satisfy the budget constraint $\sum_{i=1}^{N_{\mathrm{asset}}} w_i = 1$. Let $\mathbf{r}=(r_1,r_2,\ldots,r_{N_{\mathrm{asset}}})^T$ denote the vector of asset returns, and let $\boldsymbol{\mu}=(\mu_1,\mu_2,\ldots,\mu_{N_{\mathrm{asset}}})^T$ denote the corresponding expected return vector, with $\mu_i=\mathbb{E}[r_i]$. The portfolio return and its expected return are expressed as follows:
+\begin{equation}
+    r_P=\mathbf{w}^T\mathbf{r}
+    =\sum_{i=1}^{N_{\mathrm{asset}}}w_i r_i, \quad \text{and} \quad \mathbb{E}[r_P]
+    =\mathbf{w}^T\boldsymbol{\mu}
+    =\sum_{i=1}^{N_{\mathrm{asset}}}w_i\mu_i.
+    \label{eq:portfolio_return}
+\end{equation}
+
+Let $\boldsymbol{\Sigma}$ denote the covariance matrix of the $N_{\mathrm{asset}}$ asset returns, defined as:
+\begin{equation}
+    \boldsymbol{\Sigma}
+    =\mathbb{E}\left[
+    (\mathbf{r}-\boldsymbol{\mu})
+    (\mathbf{r}-\boldsymbol{\mu})^T
+    \right].
+    \label{eq:cov_def}
+\end{equation}
+Accordingly, the portfolio variance is given by:
+\begin{equation}
+    \operatorname{Var}(r_P)
+    =\mathbf{w}^T\boldsymbol{\Sigma}\mathbf{w}
+    =\sum_{i=1}^{N_{\mathrm{asset}}}\sum_{j=1}^{N_{\mathrm{asset}}}
+    w_i w_j \mathrm{Cov}_{ij},
+    \label{eq:portfolio_variance}
+\end{equation}
+where $\mathrm{Cov}_{ij}$ denotes the covariance between assets $i$ and $j$. Eqs.~\eqref{eq:portfolio_return} and~\eqref{eq:portfolio_variance} describe the main characteristics of a portfolio: its expected return and risk, respectively. These quantities provide the basis for determining portfolio allocations that balance investment performance against risk exposure.
+
+To incorporate market-implied information into the volatility estimation, the BS model is employed to determine the IV of each asset from its observed option price. Consider a European call option on the $i$-th asset, with underlying price $S_i$, strike price $K_i$, time to maturity $T_i$, risk-free interest rate $r_f$, continuous dividend yield $q_i$, and volatility parameter $\sigma_i$. The BS call price is expressed as follows:
+\begin{equation}
+    C_i^{BS}
+    =S_i e^{-q_iT_i}\Phi(d_{1,i})
+    -K_i e^{-r_fT_i}\Phi(d_{2,i}), \quad \text{where } d_{1,i}
+    =\frac{
+    \ln(S_i/K_i)
+    +(r_f-q_i+\sigma_i^2/2)T_i
+    }{
+    \sigma_i\sqrt{T_i}
+    }, \text{ and } d_{2,i}=d_{1,i}-\sigma_i\sqrt{T_i}.
+    \label{eq:bs_call}
+\end{equation}
+Here, the function $\Phi(\cdot)$ denotes the cumulative distribution function (CDF) of the standard normal distribution.
+
+Given the observed market price $C_i^{\mathrm{obs}}$, the implied volatility $\sigma_{i,IV}$ is estimated by minimizing the squared pricing error between the BS model price and the observed market price, formulated as follows:
+\begin{equation}
+    \sigma_{i,IV}
+    =\arg\min_{\sigma_i>0}
+    \left[
+    C_i^{BS}(\sigma_i)
+    -C_i^{\mathrm{obs}}
+    \right]^2.
+    \label{eq:iv_minimization}
+\end{equation}
+Thus, $\sigma_{i,IV}$ represents the IV parameter that reproduces the observed market option price under the BS model in Eq.~\eqref{eq:bs_call}. Applying this procedure to all $N_{\mathrm{asset}}$ assets yields the IV vector $\boldsymbol{\sigma}_{IV}=(\sigma_{1,IV},\sigma_{2,IV},\ldots,\sigma_{N_{\mathrm{asset}},IV})^T$, which provides market-IV estimates for constructing the covariance matrix used in the portfolio optimization framework.
+
+Let $\boldsymbol{\rho}=(\rho_{ij})_{N_{\mathrm{asset}}\times N_{\mathrm{asset}}}$ denote the correlation matrix of the $N_{\mathrm{asset}}$ asset returns, where $\rho_{ij}$ is estimated from historical return observations and satisfies $\rho_{ij}=\rho_{ji}$, $\rho_{ii}=1$, and $-1\leq\rho_{ij}\leq1$. The matrix $\boldsymbol{\rho}$ is assumed to be positive semidefinite, i.e., $\boldsymbol{\rho}\succeq0$. Define the diagonal matrix $\mathbf{D}_{IV}=\operatorname{diag}(\sigma_{1,IV},\sigma_{2,IV},\ldots,\sigma_{N_{\mathrm{asset}},IV})$. The IV-based covariance matrix is constructed as:
+\begin{equation}
+    \boldsymbol{\Sigma}_{IV}
+    =\mathbf{D}_{IV}
+    \boldsymbol{\rho}
+    \mathbf{D}_{IV}, \quad \text{where } (\boldsymbol{\Sigma}_{IV})_{ij}
+    =\sigma_{i,IV}\rho_{ij}\sigma_{j,IV},
+    \text{ for } i,j=1,2,\ldots,N_{\mathrm{asset}}.
+    \label{eq:iv_covariance}
+\end{equation}
+According to Eq.~\eqref{eq:iv_covariance}, the diagonal elements of matrix $\boldsymbol{\Sigma}_{IV}$ correspond to the squared IVs, whereas the off-diagonal elements represent the covariances obtained by combining the implied volatilities with the historical correlation structure. This construction allows market-IV information to be incorporated into portfolio risk estimation while retaining the dependence structure estimated from historical asset returns. The positive semidefiniteness of $\boldsymbol{\Sigma}_{IV}$ follows directly from that of $\boldsymbol{\rho}$. Indeed, any vector $\mathbf{y}\in\mathbb{R}^{N_{\mathrm{asset}}}$ satisfies:
+\begin{equation}
+    \mathbf{y}^T\boldsymbol{\Sigma}_{IV}\mathbf{y}=
+    \mathbf{y}^T\mathbf{D}_{IV}
+    \boldsymbol{\rho}\mathbf{D}_{IV}\mathbf{y}=
+    (\mathbf{D}_{IV}\mathbf{y})^T
+    \boldsymbol{\rho}
+    (\mathbf{D}_{IV}\mathbf{y})\geq0.
+    \label{eq:iv_psd}
+\end{equation}
+Therefore, Eq.~\eqref{eq:iv_psd} shows that $\boldsymbol{\Sigma}_{IV}$ is positive semidefinite and constitutes a valid covariance matrix for portfolio risk estimation. Throughout this IV-based model, the volatility and correlation estimates are assumed to be expressed on a consistent time scale.
+
+The IV-based covariance matrix $\boldsymbol{\Sigma}_{IV}$ is subsequently incorporated into the BL model to estimate equilibrium expected returns. Let $\mathbf{w}^*=(w_1^*,w_2^*,\ldots,w_{N_{\mathrm{asset}}}^*)^T$ denote the market capitalization portfolio weight vector, satisfying $\sum_{i=1}^{N_{\mathrm{asset}}}w_i^*=1$. Let $\delta>0$ denote the market risk-aversion parameter. The equilibrium expected return $\boldsymbol{\pi}_{IV}$ is defined as follows:
+\begin{equation}
+    \boldsymbol{\pi}_{IV}
+    =\delta\boldsymbol{\Sigma}_{IV}
+    \mathbf{w}^*, \quad \text{where } \pi_{i,IV}
+    =\delta\sum_{j=1}^{N_{\mathrm{asset}}}
+    (\boldsymbol{\Sigma}_{IV})_{ij}
+    w_j^*,
+    \text{ for } i=1,2,\ldots,N_{\mathrm{asset}}.
+    \label{eq:equilibrium_returns}
+\end{equation}
+Eq.~\eqref{eq:equilibrium_returns} determines the equilibrium expected returns implied by the market portfolio and the IV-based covariance matrix. The resulting $\boldsymbol{\pi}_{IV}$ serves as the prior expected return vector in the BL framework.
+
+To incorporate investor views into the equilibrium estimates, let $\mathbf{P}\in\mathbb{R}^{N_{\mathrm{view}}\times N_{\mathrm{asset}}}$ denote the view matrix, $\mathbf{Q}\in\mathbb{R}^{N_{\mathrm{view}}}$ the investor view vector, and $\boldsymbol{\Omega}\in\mathbb{R}^{N_{\mathrm{view}}\times N_{\mathrm{view}}}$ the covariance matrix of view errors, where $\boldsymbol{\Omega}\succ0$. The investor views are represented by the linear observation model as follows:
+\begin{equation}
+    \mathbf{Q}
+    =\mathbf{P}\boldsymbol{\mu}^*
+    +\boldsymbol{\varepsilon},
+    \quad \text{where } \boldsymbol{\varepsilon}
+    \sim\mathcal{N}
+    (\mathbf{0},\boldsymbol{\Omega}).
+    \label{eq:views}
+\end{equation}
+The prior distribution of the latent expected return vector $\boldsymbol{\mu}^*$ is assumed to be $\boldsymbol{\mu}^* \sim\mathcal{N}(\boldsymbol{\pi}_{IV}, \tau\boldsymbol{\Sigma}_{IV})$, where $\tau>0$ controls the uncertainty associated with the prior distribution. Here, $\boldsymbol{\mu}^*$ represents the equilibrium return vector as the initial estimate, while Eq.~\eqref{eq:views} introduces additional information reflecting the investor's expectations. Under this Gaussian prior and linear observation model, the posterior distribution of the expected return vector is given as follows:
+\begin{equation}
+\begin{aligned}
+\boldsymbol{\mu}^*\mid\mathbf{Q}
+\sim\mathcal{N}(\boldsymbol{\mu}_{BSL},\mathbf{M}_{BSL}),
+\quad \text{where }
+\mathbf{M}_{BSL}
+&=
+\left[
+(\tau\boldsymbol{\Sigma}_{IV})^{-1}
++\mathbf{P}^T\boldsymbol{\Omega}^{-1}\mathbf{P}
+\right]^{-1}
+\text{ and }\\
+\boldsymbol{\mu}_{BSL}
+&=
+\left[
+(\tau\boldsymbol{\Sigma}_{IV})^{-1}
++\mathbf{P}^T\boldsymbol{\Omega}^{-1}\mathbf{P}
+\right]^{-1}
+\left[
+(\tau\boldsymbol{\Sigma}_{IV})^{-1}\boldsymbol{\pi}_{IV}
++\mathbf{P}^T\boldsymbol{\Omega}^{-1}\mathbf{Q}
+\right].
+\end{aligned}
+\label{eq:bl_posterior_distribution}
+\end{equation}
+The posterior mean $\boldsymbol{\mu}_{BSL}$ in Eq.~\eqref{eq:bl_posterior_distribution} combines the equilibrium information with the investor views according to their respective uncertainties, thereby providing an updated expected return estimate. Consequently, $\boldsymbol{\mu}_{BSL}$ is used as the posterior expected return vector for the subsequent portfolio optimization.
+
+Using $\boldsymbol{\mu}_{BSL}$ and $\boldsymbol{\Sigma}_{IV}$, the portfolio allocation problem is formulated as a multi-objective optimization problem (MOOP) that simultaneously maximizes posterior expected return and minimizes portfolio risk. Accordingly, the objective vector is defined as follows:
+\begin{equation}
+    \min_{\mathbf{w}\in \mathcal{W}}\mathbf{F}(\mathbf{w})
+    =
+    \min_{\mathbf{w}\in \mathcal{W}}
+    \begin{bmatrix}
+    F_1(\mathbf{w})=-\mathbf{w}^T\boldsymbol{\mu}_{BSL}\\
+    F_2(\mathbf{w})=\mathbf{w}^T\boldsymbol{\Sigma}_{IV}\mathbf{w}
+    \end{bmatrix}, \quad \text{where } \mathcal{W}
+    =
+    \left\{
+    \mathbf{w}\in\mathbb{R}^{N_{\mathrm{asset}}}:
+    \sum_{i=1}^{N_{\mathrm{asset}}}w_i=1,\;
+    0\leq w_i\leq1
+    \right\}.
+    \label{eq:multiobjective}
+\end{equation}
+The negative sign in $F_1(\mathbf{w})$ converts return maximization into minimization, while $F_2(\mathbf{w})$ minimizes the IV-based portfolio variance. These objectives capture the trade-off between expected return and risk in portfolio allocation.
+
+\subsection{Multi-Objective Birds of Prey-Based Optimization Algorithm}
+\label{sc:mobpbo}
+
+To address the conflicting return and risk objectives simultaneously, Multi-Objective Birds of Prey-Based Optimization (MO-BPBO) is developed by extending the original BPBO proposed by Ghasemi et al.~\cite{Ghasemi25} with Pareto-dominance-based selection. While retaining BPBO's original movement mechanisms, the extension incorporates non-dominated sorting, crowding-distance preservation, and elitist environmental selection to obtain a well-distributed approximation of the Pareto-optimal set.
+
+\subsubsection{General Multi-Objective Formulation and Initialization Process}
+
+Consider a general MOOP involving $M$ conflicting objective functions over a $D$-dimensional decision vector $\mathbf{x}_i \in \mathbb{R}^{D}$:
+\begin{equation}
+    \min_{\mathbf{LB}\leq\mathbf{x}_i\leq\mathbf{UB}}
+    \mathbf{F}(\mathbf{x}_i)
+    =
+    \left(
+        F_1(\mathbf{x}_i),
+        F_2(\mathbf{x}_i),
+        \ldots,
+        F_M(\mathbf{x}_i)
+    \right)^T,
+    \label{eq:mobpbo_objective}
+\end{equation}
+where $\mathbf{LB}$ and $\mathbf{UB}$ denote the lower and upper bound vectors, respectively. For a population of $N_{\mathrm{pop}}$ search agents, the population at the $t$-th iteration is represented by $\mathcal{X}^{t} = \{\mathbf{x}_{1}^{t}, \mathbf{x}_{2}^{t}, \ldots, \mathbf{x}_{N_{\mathrm{pop}}}^{t}\}$, where each agent's position vector $\mathbf{x}_{i}^{t} \in \mathbb{R}^{D}$ encodes a candidate solution associated with the objective vector $\mathbf{F}(\mathbf{x}_{i}^{t}) \in \mathbb{R}^{M}$.
+
+In the initialization stage, all candidate positions are sampled uniformly within the bounded search domain as follows:
+\begin{equation}
+    \mathbf{x}_{i}^{0}
+    =
+    \mathbf{LB}
+    +
+    \mathbf{u}_{i}\odot(\mathbf{UB}-\mathbf{LB}),
+    \quad \text{for } i=1,2,\ldots,N_{\mathrm{pop}},
+    \label{eq:mobpbo_initialization}
+\end{equation}
+where $\mathbf{u}_{i} \sim U([0, 1]^D)$ is a vector of independent random numbers drawn from a $D$-dimensional uniform distribution, and $\odot$ indicates the Hadamard (element-wise) product. Every initialized agent is immediately evaluated under Eq.~\eqref{eq:mobpbo_objective}.
+
+\subsubsection{Pareto-Based Representative Prey Selection}
+
+Whereas single-objective BPBO guides search agents toward a single global-best prey~\cite{Ghasemi25}, an MOOP involves a set of mutually non-dominated trade-off solutions. To accommodate this characteristic, MO-BPBO selects a representative leader from the current non-dominated front based on Pareto ranking and density estimation. In a minimization problem, a candidate $\mathbf{x}_p^t$ Pareto-dominates $\mathbf{x}_q^t$ (written as $\mathbf{x}_p^t \prec \mathbf{x}_q^t$) if:
+\begin{equation}
+    F_m(\mathbf{x}_p^t)\leq F_m(\mathbf{x}_q^t), \;\forall m=1,2,\ldots,M, \quad \text{and} \quad \exists\, m \in \{1,2,\ldots,M\} \text{ such that } F_m(\mathbf{x}_p^t)<F_m(\mathbf{x}_q^t).
+    \label{dominated}
+\end{equation}
+Applying Eq.~\eqref{dominated} stratifies $\mathcal{X}^{t}$ into ordered non-dominated layers $\mathcal{F}_1^t, \mathcal{F}_2^t, \mathcal{F}_3^t, \ldots$, with the leading front $\mathcal{F}_1^t$ containing all agents in the first rank that are not dominated by any other agent in the population $\mathcal{X}^{t}$.
+
+To promote a broad distribution of solutions along the front $\mathcal{F}_1^t$, each $i$-th agent in the first non-dominated front is assigned a crowding distance ($\mathrm{CD}$), which measures the normalized distance between its neighboring solutions along each objective axis. The $\mathrm{CD}$ of the $i$-th agent in $\mathcal{F}_1^t$ is calculated as follows:
+\begin{equation}
+    \mathrm{CD}(\mathbf{x}_i) = \sum_{m=1}^{M} \frac{F_m(\mathbf{x}_{i+1}^{(m)}) - F_m(\mathbf{x}_{i-1}^{(m)})}{F_m^{\max} - F_m^{\min}},
+    \label{eq:mobpbo_crowding}
+\end{equation}
+where $\mathbf{x}_{i-1}^{(m)}$ and $\mathbf{x}_{i+1}^{(m)}$ denote the adjacent solutions after sorting $\mathcal{F}_1^t$ by the $m$-th objective, and $F_m^{\min}, F_m^{\max}$ denote the corresponding extreme values on that front. Extreme boundary solutions receive infinite crowding distance to prevent frontier shrinkage, and any degenerate objective satisfying $F_m^{\max} = F_m^{\min}$ contributes zero to the sum.
+
+The guiding prey, $\mathbf{x}_{\mathrm{prey}}^{t}$, is subsequently chosen as the least crowded member of $\mathcal{F}_1^t$, or the sole element if $|\mathcal{F}_1^t| = 1$. This selection is expressed mathematically as follows:
+\begin{equation}
+    \mathbf{x}_{\mathrm{prey}}^{t} = \arg\max_{\mathbf{x}_{i}^{t}\in\mathcal{F}_1^t} \mathrm{CD}(\mathbf{x}_i).
+    \label{eq:mobpbo_prey}
+\end{equation}
+By maximizing $\mathrm{CD}(\cdot)$ in Eq.~\eqref{eq:mobpbo_prey}, MO-BPBO intentionally directs predatory search pressure toward the sparsest, least-explored segments of the leading front, promoting both convergence and frontier diversity.
+
+\subsubsection{Position Update Mechanisms}
+
+The proposed MO-BPBO generates offspring candidates through four movement strategies that balance exploitation around $\mathbf{x}_{\mathrm{prey}}^{t}$ with broad global exploration. The four movement strategies of MO-BPBO are as follows:
+
+\begin{enumerate}
+    \item \emph{Individual hunting:} In this mechanism, each MO-BPBO agent independently moves toward the representative prey by perturbing its current position through a component-wise stochastic step, as follows:
+    \begin{equation}
+        \widetilde{\mathbf{x}}_{i}^{t+1}
+        =
+        \mathbf{x}_{i}^{t}
+        +
+        \mathbf{u}_{i}\odot
+        \left(
+            \mathbf{x}_{\mathrm{prey}}^{t}
+            -
+            \kappa_1\mathbf{x}_{i}^{t}
+        \right),
+        \label{eq:mobpbo_individual}
+    \end{equation}
+    where $\mathbf{u}_{i} \sim U([0, 1]^D)$ and $\kappa_1 \in \{1, 2\}$ is a randomly selected integer that serves as a scaling factor. Allowing each coordinate to vary independently promotes diverse search trajectories toward the guiding prey.
+
+    \item \emph{Cooperative hunting:} This mechanism exploits information from the swarm by anchoring the displacement to the population centroid as:
+    \begin{equation}
+        \widetilde{\mathbf{x}}_{i}^{t+1}
+        =
+        \frac{1}{N_{\mathrm{pop}}}\sum_{j=1}^{N_{\mathrm{pop}}}\mathbf{x}_{j}^{t}
+        +
+        \mathbf{u}_{i}\odot
+        \left(
+            \mathbf{x}_{\mathrm{prey}}^{t}
+            -
+            \frac{\kappa_2}{N_{\mathrm{pop}}}\sum_{j=1}^{N_{\mathrm{pop}}}\mathbf{x}_{j}^{t}
+        \right),
+        \label{eq:cooperative}
+    \end{equation}
+    where $\kappa_2 \in \{1, 2\}$. Eq.~\eqref{eq:cooperative} replaces the individual base $\mathbf{x}_i^t$ with the swarm mean, coupling global population consensus with a stochastic pull toward $\mathbf{x}_{\mathrm{prey}}^{t}$ so that agents lagging behind the main flock are rapidly drawn into promising regions of the search space.
+
+    \item \emph{Competition:} To capture rivalry among predators and prevent premature convergence onto a single trajectory, the $i$-th agent updates its position relative to the trailing reference individual $\mathbf{x}_{N_{\mathrm{pop}}}^{t}$ at the end of the ordered population, as follows:
+    \begin{equation}
+        \widetilde{\mathbf{x}}_{i}^{t+1}
+        =
+        \mathbf{x}_{i}^{t}
+        +
+        \kappa_3\mathbf{u}_{i}\odot
+        \left(
+            \mathbf{x}_{i}^{t}
+            -
+            \mathbf{x}_{N_{\mathrm{pop}}}^{t}
+        \right),
+        \label{eq:mobpbo_competition}
+    \end{equation}
+    where $\kappa_3 \in \{1, 2\}$, thereby introducing search directions beyond direct attraction toward the guiding prey.
+
+    \item \emph{Relocation:} To safeguard against stagnation in local Pareto fronts, an exploratory relocation jump perturbs the agent without any reference, as follows:
+    \begin{equation}
+        \widetilde{\mathbf{x}}_{i}^{t+1}
+        =
+        \mathbf{x}_{i}^{t}
+        +
+        s\left(\mathbf{LB} + \boldsymbol{\zeta}_i\odot(\mathbf{UB}-\mathbf{LB})\right), \quad \text{where } s\sim U(0,1) \text{ and } \boldsymbol{\zeta}_i\sim U([0,1]^D).
+        \label{eq:mobpbo_relocation}
+    \end{equation}
+    Here, the scalar step $s \sim U(0, 1)$ regulates the jump magnitude, enabling the agent to discover isolated or disconnected regions of the search space.
+\end{enumerate}
+After generating offspring candidates, every $\widetilde{\mathbf{x}}_i^{t+1}$ is projected onto the feasible domain via box clamping and constraint-handling repair, evaluated under $\mathbf{F}(\cdot)$, and stored in the offspring pool $\mathcal{O}^{t}$.
+
+\subsubsection{Elitist Environmental Selection and Leader Update}
+
+To guarantee monotonic preservation of non-dominated solutions across generations, MO-BPBO employs an elitist environmental selection mechanism. First, the current parent population $\mathcal{X}^{t}$ and offspring pool $\mathcal{O}^{t}$ are combined into a joint candidate pool that is mathematically expressed as follows:
+\begin{equation}
+    \mathcal{J}^{t} = \mathcal{X}^{t} \cup \mathcal{O}^{t}, \quad \text{where } |\mathcal{J}^{t}| = N_{\mathrm{pop}}^{t} + N_{\mathrm{offspring}}^{t}.
+    \label{eq:mobpbo_combined}
+\end{equation}
+Pooling parents and offspring in Eq.~\eqref{eq:mobpbo_combined} ensures that high-quality parent allocations are never discarded if newly generated trial vectors fail to improve upon them. Next, fast non-dominated sorting based on Eq.~\eqref{dominated} partitions $\mathcal{J}^{t}$ into $L$ mutually disjoint Pareto fronts:
+\begin{equation}
+    \mathcal{J}^{t} = \bigcup_{k=1}^{L}\mathcal{F}_{k}^{t}, \quad \text{where } \mathcal{F}_{k}^{t} \cap \mathcal{F}_{l}^{t} = \varnothing \text{ for } k \neq l,
+    \label{eq:mobpbo_front_partition}
+\end{equation}
+where $\mathcal{F}_1^t$ contains the globally non-dominated solutions in $\mathcal{J}^t$, $\mathcal{F}_2^t$ contains solutions dominated only by members of $\mathcal{F}_1^t$, and so forth, so that lower Pareto front indices $k$ strictly denote superior convergence rank. Within each front $\mathcal{F}_{k}^{t}$, crowding distances are recomputed to measure local spacing using $\mathrm{CD}$ in Eq.~\eqref{eq:mobpbo_crowding}.
+
+To restore the population to its fixed size $N_{\mathrm{pop}}$, fronts are admitted sequentially in ascending rank order ($\mathcal{F}_1^t, \mathcal{F}_2^t, \mathcal{F}_3^t, \ldots$) until reaching the critical front $\mathcal{F}_{k^\ast}^{t}$ whose inclusion would exceed $N_{\mathrm{pop}}$. The remaining slots are filled by selecting the subset $\mathcal{S}_{k^\ast}^{t} \subset \mathcal{F}_{k^\ast}^{t}$ of individuals with the largest crowding distances from Eq.~\eqref{eq:mobpbo_crowding} as follows:
+\begin{equation}
+    \mathcal{X}^{t+1} = \left(\bigcup_{k=1}^{k^\ast-1}\mathcal{F}_{k}^{t}\right) \cup \mathcal{S}_{k^\ast}^{t}.
+    \label{eq:mobpbo_environmental}
+\end{equation}
+Eq.~\eqref{eq:mobpbo_environmental} enforces convergence by prioritizing lower-ranked fronts and diversity by retaining the most isolated agents of the boundary front $\mathcal{F}_{k^\ast}^t$. From the surviving population $\mathcal{X}^{t+1}$, the updated non-dominated approximation set $\mathcal{A}^{t+1}$ is extracted as follows:
+\begin{equation}
+    \mathcal{A}^{t+1} = \left\{ \mathbf{x}_q \in \mathcal{X}^{t+1} \,\middle|\, \nexists\,\mathbf{x}_p \in \mathcal{X}^{t+1} \text{ such that } \mathbf{x}_p \prec \mathbf{x}_q \right\}.
+    \label{eq:mobpbo_pareto}
+\end{equation}
+Finally, the representative prey is refreshed for generation $t+1$ as follows:
+\begin{equation}
+    \mathbf{x}_{\mathrm{prey}}^{t+1}
+    =
+    \begin{cases}
+        \displaystyle \arg\max_{\mathbf{x}_i^{t+1} \in \mathcal{A}^{t+1}} \mathrm{CD}(\mathbf{x}_i^{t+1}), & \text{if } |\mathcal{A}^{t+1}| > 1, \\[6pt]
+        \mathbf{x}_i^{t+1}, & \text{if } \mathcal{A}^{t+1} = \{\mathbf{x}_i^{t+1}\}.
+    \end{cases}
+    \label{eq:mobpbo_prey_update}
+\end{equation}
+
+\subsection{Experimental Methodology}
+\label{sec:methodology}
+
+\subsubsection{Data Preparation and Market-Implied Volatility Estimation}
+
+Option-chain data for liquid FTSE~100 constituents were obtained from Yahoo Finance through their US-listed American Depositary Receipts (ADRs), yielding 4,465 European option contracts across 22 constituents. The analysis focuses on call options to maintain consistency with the BS framework introduced in Section~\ref{sec:model}. For each observation date, contracts were screened using data validity criteria, including positive strike prices ($K_i > 0$), sufficient open interest ($\mathrm{openInterest} \ge 1$), non-negative bid prices, positive ask prices, positive market prices, and strictly positive time to maturity ($T_i > 0$). The market option price ($C_i^{\mathrm{mkt}}$) was calculated as the midpoint of the bid and ask prices, with the last traded price used when bid--ask quotes were unavailable:
+\begin{equation}
+    C_i^{\mathrm{mkt}} = \frac{C_i^{\mathrm{bid}}+C_i^{\mathrm{ask}}}{2}.
+\end{equation}
+The time to maturity was calculated as the number of days between the expiration and observation dates, expressed in years using a 365-day convention. The underlying spot price was obtained from historical market data and matched to the latest available closing price on or before the corresponding option observation date to prevent look-ahead bias.
+
+For each eligible contract, IV was estimated numerically by inverting the BS pricing equation defined in Eq.~\eqref{eq:bs_call}. This was achieved by minimizing the squared pricing error specified in Eq.~\eqref{eq:iv_minimization} using a bounded Brent algorithm over the volatility interval $\sigma_i \in (10^{-4}, 5.0]$. Before numerical estimation, contracts with market prices violating the fundamental no-arbitrage bounds for European call options were excluded. Specifically, admissible market prices were required to satisfy:
+\begin{equation}
+    C_i^{\mathrm{mkt}}
+    \geq
+    \max\left(
+    S_i e^{-q_iT_i}-K_i e^{-r_fT_i},
+    0
+    \right)
+    \quad \text{and} \quad
+    C_i^{\mathrm{mkt}}
+    <
+    S_i e^{-q_iT_i}.
+\end{equation}
+These bounds ensure that the observed market prices are economically consistent with the BS model before numerical inversion. This screening therefore reduces the influence of erroneous or internally inconsistent observations on the resulting implied volatility estimates.
+
+\subsubsection{At-the-Money Implied Volatility and Covariance Construction}
+
+To obtain a representative volatility estimate for each underlying asset, the nearest-maturity liquid call contract with a strike price closest to the underlying spot price was selected to represent a near-at-the-money option. This selection yielded squared pricing errors below $10^{-10}$ across all 22 assets. Following the covariance construction in Eq.~\eqref{eq:iv_covariance}, the resulting IV vector $\boldsymbol{\sigma}_{IV}$ was combined with the one-year historical daily log-return correlation matrix $\boldsymbol{\rho}$ to construct a forward-looking positive semidefinite covariance matrix $\boldsymbol{\Sigma}_{IV} = \mathbf{D}_{IV}\boldsymbol{\rho}\mathbf{D}_{IV}$. The resulting IV-based covariance matrix was then incorporated into the BL estimation and MOOP framework described in Section~\ref{sec:model}.
+
+\subsubsection{Constraint-Handling Repair Operators}
+
+When applying MO-BPBO (Section~\ref{sc:mobpbo}) and the competing MAs to the BSL MOOP in Eq.~\eqref{eq:multiobjective}, each decision vector $\mathbf{x}_i \in [0, 1]^{N_{\mathrm{asset}}}$ is mapped onto the feasible budget and long-only simplex $\mathcal{W}$ through:
+\begin{equation}
+    w_{i,j} = \frac{\max(x_{i,j}, 0)}{\sum_{k=1}^{N_{\mathrm{asset}}} \max(x_{i,k}, 0)}, \quad \text{for } j = 1, 2, \ldots, N_{\mathrm{asset}}.
+    \label{eq:simplex_repair}
+\end{equation}
+
+To examine the practical applicability of the framework beyond convex long-only allocations, an NP-hard Mixed-Integer Quadratic Programming (MIQP) extension incorporating cardinality and weight floor constraints is also considered:
+\begin{equation}
+    \sum_{j=1}^{N_{\mathrm{asset}}} z_{i,j} = N_{\mathrm{con}}, \quad \text{where } l_b z_{i,j} \le w_{i,j} \le z_{i,j}, \quad z_{i,j} \in \{0, 1\}, \quad \forall j \in \{1, 2, \ldots, N_{\mathrm{asset}}\},
+    \label{eq:cardinality}
+\end{equation}
+where $N_{\mathrm{con}}$ is the exact number of active holdings and $l_b = 0.05$ ($5\%$) is the minimum buy-in threshold. Feasibility is enforced through an exact closed-form $\mathcal{O}(N_{\mathrm{con}})$ repair operator that selects the top-$N_{\mathrm{con}}$ index set $\mathcal{I}_i$ of $\mathbf{x}_i$ and maps them through $w_{i,j} = l_b + (1 - N_{\mathrm{con}} l_b)\, x_{i,j} / \sum_{k \in \mathcal{I}_i} x_{i,k}$ for $j \in \mathcal{I}_i$ (and $w_{i,j}=0$ otherwise).
+
+\subsubsection{Benchmark Algorithms and Experimental Setup}
+
+Experiments were conducted using a risk-free rate of $r_f = 0.04$, a baseline risk-aversion parameter of $\delta = 2.5$, and a prior uncertainty of $\tau = 0.05$. Two representative investor views were specified in Eq.~\eqref{eq:views}, with an absolute view predicting an annualized return of $12\%$ for AZN.L and a relative view indicating that BP.L would outperform VOD.L by $4\%$. The proportional view uncertainty matrix was defined as a diagonal matrix whose elements correspond to the diagonal of $\mathbf{P}(\tau\boldsymbol{\Sigma}_{IV})\mathbf{P}^T$, i.e., $\boldsymbol{\Omega} = \mathrm{diag}(\mathbf{P}(\tau \boldsymbol{\Sigma}_{IV})\mathbf{P}^T)$.
+
+MO-BPBO was benchmarked against eight multi-objective MAs: Multi-Objective Border Collie Optimization (MO-BCO), Multi-Objective Cheetah-Inspired Optimization (MO-CCO), Multi-Objective Chaos Game Optimization (MO-CGO), Multi-Objective Divine Religions Algorithm (MO-DRA), Multi-Objective Educational Competition Optimizer (MO-ECO), Multi-Objective Evolutionary Algorithm based on Decomposition (MOEA/D), Multi-Objective Particle Swarm Optimization (MOPSO), and Non-dominated Sorting Genetic Algorithm II (NSGA-II). All MAs were executed using a population size of $N_{\mathrm{pop}} = 100$ over $1,000$ generations across $30$ random seeds. Exact approximation solutions obtained using the $\varepsilon$-constraint method combined with the Sequential Least Squares Programming (SLSQP) algorithm were used to establish the ground-truth Pareto reference set $\mathcal{R}$.
+
+\subsubsection{Evaluation Metrics and Statistical Validation}
+
+Algorithmic performance was evaluated using five complementary indicators:
+\begin{itemize}
+    \item \emph{Best Sharpe Ratio (SR):} $\max_{\mathbf{w} \in \mathcal{A}} (\mathbf{w}^T \boldsymbol{\mu}_{BSL} - r_f)/\sqrt{\mathbf{w}^T \boldsymbol{\Sigma}_{IV} \mathbf{w}}$, where $\mathcal{A}$ denotes the approximated Pareto front.
+    \item \emph{Hypervolume (HV):} Exact 2D Lebesgue measure dominated by $\mathcal{A}$ with respect to a shared reference point $\mathbf{r}_{\mathrm{ref}} = [-\min(\boldsymbol{\mu}_{BSL}) + 0.01,\; \max(\mathrm{diag}(\boldsymbol{\Sigma}_{IV})) + 0.02]^T$.
+    \item \emph{Inverted Generational Distance (IGD):} Mean normalized Euclidean distance from $\mathcal{R}$ to the nearest solution in $\mathcal{A}$, where lower values indicate better approximation.
+    \item \emph{Schott's Spacing (SP):} Standard deviation of nearest-neighbor distances along $\mathcal{A}$, where lower values indicate more uniform spacing.
+    \item \emph{Runtime:} Wall-clock execution time per run in seconds.
+\end{itemize}
+Portfolio diversification and downside risk were quantified via the Herfindahl--Hirschman Index, $\mathrm{HHI} = \sum_{i=1}^{N_{\mathrm{asset}}} w_i^2$, Effective Number of Assets, $N_{\mathrm{eff}} = 1/\mathrm{HHI}$, Shannon Entropy, $H = -\sum_{w_i>0} w_i \ln w_i$, and 1-day 95\% Value-at-Risk ($\text{VaR}_{95\%}$) and Conditional Value-at-Risk ($\text{CVaR}_{95\%}$). Statistical significance across the 30 runs was verified using the omnibus Friedman test at significance level $\alpha = 0.05$, Nemenyi Critical Difference diagrams, and pairwise Wilcoxon signed-rank tests with Holm--Bonferroni correction and Vargha--Delaney $\hat{A}_{12}$ effect sizes.
+
+\section{Results and Discussion}
+\label{sec:results}
+
+\subsection{Asset Universe and Single-Stock Pareto Analysis}
+
+The 22 FTSE~100 constituent stocks exhibit substantial heterogeneity in their risk and return characteristics, as shown in Table~\ref{tab:assets} and Figure~\ref{fig:pareto_overview}(a). Implied volatilities span from the lowest level in NG.L to the highest in LLOY.L, reflecting wide differences in market-implied uncertainty across sectors. Likewise, the BSL posterior expected returns vary considerably across the universe, from BP.L at the lower end to LLOY.L at the upper end, and diverge from the corresponding equilibrium priors because of the investor views incorporated through the BL framework. Specifically, the positive absolute view on AZN.L lifts its posterior expected return above its equilibrium prior, whereas the relative view involving BP.L shifts its posterior estimate downward. As a result, only four individual stocks, namely, NG.L, AZN.L, BARC.L, and LLOY.L, occupy the single-stock non-dominated frontier in Figure~\ref{fig:pareto_overview}(a).
+
+Comparing these single-stock positions in Figure~\ref{fig:pareto_overview}(a) with the exact SLSQP allocations in Table~\ref{tab:assets} highlights the structural benefits of multi-asset diversification. Combining low-volatility defensive equities such as HLN.L, NG.L, and BP.L shifts the efficient frontier markedly leftward, reducing minimum portfolio volatility well below that of any individual constituent. Conversely, the maximum-Sharpe allocation concentrates capital in view-supported and high-return assets, led by AZN.L, LLOY.L, and BATS.L, demonstrating how the BSL framework channels investor views into risk-adjusted portfolio tilts.
+
+\begin{table}[htbp]
+\centering
+\caption{BSL parameters and exact SLSQP allocations for the 22 FTSE~100 constituents.}
+\label{tab:assets}
+\scriptsize
+\begin{tabular}{llrrrrrr}
+\hline
+LSE Ticker & Company & $\sigma_{IV}$ (\%) & $w^*$ (\%) & $\pi_{IV}$ (\%) & $\mu_{BSL}$ (\%) & $w_{\mathrm{minVar}}$ (\%) & $w_{\mathrm{maxSR}}$ (\%) \\
+\hline
+AZN.L  & AstraZeneca              & 29.7276 & 13.9669 &  6.9800 &  9.5700 &  2.2900 & 42.4300 \\
+BARC.L & Barclays                 & 39.8838 &  3.4265 &  9.9100 & 10.4200 &  2.6300 &  0.0000 \\
+BATS.L & British American Tobacco & 30.3108 &  6.3423 &  6.3300 &  7.7000 &  0.0000 & 14.6100 \\
+BP.L   & BP                       & 34.0528 &  5.4144 &  2.9800 &  2.7700 & 12.8100 &  0.0000 \\
+CCEP.L & Coca-Cola Europacific    & 26.1806 &  2.5292 &  4.7000 &  5.4500 &  3.3400 &  0.0000 \\
+DGE.L  & Diageo                   & 30.6001 &  2.7704 &  4.5300 &  5.2800 &  0.0000 &  0.0000 \\
+GSK.L  & GSK plc                  & 30.4065 &  5.0014 &  6.9700 &  8.5700 &  0.0000 &  2.3500 \\
+HLN.L  & Haleon                   & 24.0462 &  2.0182 &  2.7600 &  3.4400 & 18.0000 &  0.0000 \\
+HSBA.L & HSBC                     & 29.7904 & 13.6644 &  8.7200 &  9.1000 &  0.3700 &  9.5200 \\
+LLOY.L & Lloyds Banking Group     & 43.1740 &  3.4536 & 11.4300 & 11.9600 &  0.0000 & 23.3400 \\
+NG.L   & National Grid plc        & 20.8162 &  4.0569 &  5.1300 &  5.8200 & 14.5900 &  0.0000 \\
+NWG.L  & NatWest Group            & 35.9056 &  2.9644 &  8.7500 &  9.1500 &  1.0700 &  0.0000 \\
+PRU.L  & Prudential plc           & 33.1622 &  1.4913 &  7.5200 &  7.7800 &  5.5000 &  0.0000 \\
+PSON.L & Pearson plc              & 25.9506 &  0.5104 &  2.8300 &  3.2700 &  9.1600 &  0.0000 \\
+REL.L  & RELX                     & 32.6047 &  3.4023 &  2.3400 &  2.8700 &  4.6500 &  0.0000 \\
+RIO.L  & Rio Tinto                & 38.7251 &  5.9302 &  9.0000 &  9.3300 &  0.6200 &  7.7600 \\
+RTO.L  & Rentokil Initial         & 26.5810 &  0.6101 &  2.6700 &  3.1400 &  9.8600 &  0.0000 \\
+SHEL.L & Shell plc                & 27.9596 & 12.9743 &  4.3400 &  4.3600 &  6.2700 &  0.0000 \\
+SN.L   & Smith \& Nephew          & 32.0649 &  0.6304 &  4.8600 &  5.7400 &  0.0000 &  0.0000 \\
+ULVR.L & Unilever                 & 24.5732 &  7.0375 &  4.5000 &  5.3400 &  4.1600 &  0.0000 \\
+VOD.L  & Vodafone Group           & 28.1716 &  1.5234 &  4.7800 &  4.6100 &  3.7600 &  0.0000 \\
+WPP.L  & WPP                      & 36.3759 &  0.2815 &  3.5800 &  3.8600 &  0.9100 &  0.0000 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/Single Stock Pareto Frontier.png}
+        \\(a) Single-stock risk--return profile
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/Pareto Front Comparison.png}
+        \\(b) Metaheuristic Pareto frontiers
+    \end{minipage}
+    \caption{Single-stock risk--return profile and metaheuristic Pareto frontier comparison.}
+    \label{fig:pareto_overview}
+\end{figure}
+
+\subsection{Pareto Front Comparison and Convergence Analysis}
+
+Figures~\ref{fig:pareto_overview}(b) and~\ref{fig:convergence} jointly illustrate the frontier approximation quality and search dynamics of all nine metaheuristics relative to the exact SLSQP benchmark. In Figure~\ref{fig:pareto_overview}(b), MO-BPBO, NSGA-II, MOEA/D, MO-BCO, and MO-CGO trace the complete SLSQP boundary from the minimum-variance region to the maximum-return endpoint. This broad frontier coverage is supported by the convergence trajectories in Figure~\ref{fig:convergence}, where MO-BPBO achieves rapid early gains in both Best SR and HV during the initial generations, outpacing NSGA-II, MOEA/D, and MO-CGO in early HV expansion and maintaining steady, low-variance performance through the end of the run.
+
+By contrast, MO-CCO, MOPSO, and MO-DRA exhibit premature stagnation in both Figures~\ref{fig:pareto_overview}(b) and~\ref{fig:convergence}. Their convergence curves plateau early below the leading algorithms, preventing their approximated fronts from reaching the high-return tail of the exact SLSQP frontier. These contrasting trajectories confirm that MO-BPBO's combination of density-aware prey selection and four predatory movement operators sustains both rapid initial exploitation and broad frontier exploration across generations.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/Benchmark 30 Runs Convergence/Convergence Best Sharpe Ratio.png}
+        \\(a) Best SR
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/Benchmark 30 Runs Convergence/Convergence Hypervolume.png}
+        \\(b) HV
+    \end{minipage}
+    \caption{Mean convergence curves over 30 runs across nine metaheuristics.}
+    \label{fig:convergence}
+\end{figure}
+
+\subsection{Multi-Run Statistical Benchmark and Non-Parametric Tests}
+
+Table~\ref{tab:benchmark_30} together with Figures~\ref{fig:friedman_heatmap} and~\ref{fig:cd_diagrams} summarize the 30-run statistical benchmark across all five performance indicators. The omnibus Friedman test confirms highly significant differences among the nine algorithms on every metric, while Figure~\ref{fig:friedman_heatmap} illustrates the per-metric Mean and Std ranks alongside the combined overall average rank ordered from best to worst. Complementing these rankings, the Friedman--Nemenyi Critical Difference analysis in Figure~\ref{fig:cd_diagrams} places MO-BPBO in the top statistically indistinguishable clique for Best SR, HV, and IGD. Notably, when performance and cross-run consistency are evaluated jointly across all indicators in Figure~\ref{fig:friedman_heatmap}, MO-BPBO achieves the top overall rank, driven by its leading stability in IGD and competitive consistency across every metric in Table~\ref{tab:benchmark_30}, while significantly outperforming MOEA/D in frontier approximation quality.
+
+\begin{table}[htbp]
+\centering
+\caption{30-run benchmark results across nine metaheuristics (Mean $\pm$ Std).}
+\label{tab:benchmark_30}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\hline
+Algorithm & Best SR ($\uparrow$) & HV ($\uparrow$) & IGD ($\downarrow$) & Spacing ($\downarrow$) & Runtime (s, $\downarrow$) \\
+\hline
+MO-BCO  & $2.4834 \times 10^{-1} \pm 6.8683 \times 10^{-4}$ & $1.6894 \times 10^{-2} \pm 1.0043 \times 10^{-5}$ & $6.4080 \times 10^{-3} \pm 7.6215 \times 10^{-4}$ & $8.0789 \times 10^{-4} \pm 7.2533 \times 10^{-5}$ & $4.3780 \times 10^{1} \pm 2.2223 \times 10^{0}$ \\
+MO-BPBO & $2.4850 \times 10^{-1} \pm 4.6636 \times 10^{-4}$ & $1.6895 \times 10^{-2} \pm 7.1421 \times 10^{-6}$ & $6.6584 \times 10^{-3} \pm 5.9408 \times 10^{-4}$ & $8.0983 \times 10^{-4} \pm 6.0155 \times 10^{-5}$ & $4.2110 \times 10^{1} \pm 6.1035 \times 10^{-1}$ \\
+MO-CCO  & $2.4203 \times 10^{-1} \pm 9.6382 \times 10^{-4}$ & $1.5211 \times 10^{-2} \pm 2.2169 \times 10^{-4}$ & $6.2570 \times 10^{-2} \pm 1.3234 \times 10^{-2}$ & $4.7949 \times 10^{-4} \pm 2.8407 \times 10^{-4}$ & $6.0524 \times 10^{1} \pm 1.9071 \times 10^{0}$ \\
+MO-CGO  & $2.4632 \times 10^{-1} \pm 8.7619 \times 10^{-4}$ & $1.6841 \times 10^{-2} \pm 5.6429 \times 10^{-5}$ & $7.9431 \times 10^{-3} \pm 1.4112 \times 10^{-3}$ & $8.0550 \times 10^{-4} \pm 2.7364 \times 10^{-4}$ & $8.7781 \times 10^{1} \pm 2.7176 \times 10^{0}$ \\
+MO-DRA  & $2.0271 \times 10^{-1} \pm 1.2894 \times 10^{-2}$ & $1.2347 \times 10^{-2} \pm 1.2466 \times 10^{-3}$ & $1.8006 \times 10^{-1} \pm 5.2010 \times 10^{-2}$ & $3.9449 \times 10^{-4} \pm 8.5718 \times 10^{-4}$ & $4.1222 \times 10^{1} \pm 1.1067 \times 10^{0}$ \\
+MO-ECO  & $2.4581 \times 10^{-1} \pm 1.4363 \times 10^{-3}$ & $1.6795 \times 10^{-2} \pm 1.8131 \times 10^{-5}$ & $1.1788 \times 10^{-2} \pm 1.2774 \times 10^{-3}$ & $1.2418 \times 10^{-3} \pm 2.0284 \times 10^{-4}$ & $9.2784 \times 10^{1} \pm 2.2527 \times 10^{0}$ \\
+MOEA/D  & $2.4935 \times 10^{-1} \pm 5.5945 \times 10^{-5}$ & $1.6897 \times 10^{-2} \pm 1.5614 \times 10^{-5}$ & $9.0140 \times 10^{-3} \pm 1.0636 \times 10^{-3}$ & $1.7599 \times 10^{-3} \pm 6.7113 \times 10^{-5}$ & $1.0931 \times 10^{2} \pm 4.1331 \times 10^{1}$ \\
+MOPSO   & $2.4231 \times 10^{-1} \pm 2.0815 \times 10^{-3}$ & $1.4507 \times 10^{-2} \pm 3.6482 \times 10^{-4}$ & $1.0134 \times 10^{-1} \pm 1.2246 \times 10^{-2}$ & $1.4370 \times 10^{-4} \pm 2.8652 \times 10^{-5}$ & $2.9734 \times 10^{2} \pm 4.5127 \times 10^{0}$ \\
+NSGA-II & $2.4819 \times 10^{-1} \pm 5.6431 \times 10^{-4}$ & $1.6898 \times 10^{-2} \pm 5.2353 \times 10^{-6}$ & $6.3426 \times 10^{-3} \pm 6.7355 \times 10^{-4}$ & $8.6955 \times 10^{-4} \pm 7.4374 \times 10^{-5}$ & $3.0735 \times 10^{1} \pm 5.0356 \times 10^{-1}$ \\
+\hline
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{Figures/Friedman Average Ranks Heatmap.png}
+    \caption{Friedman mean ranks, standard deviation ranks, and overall average ranks across 30 runs.}
+    \label{fig:friedman_heatmap}
+\end{figure}
+
+Examining accuracy alongside computational cost across Table~\ref{tab:benchmark_30} and Figures~\ref{fig:friedman_heatmap} and~\ref{fig:cd_diagrams} further highlights MO-BPBO's practical efficiency. Although MOEA/D attains strong SR ranks and MOPSO achieves tight spacing, MOEA/D incurs substantial runtime overhead with high variance and MOPSO suffers from poor frontier convergence alongside the slowest execution time. In contrast, MO-BPBO delivers top-tier multi-objective accuracy while running substantially faster than MOEA/D and MOPSO with highly stable execution times.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[b]{0.49\textwidth}\centering\includegraphics[width=\textwidth]{Figures/Critical Difference Diagrams/CD Best Sharpe Ratio.png}\\(a) Best SR\end{minipage}\hfill
+    \begin{minipage}[b]{0.49\textwidth}\centering\includegraphics[width=\textwidth]{Figures/Critical Difference Diagrams/CD Hypervolume.png}\\(b) HV\end{minipage}\\[0.6em]
+    \begin{minipage}[b]{0.49\textwidth}\centering\includegraphics[width=\textwidth]{Figures/Critical Difference Diagrams/CD IGD.png}\\(c) Inverted Generational Distance (IGD)\end{minipage}\hfill
+    \begin{minipage}[b]{0.49\textwidth}\centering\includegraphics[width=\textwidth]{Figures/Critical Difference Diagrams/CD Runtime.png}\\(d) Computational Runtime\end{minipage}
+    \caption{Friedman--Nemenyi Critical Difference diagrams across 30 runs.}
+    \label{fig:cd_diagrams}
+\end{figure}
+
+\subsection{Portfolio Weight Distribution Analysis}
+
+Figures~\ref{fig:weights_heatmap} and~\ref{fig:weights_boxplots} examine the mean Best-SR portfolio allocations and their cross-run stability across all nine metaheuristics relative to the exact SLSQP benchmark. In Figure~\ref{fig:weights_heatmap}, MO-BPBO consistently concentrates capital into five core holdings, namely, AZN.L, LLOY.L, BATS.L, HSBA.L, and RIO.L, closely mirroring the exact SLSQP allocation structure. Its boxplots in Figure~\ref{fig:weights_boxplots} further show compact interquartile ranges across these dominant positions, indicating reproducible asset selection across independent runs.
+
+Conversely, MO-CCO, MOPSO, and MO-DRA fail to prune suboptimal constituents in Figure~\ref{fig:weights_heatmap} and exhibit wide dispersion across numerous minor holdings in Figure~\ref{fig:weights_boxplots}. Retaining large numbers of noisy, low-weight positions dilutes risk-adjusted performance and increases potential rebalancing complexity. MO-BPBO's ability to isolate a sparse, stable core portfolio therefore enhances both solution quality and practical implementability.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.98\textwidth]{Figures/Portfolio Weights Allocation Heatmap.png}
+    \caption{Mean Best-SR portfolio weights over 30 runs versus exact SLSQP.}
+    \label{fig:weights_heatmap}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[b]{0.32\textwidth}\centering\includegraphics[width=\textwidth]{Figures/Portfolio Weights Distribution/MO-BCO.png}\\{\scriptsize (a) MO-BCO}\end{minipage}\hfill
+    \begin{minipage}[b]{0.32\textwidth}\centering\includegraphics[width=\textwidth]{Figures/Portfolio Weights Distribution/MO-BPBO.png}\\{\scriptsize (b) MO-BPBO}\end{minipage}\hfill
+    \begin{minipage}[b]{0.32\textwidth}\centering\includegraphics[width=\textwidth]{Figures/Portfolio Weights Distribution/MO-CCO.png}\\{\scriptsize (c) MO-CCO}\end{minipage}\\[0.5em]
+    \begin{minipage}[b]{0.32\textwidth}\centering\includegraphics[width=\textwidth]{Figures/Portfolio Weights Distribution/MO-CGO.png}\\{\scriptsize (d) MO-CGO}\end{minipage}\hfill
+    \begin{minipage}[b]{0.32\textwidth}\centering\includegraphics[width=\textwidth]{Figures/Portfolio Weights Distribution/MO-DRA.png}\\{\scriptsize (e) MO-DRA}\end{minipage}\hfill
+    \begin{minipage}[b]{0.32\textwidth}\centering\includegraphics[width=\textwidth]{Figures/Portfolio Weights Distribution/MO-ECO.png}\\{\scriptsize (f) MO-ECO}\end{minipage}\\[0.5em]
+    \begin{minipage}[b]{0.32\textwidth}\centering\includegraphics[width=\textwidth]{Figures/Portfolio Weights Distribution/MOEA-D.png}\\{\scriptsize (g) MOEA/D}\end{minipage}\hfill
+    \begin{minipage}[b]{0.32\textwidth}\centering\includegraphics[width=\textwidth]{Figures/Portfolio Weights Distribution/MOPSO.png}\\{\scriptsize (h) MOPSO}\end{minipage}\hfill
+    \begin{minipage}[b]{0.32\textwidth}\centering\includegraphics[width=\textwidth]{Figures/Portfolio Weights Distribution/NSGA-II.png}\\{\scriptsize (i) NSGA-II}\end{minipage}
+    \caption{Distribution of Best-SR portfolio weights across 30 runs.}
+    \label{fig:weights_boxplots}
+\end{figure}
+
+\subsection{Model Ablation Study}
+
+To isolate the marginal contribution of implied-volatility covariance and Black--Litterman views, Table~\ref{tab:ablation_profiles} and Figure~\ref{fig:ablation_cardinality}(a) compare three model variants under MO-BPBO, namely, BS Equilibrium without investor views, historical Black--Litterman, and the proposed BSL model. Across the entire risk--return plane in Figure~\ref{fig:ablation_cardinality}(a), the proposed BSL frontier lies strictly above both ablated baselines, confirming that neither option-implied covariance nor investor views alone can match their combined effect. This geometric dominance translates into a substantially higher SR and expected return in Table~\ref{tab:ablation_profiles}.
+
+Examining the diversification and downside risk indicators in Table~\ref{tab:ablation_profiles} alongside Figure~\ref{fig:ablation_cardinality}(a) further reveals why the integrated BSL formulation is advantageous. Historical Black--Litterman produces the highest portfolio concentration and elevated tail risk because backward-looking volatility estimates understate forward-looking uncertainty in several holdings. By contrast, incorporating option-implied volatility within BSL moderates concentration relative to historical Black--Litterman and achieves the lowest empirical conditional tail risk among all three variants.
+
+\begin{table}[htbp]
+\centering
+\caption{Model ablation study and representative investor risk profiles using MO-BPBO.}
+\label{tab:ablation_profiles}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrr}
+\hline
+Configuration & Return (\%) & Vol (\%) & SR & Active & HHI & Eff.\ $N$ & Entropy & $\text{VaR}_{95\%}^{\mathrm{hist}}$ (\%) & $\text{CVaR}_{95\%}^{\mathrm{hist}}$ (\%) \\
+\hline
+\multicolumn{10}{l}{\textit{Model ablation variants}} \\
+BS Equilibrium (No BL)    &  8.8200 & 24.9900 & 0.1929 &  5 & 0.2285 & 4.3800 & 1.5410 & 1.9500 & 2.5100 \\
+Black--Litterman (BL-Hist) &  8.5800 & 21.2900 & 0.2152 &  3 & 0.4428 & 2.2600 & 0.9135 & 2.1100 & 2.6200 \\
+Proposed BSL              &  9.9500 & 23.9800 & 0.2484 &  4 & 0.3087 & 3.2400 & 1.2853 & 2.0600 & 2.5000 \\
+\hline
+\multicolumn{10}{l}{\textit{Representative investor risk profiles (Proposed BSL)}} \\
+Conservative (Min-Risk)   &  4.4200 & 12.8000 & 0.0325 & 10 & 0.1370 & 7.3000 & 2.1116 & 1.3300 & 1.8100 \\
+Balanced (Max-SR)         &  9.9500 & 23.9800 & 0.2484 &  4 & 0.3087 & 3.2400 & 1.2853 & 2.0600 & 2.5000 \\
+Aggressive (Max-Return)   & 11.9600 & 43.1700 & 0.1844 &  1 & 1.0000 & 1.0000 & 0.0000 & 2.8800 & 3.9000 \\
+\hline
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/Model Ablation Pareto Front.png}
+        \\(a) Model ablation comparison
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/Constrained Cardinality Pareto Front.png}
+        \\(b) Cardinality and floor constraints
+    \end{minipage}
+    \caption{BSL Pareto frontier comparisons under model ablation and cardinality-constrained settings.}
+    \label{fig:ablation_cardinality}
+\end{figure}
+
+\subsection{Parameter Sensitivity Analysis ($\delta$ and $\tau$)}
+
+Tables~\ref{tab:sensitivity_delta} and~\ref{tab:sensitivity_tau}, together with Figure~\ref{fig:sensitivity}, examine how the BSL Pareto frontier responds to the market risk-aversion parameter $\delta$ and the prior uncertainty parameter $\tau$. As shown in Figure~\ref{fig:sensitivity}(a) and Table~\ref{tab:sensitivity_delta}, when $\delta$ approaches zero, the equilibrium prior vanishes and the optimization collapses onto a single view-driven asset. Increasing $\delta$ progressively strengthens the equilibrium anchor, shifting the efficient frontier upward and expanding the active portfolio from a single holding to seven diversified constituents while steadily improving both expected return and SR.
+
+In contrast, Figure~\ref{fig:sensitivity}(b) and Table~\ref{tab:sensitivity_tau} demonstrate that varying $\tau$ leaves the entire Pareto frontier, Best SR, and active asset count completely unchanged. All four tested $\tau$ curves coincide visually in Figure~\ref{fig:sensitivity}(b), providing empirical confirmation of theoretical $\tau$-invariance when the view error covariance $\boldsymbol{\Omega}$ is scaled proportionally to the prior covariance matrix. Consequently, practitioners can calibrate $\delta$ to reflect market risk appetite without concern that arbitrary choices of $\tau$ will distort the resulting efficient frontier.
+
+\begin{table}[htbp]
+\centering
+\caption{Sensitivity of BSL Pareto frontiers to risk-aversion parameter $\delta$.}
+\label{tab:sensitivity_delta}
+\scriptsize
+\begin{tabular}{rrrrrr}
+\hline
+$\delta$ & Best SR & Best Return (\%) & Best Vol (\%) & Max Return (\%) & Active Assets ($\ge 1\%$) \\
+\hline
+$0.0000$ & $7.0834 \times 10^{-2}$ & $6.1100 \times 10^{0}$ & $2.9730 \times 10^{1}$ & $6.1100 \times 10^{0}$ & 1 \\
+$5.0000 \times 10^{-1}$ & $9.4122 \times 10^{-2}$ & $6.8000 \times 10^{0}$ & $2.9730 \times 10^{1}$ & $6.8000 \times 10^{0}$ & 1 \\
+$1.0000 \times 10^{0}$ & $1.1857 \times 10^{-1}$ & $7.3100 \times 10^{0}$ & $2.7900 \times 10^{1}$ & $7.4900 \times 10^{0}$ & 2 \\
+$1.5000 \times 10^{0}$ & $1.5362 \times 10^{-1}$ & $8.0800 \times 10^{0}$ & $2.6580 \times 10^{1}$ & $8.1800 \times 10^{0}$ & 2 \\
+$2.0000 \times 10^{0}$ & $1.9804 \times 10^{-1}$ & $8.7900 \times 10^{0}$ & $2.4170 \times 10^{1}$ & $9.8500 \times 10^{0}$ & 5 \\
+$2.5000 \times 10^{0}$ & $2.4779 \times 10^{-1}$ & $1.0130 \times 10^{1}$ & $2.4750 \times 10^{1}$ & $1.1970 \times 10^{1}$ & 4 \\
+$3.0000 \times 10^{0}$ & $3.0270 \times 10^{-1}$ & $1.0540 \times 10^{1}$ & $2.1620 \times 10^{1}$ & $1.4080 \times 10^{1}$ & 5 \\
+$3.5000 \times 10^{0}$ & $3.5983 \times 10^{-1}$ & $1.1970 \times 10^{1}$ & $2.2150 \times 10^{1}$ & $1.6200 \times 10^{1}$ & 5 \\
+$4.0000 \times 10^{0}$ & $4.2496 \times 10^{-1}$ & $1.3000 \times 10^{1}$ & $2.1190 \times 10^{1}$ & $1.8320 \times 10^{1}$ & 7 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Invariance of BSL Pareto frontiers to prior uncertainty parameter $\tau$.}
+\label{tab:sensitivity_tau}
+\scriptsize
+\begin{tabular}{rrrrrr}
+\hline
+$\tau$ & Best SR & Best Return (\%) & Best Vol (\%) & Max Return (\%) & Active Assets ($\ge 1\%$) \\
+\hline
+$1.0000 \times 10^{-2}$ & $2.4779 \times 10^{-1}$ & $1.0130 \times 10^{1}$ & $2.4750 \times 10^{1}$ & $1.1970 \times 10^{1}$ & 4 \\
+$5.0000 \times 10^{-2}$ & $2.4779 \times 10^{-1}$ & $1.0130 \times 10^{1}$ & $2.4750 \times 10^{1}$ & $1.1970 \times 10^{1}$ & 4 \\
+$1.0000 \times 10^{-1}$ & $2.4779 \times 10^{-1}$ & $1.0130 \times 10^{1}$ & $2.4750 \times 10^{1}$ & $1.1970 \times 10^{1}$ & 4 \\
+$2.5000 \times 10^{-1}$ & $2.4779 \times 10^{-1}$ & $1.0130 \times 10^{1}$ & $2.4750 \times 10^{1}$ & $1.1970 \times 10^{1}$ & 4 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[b]{0.49\textwidth}\centering\includegraphics[width=\textwidth]{Figures/Sensitivity Analysis/Sensitivity Delta Pareto Front.png}\\(a) Sensitivity to $\delta$\end{minipage}\hfill
+    \begin{minipage}[b]{0.49\textwidth}\centering\includegraphics[width=\textwidth]{Figures/Sensitivity Analysis/Sensitivity Tau Pareto Front.png}\\(b) Invariance to $\tau$\end{minipage}
+    \caption{Parameter sensitivity of the BSL Pareto frontier.}
+    \label{fig:sensitivity}
+\end{figure}
+
+\subsection{Cardinality and Floor Constraints}
+
+Table~\ref{tab:cardinality} and Figure~\ref{fig:ablation_cardinality}(b) evaluate MO-BPBO under discrete cardinality constraints and a $5\%$ minimum buy-in floor. As seen in Figure~\ref{fig:ablation_cardinality}(b), overly tight cardinality restricts low-risk diversification in the left tail of the frontier, whereas imposing a large cardinality forces capital into lower-return constituents, truncating the upper-return segment until the portfolio degenerates toward an equal-weight allocation at the maximum cardinality tested. This structural trade-off is reflected in Table~\ref{tab:cardinality}, where HV and maximum single-asset weight decline monotonically as the required number of active holdings increases.
+
+Notably, both Table~\ref{tab:cardinality} and Figure~\ref{fig:ablation_cardinality}(b) identify a five-asset cardinality constraint as an effective institutional sweet spot. Under this setting, MO-BPBO achieves the highest SR across all constrained and unconstrained runs while simultaneously lowering concentration and increasing the effective number of assets relative to the unconstrained baseline. Imposing a moderate cardinality and floor constraint therefore enhances diversification without sacrificing risk-adjusted efficiency.
+
+\begin{table}[htbp]
+\centering
+\caption{MO-BPBO performance under cardinality and floor constraints.}
+\label{tab:cardinality}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\hline
+Constraint Setting & $N_{\mathrm{con}}$ & Floor Bound & Best SR & HV & Max Weight (\%) & HHI & Eff.\ $N$ \\
+\hline
+Unconstrained (BSL) & 4 & $w_i \ge 0\%$ & $2.4837 \times 10^{-1}$ & $1.6888 \times 10^{-2}$ & $4.3060 \times 10^{1}$ & $3.0867 \times 10^{-1}$ & $3.2400 \times 10^{0}$ \\
+Cardinality $N_{\mathrm{con}}=3$ & 3 & $w_i \ge 5\%$ & $2.4623 \times 10^{-1}$ & $1.6342 \times 10^{-2}$ & $4.5770 \times 10^{1}$ & $3.6321 \times 10^{-1}$ & $2.7500 \times 10^{0}$ \\
+Cardinality $N_{\mathrm{con}}=5$ & 5 & $w_i \ge 5\%$ & $2.4919 \times 10^{-1}$ & $1.6468 \times 10^{-2}$ & $4.1560 \times 10^{1}$ & $2.6558 \times 10^{-1}$ & $3.7700 \times 10^{0}$ \\
+Cardinality $N_{\mathrm{con}}=8$ & 8 & $w_i \ge 5\%$ & $2.4706 \times 10^{-1}$ & $1.6041 \times 10^{-2}$ & $3.9140 \times 10^{1}$ & $2.1771 \times 10^{-1}$ & $4.5900 \times 10^{0}$ \\
+Cardinality $N_{\mathrm{con}}=10$ & 10 & $w_i \ge 5\%$ & $2.4394 \times 10^{-1}$ & $1.5408 \times 10^{-2}$ & $3.9540 \times 10^{1}$ & $2.0436 \times 10^{-1}$ & $4.8900 \times 10^{0}$ \\
+Cardinality $N_{\mathrm{con}}=15$ & 15 & $w_i \ge 5\%$ & $2.2223 \times 10^{-1}$ & $1.2335 \times 10^{-2}$ & $2.3470 \times 10^{1}$ & $9.7639 \times 10^{-2}$ & $1.0240 \times 10^{1}$ \\
+Cardinality $N_{\mathrm{con}}=20$ & 20 & $w_i \ge 5\%$ & $1.6780 \times 10^{-1}$ & $9.1420 \times 10^{-3}$ & $5.0000 \times 10^{0}$ & $5.0000 \times 10^{-2}$ & $2.0000 \times 10^{1}$ \\
+\hline
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Investor Risk Profiles and Managerial Implications}
+
+Table~\ref{tab:ablation_profiles} and Figure~\ref{fig:profiles} compare three representative investor profiles extracted from MO-BPBO's BSL Pareto frontier. The Conservative profile sits at the minimum-variance anchor of the frontier and spreads capital across ten defensive holdings to minimize volatility and downside tail risk. Moving along the frontier, the Balanced profile maximizes SR through concentrated positions led by AZN.L, LLOY.L, and BATS.L, whereas the Aggressive profile allocates entirely to LLOY.L to pursue maximum expected return at the expense of substantially higher volatility and tail risk.
+
+These contrasting allocations in Figure~\ref{fig:profiles} and their risk metrics in Table~\ref{tab:ablation_profiles} offer practical guidance for portfolio managers. Because MO-BPBO generates a well-spread approximation of the entire Pareto frontier in a single run, decision-makers can map explicit institutional mandates, such as tail-risk budgets, concentration limits, or target return thresholds, directly onto transparent asset allocations without repeatedly re-solving the optimization model. In particular, the Balanced profile illustrates how view-informed BSL estimates can concentrate risk budget into high-conviction equities while maintaining superior risk-adjusted efficiency.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.90\textwidth]{Figures/Investor Risk Profiles Allocation.png}
+    \caption{Portfolio allocation breakdown across investor risk profiles.}
+    \label{fig:profiles}
+\end{figure}
+
+\section{Conclusions}
+\label{sec:conclusion}
+
+This article presented a multidimensional Black--Scholes--Litterman multi-objective portfolio optimization framework solved using a Multi-Objective Birds of Prey-Based Optimization algorithm on FTSE~100 equities. Multi-run benchmarking against eight competing metaheuristics and exact SLSQP solutions confirmed through Friedman, Nemenyi Critical Difference, and Holm--Bonferroni Wilcoxon tests that MO-BPBO achieves top-tier statistical equivalence in Best SR, HV, and IGD with minimal cross-run dispersion, while running substantially faster than MOEA/D and MOPSO. Model ablation demonstrated that the proposed BSL framework strictly dominates both historical Black--Litterman and Black--Scholes equilibrium baselines while reducing empirical tail risk. Sensitivity and constrained portfolio analyses further verified the robustness of the framework and identified a five-asset floor-constrained portfolio as an effective balance between diversification and risk-adjusted efficiency. Future work will extend this framework to multi-period dynamic rebalancing with transaction costs, higher-moment implied skewness and kurtosis, and multi-market equity option universes.
+
+\section*{Acknowledgement}
+The authors would like to express their sincere gratitude to the Department of Mathematics, Faculty of Science, Technology, and Mathematics, Brawijaya University, for the support provided throughout this research.
+
+\begin{thebibliography}{999}
+\bibitem{Chikwira23}
+\newblock C. Chikwira and J.~I. Mohammed,
+\newblock \emph{The impact of the stock market on liquidity and economic growth: Evidence of volatile market},
+\newblock Economies, vol. 11, p. 155, 2023.
+
+\bibitem{Helhel26}
+\newblock Y. Helhel,
+\newblock \emph{Stock market development and economic growth nexus: Evidence from the fragile five countries},
+\newblock Economies, vol. 14, p. 52, 2026.
+
+\bibitem{Guarino24}
+\newblock A. Guarino, D. Santoro, L. Grilli, \emph{et al.},
+\newblock \emph{EvoFolio: A portfolio optimization method based on multi-objective evolutionary algorithms},
+\newblock Neural Computing and Applications, vol. 36, pp. 7221--7243, 2024.
+
+\bibitem{Nawlo26}
+\newblock M. Nawlo, F. Alkaraan, and H.~R. Katalo,
+\newblock \emph{Portfolio optimisation in the digital economy: A Treynor--Black approach},
+\newblock Journal of Risk and Financial Management, vol. 19, p. 563, 2026.
+
+\bibitem{HidalgoMarin26}
+\newblock A.~J. Hidalgo-Mar{\'i}n, A.~J. Nebro, and J. Garc{\'i}a-Nieto,
+\newblock \emph{Efficient selection of investment portfolios in real-world markets: A multi-objective optimization approach},
+\newblock Algorithms, vol. 19, p. 20, 2026.
+
+\bibitem{Lolic24}
+\newblock M. Lolic,
+\newblock \emph{Practical improvements to mean-variance optimization for multi-asset class portfolios},
+\newblock Journal of Risk and Financial Management, vol. 17, p. 183, 2024.
+
+\bibitem{Mishra26}
+\newblock B.~K. Mishra, M. Kumar, H. Fida, and B. Kala{\v{s}},
+\newblock \emph{Risk-sensitive reinforcement learning for portfolio optimization under stochastic market dynamics},
+\newblock Mathematics, vol. 14, p. 1334, 2026.
+
+\bibitem{Mba22}
+\newblock J.~C. Mba, K.~A. Ababio, and S.~K. Agyei,
+\newblock \emph{Markowitz mean-variance portfolio selection and optimization under a behavioral spectacle: New empirical evidence},
+\newblock International Journal of Financial Studies, vol. 10, p. 28, 2022.
+
+\bibitem{Liu25}
+\newblock D. Liu,
+\newblock \emph{Option pricing in the approach of integrating market risk premium: Application to OTM options},
+\newblock Analytics, vol. 4, p. 35, 2025.
+
+\bibitem{Lalwani25}
+\newblock V. Lalwani,
+\newblock \emph{Mean-variance optimization and the cross-section of stock returns},
+\newblock Global Finance Journal, vol. 66, p. 101130, 2025.
+
+\bibitem{WuSun25}
+\newblock Y. Wu and Y. Sun,
+\newblock \emph{A CVaR-based Black--Litterman model with macroeconomic cycle views for optimal asset allocation of pension funds},
+\newblock Mathematics, vol. 13, p. 4034, 2025.
+
+\bibitem{Qiao26}
+\newblock Y. Qiao, R. Qiao, and Y. Qiao,
+\newblock \emph{Portfolio optimization based on Transformer-GAN enhanced Black--Litterman framework for quantitative analysis},
+\newblock Mathematics, vol. 14, p. 2939, 2026.
+
+\bibitem{Abid25}
+\newblock I. Abid,
+\newblock \emph{Rising rates, rising risks? Unpacking the U.S. stock market response to inflation and Fed hikes (2015--2025)},
+\newblock FinTech, vol. 4, p. 57, 2025.
+
+\bibitem{Burkaltseva22}
+\newblock D. Burkaltseva, S. Niyazbekova, L. Borsch, M.~A.~K. Jallal, N. Apatova, A. Nurpeisova, A. Semenov, and A. Zhansagimova,
+\newblock \emph{Methodological foundations of the risk of the stock markets of developed and developing countries in the conditions of the crisis},
+\newblock Journal of Risk and Financial Management, vol. 15, p. 3, 2022.
+
+\bibitem{Pollak26}
+\newblock F. Poll{\'a}k, K. Kalamen, R. Vavrek, \emph{et al.},
+\newblock \emph{Understanding sectoral co-movement and investor behaviour during black swan events: A study of tech and pharma stocks during the global pandemic},
+\newblock Digital Finance, vol. 8, p. 22, 2026.
+
+\bibitem{Chen24}
+\newblock Z. Chen, Y. Li, and C.~L. Yu,
+\newblock \emph{Modeling implied volatility surface using B-splines with time-dependent coefficients predicted by tree-based machine learning methods},
+\newblock Mathematics, vol. 12, p. 1100, 2024.
+
+\bibitem{MoralesB25}
+\newblock P. Morales-Ba{\~n}uelos, S.~E. Rodr{\'i}guez Bojalil, L.~A. Quezada-T{\'e}llez, and G. Fern{\'a}ndez-Anaya,
+\newblock \emph{A general conformable Black--Scholes equation for option pricing},
+\newblock Mathematics, vol. 13, p. 1576, 2025.
+
+\bibitem{Trucios26}
+\newblock C. Truc{\'i}os,
+\newblock \emph{Hierarchical risk clustering versus traditional risk-based portfolios: An empirical out-of-sample comparison},
+\newblock Empirical Economics, vol. 70, p. 58, 2026.
+
+\bibitem{Makhadmeh}
+\newblock S.~N. Makhadmeh, S. Kassaymeh, G. Rjoub, \emph{et al.},
+\newblock \emph{Recent advances in multi-objective whale optimization algorithm, its versions and applications},
+\newblock Journal of King Saud University--Computer and Information Sciences.
+
+\bibitem{Khan25}
+\newblock A.~H. Khan, A.~M. Mohammed, and S. Li,
+\newblock \emph{Portfolio optimization: A neurodynamic approach based on spiking neural networks},
+\newblock Biomimetics, vol. 10, p. 808, 2025.
+
+\bibitem{Espiga24}
+\newblock F. Espiga-Fernández, Á. García-Sánchez, and J. Ordieres-Meré,
+\newblock \emph{A systematic approach to portfolio optimization: A comparative study of reinforcement learning agents, market signals, and investment horizons},
+\newblock Algorithms, vol. 17, p. 570, 2024.
+
+\bibitem{MillanPalacios25}
+\newblock S. Mill{\'a}n-Palacios and J. S{\'a}nchez-Soriano,
+\newblock \emph{Investment portfolios optimization with genetic algorithm: An approach applied to the Spanish market (IBEX 35)},
+\newblock Electronics, vol. 14, p. 2559, 2025.
+
+\bibitem{Mantshimuli26}
+\newblock L.~A. Mantshimuli and J.~W. Muteba Mwamba,
+\newblock \emph{Few-shot portfolio optimization: Can large language models outperform quantitative portfolio optimization? A comparative study of LLMs and optimized portfolio allocators},
+\newblock Journal of Risk and Financial Management, vol. 19, p. 320, 2026.
+
+\bibitem{Huang24}
+\newblock S. Huang, L. Cao, R. Sun, T. Ma, and S. Liu,
+\newblock \emph{Enhancing portfolio optimization: A two-stage approach with deep learning and portfolio optimization},
+\newblock Mathematics, vol. 12, p. 3376, 2024.
+
+\bibitem{Almufti}
+\newblock S.~M. Almufti, A. Shaban, Z. Arif Ali, R. Ismael Ali, and J.~A. Dela Fuente,
+\newblock \emph{Overview of metaheuristic algorithms},
+\newblock Polaris Global Journal of Scholarly Research and Trends, vol. 2, no. 2, pp. 10--32.
+
+\bibitem{Houssein25}
+\newblock E.~H. Houssein, M. Hossam Abdel Gafar, N. Fawzy, \emph{et al.},
+\newblock \emph{Recent metaheuristic algorithms for solving some civil engineering optimization problems},
+\newblock Scientific Reports, vol. 15, p. 7929, 2025.
+
+\bibitem{Das26}
+\newblock A. Das, R. Rai, B. Sasmal, \emph{et al.},
+\newblock \emph{Metaheuristic algorithms since 2020: Development, taxonomy, analysis, and applications},
+\newblock Archives of Computational Methods in Engineering, vol. 33, pp. 7809--7877, 2026.
+
+\bibitem{Kumari25}
+\newblock M. Kumari,
+\newblock \emph{A review on metaheuristic algorithms: Recent and future trends},
+\newblock in Metaheuristics-Based Materials Optimization, Woodhead Publishing, pp. 103--128, 2025.
+
+\bibitem{Abdallah25}
+\newblock A. B. H. Abdallah, R. Bedoui, and H. Boubaker,
+\newblock \emph{Metaheuristics for portfolio optimization: Application of NSGAII, SPEA2, and PSO algorithms},
+\newblock Risks, vol. 13, p. 227, 2025.
+
+\bibitem{Ghasemi25}
+\newblock M. Ghasemi, \emph{et al.},
+\newblock \emph{Birds of Prey-Based Optimization (BPBO): A novel metaheuristic algorithm for global optimization},
+\newblock 2025. % TODO: verify exact journal, volume, and page numbers
+
+\bibitem{Valle25}
+\newblock C. Arbex Valle,
+\newblock \emph{Portfolio optimisation: Bridging the gap between theory and practice},
+\newblock Computers \& Operations Research, vol. 175, p. 106918, 2025.
+
+\end{thebibliography}
+\end{document}
+
+\endinput
+%

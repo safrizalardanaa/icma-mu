@@ -1,0 +1,365 @@
+<!--@TITLE Multi-Objective Birds of Prey Based Algorithm for Stock Portfolio Optimization Using Multidimensional Black-Scholes-Litterman Model-->
+<!--@RASIO 16:9-->
+<!--@HEAD-->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{--fj:'Plus Jakarta Sans',sans-serif;--tinta:#0B2545;--navy:#002855;--blue:#00629B;--cyan:#00B4D8;--aks:#FFB703}
+#bg{position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,#FFFFFF 0%,#EBF2FA 55%,#DCE7F3 100%)}
+#viewport{position:absolute;inset:0;overflow:hidden;z-index:1}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#conn{position:absolute;left:-800px;top:-400px;width:14200px;height:800px;pointer-events:none;overflow:visible}
+.slide{position:absolute;width:1360px;height:740px;margin-left:-680px;margin-top:-370px;background:#fff;border-radius:22px;
+  border:3px solid #CBD5E1;box-shadow:0 22px 54px rgba(11,37,69,.13);overflow:hidden;font-family:var(--fj);color:var(--tinta);box-sizing:border-box}
+.s-grid{position:absolute;inset:118px 0 0 0;background-image:linear-gradient(to right,rgba(0,98,155,.055) 1px,transparent 1px),
+  linear-gradient(to bottom,rgba(0,98,155,.055) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+.s-head{height:112px;background:var(--navy);border-bottom:6px solid var(--cyan);display:flex;align-items:center;padding:0 34px;gap:22px;box-sizing:border-box}
+.s-num{width:64px;height:60px;border-radius:12px;background:var(--blue);color:#fff;font:800 28px/60px var(--fj);text-align:center;flex-shrink:0}
+.s-tit{flex:1}
+.s-tag{font:700 16px/1.2 var(--fj);color:#93C5FD;letter-spacing:.05em;text-transform:uppercase}
+.s-h1{font:800 33px/1.2 var(--fj);color:#fff;margin-top:2px}
+.s-badge{background:rgba(255,255,255,.12);color:var(--aks);font:800 17px/1 var(--fj);padding:12px 20px;border-radius:10px;letter-spacing:.04em}
+.s-body{position:relative;height:622px;padding:28px 38px;box-sizing:border-box;display:flex;gap:26px;align-items:stretch}
+.col{flex:1;display:flex;flex-direction:column;gap:18px;justify-content:center}
+.col-w{flex:1.28;display:flex;flex-direction:column;gap:18px;justify-content:center}
+.card{background:#fff;border:2.5px solid #CBD5E1;border-radius:16px;padding:18px 22px;box-sizing:border-box;position:relative}
+.card.c-cyan{border-color:var(--cyan)}.card.c-gold{border-color:var(--aks)}.card.c-red{border-color:#EF476F}.card.c-navy{background:var(--navy);border-color:var(--navy);color:#fff}
+.card h3{margin:0 0 8px 0;font:800 22px/1.2 var(--fj);color:var(--blue)}
+.card.c-gold h3{color:#B45309}.card.c-red h3{color:#BE123C}.card.c-navy h3{color:var(--aks)}
+.card p{margin:6px 0 0 0;font:600 18px/1.35 var(--fj);color:#475569}
+.card.c-navy p{color:#CBD5E1}
+.eq-box{background:#F8FAFC;border:2px solid #E2E8F0;border-radius:12px;padding:12px 16px;margin-top:6px;font-size:21px;text-align:center}
+.card.c-navy .eq-box{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+.katex{font-size:1.06em !important}
+.anim-cv{width:100%;height:100%;display:block;border-radius:14px;background:#F8FAFC;border:2px solid #E2E8F0}
+#rute{position:absolute;left:0;top:0;width:1920px;height:140px;z-index:10;pointer-events:none;overflow:visible;opacity:0}
+.judul{position:absolute;left:120px;right:120px;text-align:center;z-index:20;visibility:hidden;font:800 50px/1.15 var(--fj);color:#002855;letter-spacing:-.015em}
+.judul .k{color:#D97706}.judul .a{color:#0077B6}
+.judul small{display:block;font:700 28px/1.3 var(--fj);color:#334155;margin-top:8px}
+#mfSub{-webkit-text-stroke:8px #0B2545;paint-order:stroke fill;text-shadow:0 4px 0 #0B2545,0 0 16px rgba(11,37,69,.28)!important}
+.muatFont{position:absolute;left:-9999px;top:0}
+</style>
+<!--@BODY-->
+<div id="bg"></div>
+<div id="viewport">
+  <div id="world">
+    <svg id="conn" viewBox="-800 -400 14200 800"></svg>
+
+    <!-- SLIDE 01 -->
+    <div class="slide" style="left:0px;top:0px">
+      <div class="s-grid"></div>
+      <div class="s-head"><div class="s-num">01</div><div class="s-tit"><div class="s-tag">Background · Market Dynamics</div><div class="s-h1">Volatile Stock Markets &amp; Portfolio Model</div></div><div class="s-badge">BSL · MO-BPBO</div></div>
+      <div class="s-body">
+        <div class="col-w" style="gap:14px">
+          <div style="height:365px"><canvas id="cv1" class="anim-cv" width="720" height="365"></canvas></div>
+          <div class="card c-navy" style="padding:14px 20px">
+            <h3>Portfolio Return &amp; Risk ($N_{\mathrm{asset}}$ Assets, $\sum_{i=1}^{N_{\mathrm{asset}}} w_i = 1$)</h3>
+            <div class="eq-box" style="margin-top:4px;padding:8px 12px;font-size:19px">
+              $\mathbb{E}[r_P] = \mathbf{w}^T\boldsymbol{\mu} = \sum_{i=1}^{N_{\mathrm{asset}}} w_i\mu_i \qquad \operatorname{Var}(r_P) = \mathbf{w}^T\boldsymbol{\Sigma}\mathbf{w} = \sum_i\sum_j w_i w_j \operatorname{Cov}_{ij}$
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card"><h3>Macroeconomic Shifts</h3><p>Market regimes and shocks alter asset dynamics continuously.</p></div>
+          <div class="card c-red"><h3>Market Uncertainty</h3><p>Non-stationary volatility makes static historical estimates fragile.</p></div>
+          <div class="card c-gold"><h3>Investor Behavior</h3><p>Time-varying risk appetite requires adaptive allocation models.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 02 -->
+    <div class="slide" style="left:1620px;top:0px">
+      <div class="s-grid"></div>
+      <div class="s-head"><div class="s-num">02</div><div class="s-tit"><div class="s-tag">Background · Limitation</div><div class="s-h1">Mean-Variance Fragility &amp; CAPM Limits</div></div><div class="s-badge">BSL · MO-BPBO</div></div>
+      <div class="s-body">
+        <div class="col" style="flex:0.95"><canvas id="cv2" class="anim-cv" width="560" height="540"></canvas></div>
+        <div class="col" style="flex:1.1">
+          <div class="card c-red"><h3>Sensitivity to Estimation Error</h3><p>Small errors in $\boldsymbol{\mu}$ and $\boldsymbol{\Sigma}$ produce unstable portfolio weights $\mathbf{w}$.</p></div>
+          <div class="card c-gold"><h3>Backward-Looking Historical Data</h3><p>Historical volatility $\hat{\sigma}$ lags behind prevailing market expectations.</p></div>
+          <div class="card c-cyan"><h3>Limited CAPM Explanatory Power</h3><p>Conventional asset-pricing relationships struggle across shifting market regimes.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 03 -->
+    <div class="slide" style="left:3240px;top:0px">
+      <div class="s-grid"></div>
+      <div class="s-head"><div class="s-num">03</div><div class="s-tit"><div class="s-tag">Method · Option-Implied Risk</div><div class="s-h1">Black–Scholes Implied Volatility ($\sigma_{i,\mathrm{IV}}$)</div></div><div class="s-badge">BSL · MO-BPBO</div></div>
+      <div class="s-body">
+        <div class="col-w">
+          <div class="card c-cyan">
+            <h3>European Call Option Pricing</h3>
+            <div class="eq-box" style="font-size:20px">$$C_i^{\mathrm{BS}} = S_i e^{-q_i T_i}\Phi(d_{1,i}) - K_i e^{-r_f T_i}\Phi(d_{2,i})$$</div>
+            <div class="eq-box" style="font-size:18px;margin-top:10px">$$d_{1,i} = \frac{\ln(S_i/K_i) + (r_f - q_i + \sigma_i^2/2)T_i}{\sigma_i\sqrt{T_i}}, \quad d_{2,i} = d_{1,i} - \sigma_i\sqrt{T_i}$$</div>
+          </div>
+          <div class="card c-navy">
+            <h3>Extracting Forward-Looking Implied Volatility</h3>
+            <div class="eq-box" style="font-size:21px">$$\sigma_{i,\mathrm{IV}} = \underset{\sigma_i>0}{\operatorname{arg\,min}}\left[C_i^{\mathrm{BS}}(\sigma_i) - C_i^{\mathrm{obs}}\right]^2$$</div>
+            <p>Produces $\boldsymbol{\sigma}_{\mathrm{IV}} = (\sigma_{1,\mathrm{IV}},\ldots,\sigma_{N_{\mathrm{asset}},\mathrm{IV}})^T$ from observed option prices.</p>
+          </div>
+        </div>
+        <div class="col" style="flex:0.85"><canvas id="cv3" class="anim-cv" width="480" height="540"></canvas></div>
+      </div>
+    </div>
+
+    <!-- SLIDE 04 -->
+    <div class="slide" style="left:4860px;top:0px">
+      <div class="s-grid"></div>
+      <div class="s-head"><div class="s-num">04</div><div class="s-tit"><div class="s-tag">Method · Covariance Construction</div><div class="s-h1">IV-Based Covariance Matrix ($\boldsymbol{\Sigma}_{\mathrm{IV}}$)</div></div><div class="s-badge">BSL · MO-BPBO</div></div>
+      <div class="s-body">
+        <div class="col" style="flex:0.95"><canvas id="cv4" class="anim-cv" width="540" height="540"></canvas></div>
+        <div class="col-w">
+          <div class="card c-cyan">
+            <h3>Combining IV &amp; Historical Correlation</h3>
+            <div class="eq-box" style="font-size:21px">$$\mathbf{D}_{\mathrm{IV}} = \operatorname{diag}(\sigma_{1,\mathrm{IV}},\ldots,\sigma_{N_{\mathrm{asset}},\mathrm{IV}})$$</div>
+            <div class="eq-box" style="font-size:22px;margin-top:10px">$$\boldsymbol{\Sigma}_{\mathrm{IV}} = \mathbf{D}_{\mathrm{IV}}\boldsymbol{\rho}\mathbf{D}_{\mathrm{IV}}, \quad (\boldsymbol{\Sigma}_{\mathrm{IV}})_{ij} = \sigma_{i,\mathrm{IV}}\rho_{ij}\sigma_{j,\mathrm{IV}}$$</div>
+          </div>
+          <div class="card c-navy">
+            <h3>Positive Semidefiniteness Guarantee</h3>
+            <div class="eq-box" style="font-size:20px">$$\mathbf{x}^T\boldsymbol{\Sigma}_{\mathrm{IV}}\mathbf{x} = (\mathbf{D}_{\mathrm{IV}}\mathbf{x})^T\boldsymbol{\rho}(\mathbf{D}_{\mathrm{IV}}\mathbf{x}) \geq 0 \quad (\text{since } \boldsymbol{\rho}\succeq 0)$$</div>
+            <p>Valid covariance matrix preserving cross-asset diversification.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 05 -->
+    <div class="slide" style="left:6480px;top:0px">
+      <div class="s-grid"></div>
+      <div class="s-head"><div class="s-num">05</div><div class="s-tit"><div class="s-tag">Method · Black–Litterman Prior &amp; Views</div><div class="s-h1">Market Equilibrium &amp; Investor Views</div></div><div class="s-badge">BSL · MO-BPBO</div></div>
+      <div class="s-body">
+        <div class="col">
+          <div class="card c-cyan">
+            <h3>1. Equilibrium Prior ($\boldsymbol{\pi}_{\mathrm{IV}}$)</h3>
+            <div class="eq-box" style="font-size:22px">$$\boldsymbol{\pi}_{\mathrm{IV}} = \delta\boldsymbol{\Sigma}_{\mathrm{IV}}\mathbf{w}^*$$</div>
+            <div class="eq-box" style="font-size:20px;margin-top:10px">$$\boldsymbol{\mu} \sim \mathcal{N}(\boldsymbol{\pi}_{\mathrm{IV}}, \tau\boldsymbol{\Sigma}_{\mathrm{IV}}), \quad \delta,\tau > 0$$</div>
+            <p>Implied equilibrium returns from market-cap weights $\mathbf{w}^*$ and $\boldsymbol{\Sigma}_{\mathrm{IV}}$.</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card c-gold">
+            <h3>2. Linear Investor Views ($\mathbf{Q}$)</h3>
+            <div class="eq-box" style="font-size:22px">$$\mathbf{Q} = \mathbf{P}\boldsymbol{\mu} + \boldsymbol{\varepsilon}, \qquad \boldsymbol{\varepsilon} \sim \mathcal{N}(\mathbf{0}, \boldsymbol{\Omega})$$</div>
+            <p>$\mathbf{P} \in \mathbb{R}^{N_{\mathrm{view}}\times N_{\mathrm{asset}}}$ maps views; $\boldsymbol{\Omega} \succ 0$ encodes view uncertainty.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 06 -->
+    <div class="slide" style="left:8100px;top:0px">
+      <div class="s-grid"></div>
+      <div class="s-head"><div class="s-num">06</div><div class="s-tit"><div class="s-tag">Method · Bayesian Fusion</div><div class="s-h1">Black–Scholes–Litterman (BSL) Posterior</div></div><div class="s-badge">BSL · MO-BPBO</div></div>
+      <div class="s-body">
+        <div class="col" style="flex:0.85"><canvas id="cv6" class="anim-cv" width="480" height="540"></canvas></div>
+        <div class="col-w">
+          <div class="card c-navy">
+            <h3>Posterior Distribution: $\boldsymbol{\mu}\mid\mathbf{Q} \sim \mathcal{N}(\boldsymbol{\mu}_{\mathrm{BSL}}, \mathbf{M}_{\mathrm{BSL}})$</h3>
+            <div class="eq-box" style="font-size:21px;margin-top:10px">$$\mathbf{M}_{\mathrm{BSL}} = \left[(\tau\boldsymbol{\Sigma}_{\mathrm{IV}})^{-1} + \mathbf{P}^T\boldsymbol{\Omega}^{-1}\mathbf{P}\right]^{-1}$$</div>
+            <div class="eq-box" style="font-size:21px;margin-top:12px">$$\boldsymbol{\mu}_{\mathrm{BSL}} = \mathbf{M}_{\mathrm{BSL}}\left[(\tau\boldsymbol{\Sigma}_{\mathrm{IV}})^{-1}\boldsymbol{\pi}_{\mathrm{IV}} + \mathbf{P}^T\boldsymbol{\Omega}^{-1}\mathbf{Q}\right]$$</div>
+            <p style="margin-top:12px">Fuses forward-looking risk $\boldsymbol{\Sigma}_{\mathrm{IV}}$ and investor views into updated expected return $\boldsymbol{\mu}_{\mathrm{BSL}}$.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 07 -->
+    <div class="slide" style="left:9720px;top:0px">
+      <div class="s-grid"></div>
+      <div class="s-head"><div class="s-num">07</div><div class="s-tit"><div class="s-tag">Algorithm · Multi-Objective Optimization</div><div class="s-h1">MO-BPBO Formulation &amp; Search</div></div><div class="s-badge">BSL · MO-BPBO</div></div>
+      <div class="s-body">
+        <div class="col-w">
+          <div style="height:260px"><canvas id="cv7" class="anim-cv" width="720" height="260"></canvas></div>
+          <div class="card c-navy" style="padding:14px 20px">
+            <h3>Bi-Objective Portfolio Problem ($\mathbf{w} \in \mathcal{W}$)</h3>
+            <div class="eq-box" style="font-size:20px;padding:10px 14px">
+              $$\min_{\mathbf{w}\in\mathcal{W}} \mathbf{F}(\mathbf{w}) = \begin{bmatrix} -\mathbf{w}^T\boldsymbol{\mu}_{\mathrm{BSL}} \\ \mathbf{w}^T\boldsymbol{\Sigma}_{\mathrm{IV}}\mathbf{w} \end{bmatrix}, \quad \mathcal{W} = \left\{\mathbf{w} : \sum_i w_i=1,\; 0\le w_i\le 1\right\}$$
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card c-cyan"><h3>Non-Dominated Sorting</h3><p>Ranks candidate portfolios into Pareto dominance layers.</p></div>
+          <div class="card c-gold"><h3>Crowding Distance</h3><p>Maintains diverse spread along the approximated front.</p></div>
+          <div class="card"><h3>Elitist Selection</h3><p>Retains top-performing portfolios across iterations.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 08 -->
+    <div class="slide" style="left:11340px;top:0px">
+      <div class="s-grid"></div>
+      <div class="s-head"><div class="s-num">08</div><div class="s-tit"><div class="s-tag">Result · Optimal Trade-off</div><div class="s-h1">Non-Dominated Pareto Front Portfolios</div></div><div class="s-badge">BSL · MO-BPBO</div></div>
+      <div class="s-body">
+        <div class="col"><canvas id="cv8" class="anim-cv" width="1280" height="540"></canvas></div>
+      </div>
+    </div>
+  </div>
+</div>
+<svg id="rute" viewBox="0 0 1920 140"></svg>
+<div class="judul" id="jBuka" style="top:22px"><span class="a">MO-BPBO</span> for Stock <span class="k">Portfolio</span> Optimization<small>Using Multidimensional <span class="a">Black–Scholes–Litterman</span> Model</small></div>
+<div class="judul" id="jTutup" style="top:28px"><span class="a">BSL</span> + <span class="k">MO-BPBO</span> Framework<small>Forward-Looking Risk · Diverse <span class="a">Pareto</span> Portfolios</small></div>
+<div class="muatFont" style="font:800 20px 'Plus Jakarta Sans'">a</div><div class="muatFont" style="font:700 20px 'Plus Jakarta Sans'">a</div><div class="muatFont" style="font:600 20px 'Plus Jakarta Sans'">a</div>
+<!--@SCRIPT-->
+/* == RENDER KATEX SEKALI SAAT MUAT ===================================================================== */
+if(typeof renderMathInElement==='function'){
+  renderMathInElement(document.getElementById('world'),{
+    delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+    throwOnError:false
+  });
+}
+
+const PAL={navy:'#002855',blue:'#00629B',cyan:'#00B4D8',alir:'#48CAE4',aks:'#FFB703',merah:'#EF476F',teks:'#0B2545'};
+const WAKTU={dur:60.0, judul:[.35,3.1], pratinjau:[3.3,5.2], butirMuncul:5.1, rute:5.4,
+  langkah:[5.6, 11.8, 18.2, 25.4, 32.6, 39.8, 46.8, 53.5], tutup:57.0};
+
+/* == KAMERA 2D DI ATAS 8 SLIDE (x = 0 .. 11340) ======================================================= */
+const KAM=[
+  [0,11340,-110,0.88],[2.3,11340,-110,0.87],[2.9,11340,-80,0.88],
+  [4.3,5670,0,0.145],
+  [5.8,0,0,1.05],[10.6,0,0,1.05],
+  [12.2,1620,0,1.05],[17.0,1620,0,1.05],
+  [18.6,3240,0,1.05],[24.2,3240,0,1.05],
+  [25.8,4860,0,1.05],[31.4,4860,0,1.05],
+  [33.0,6480,0,1.05],[38.6,6480,0,1.05],
+  [40.2,8100,0,1.05],[45.6,8100,0,1.05],
+  [47.2,9720,0,1.05],[52.2,9720,0,1.05],
+  [53.8,11340,0,1.05],[56.5,11340,0,1.05],
+  [59.5,5670,0,0.145]];
+function hermite(t,ambil){const n=KAM.length;if(t<=KAM[0][0])return ambil(KAM[0]);if(t>=KAM[n-1][0])return ambil(KAM[n-1]);
+  let i=0;while(KAM[i+1][0]<t)i++;const t0=KAM[i][0],t1=KAM[i+1][0],dt=t1-t0,u=(t-t0)/dt,v0=ambil(KAM[i]),v1=ambil(KAM[i+1]);
+  const m=j=>{if(j<=0||j>=n-1)return 0;return(ambil(KAM[j+1])-ambil(KAM[j-1]))/(KAM[j+1][0]-KAM[j-1][0]);};
+  const m0=m(i)*dt,m1=m(i+1)*dt,u2=u*u,u3=u2*u;return(2*u3-3*u2+1)*v0+(u3-2*u2+u)*m0+(-2*u3+3*u2)*v1+(u3-u2)*m1;}
+
+/* == GARIS PENGHUBUNG 8 SLIDE ========================================================================= */
+const CONN=$('#conn');
+for(let i=0;i<7;i++){
+  svgEl('line',{x1:i*1620+680,y1:0,x2:(i+1)*1620-680,y2:0,stroke:'#0B2545','stroke-width':7,'stroke-dasharray':'14 14',opacity:.22},CONN);
+}
+const C_FLOW=svgEl('line',{x1:0,y1:0,x2:0,y2:0,stroke:PAL.cyan,'stroke-width':8,opacity:0},CONN);
+const C_ORB=svgEl('circle',{cx:0,cy:0,r:16,fill:'#FFFFFF',stroke:PAL.cyan,'stroke-width':7,opacity:0},CONN);
+
+/* == ANIMASI KANVAS DI DALAM TIAP SLIDE =============================================================== */
+function animCv1(t){
+  const c=$('#cv1'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);
+  for(let i=0;i<9;i++){
+    const bx=65+i*74,up=i%2===0,bh=65+95*(0.5+0.5*Math.sin(t*2.2+i*1.1)),by=250-bh-(i%3)*20;
+    x.strokeStyle=up?PAL.cyan:PAL.merah;x.lineWidth=4;x.beginPath();x.moveTo(bx,by-20);x.lineTo(bx,by+bh+20);x.stroke();
+    x.fillStyle=up?PAL.cyan:PAL.merah;x.beginPath();x.roundRect(bx-16,by,32,bh,6);x.fill();
+  }
+}
+function animCv2(t){
+  const c=$('#cv2'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);
+  const ang=0.15*Math.sin(t*1.6);
+  x.fillStyle=PAL.navy;x.beginPath();x.roundRect(w/2-12,175,24,250,8);x.fill();
+  x.beginPath();x.roundRect(w/2-110,410,220,26,8);x.fill();
+  x.save();x.translate(w/2,175);x.rotate(ang);
+  x.fillStyle=PAL.aks;x.beginPath();x.roundRect(-180,-10,360,20,10);x.fill();
+  x.fillStyle=PAL.cyan;x.beginPath();x.arc(-155,58,48,0,Math.PI);x.fill();
+  x.fillStyle=PAL.merah;x.beginPath();x.arc(155,58,48,0,Math.PI);x.fill();
+  x.fillStyle='#FFFFFF';x.font="800 18px 'Plus Jakarta Sans'";x.textAlign='center';
+  x.fillText('RETURN',-155,80);x.fillText('RISK',155,80);
+  x.restore();
+}
+function animCv3(t){
+  const c=$('#cv3'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);
+  x.strokeStyle=PAL.navy;x.lineWidth=4;x.beginPath();x.moveTo(60,70);x.lineTo(60,440);x.lineTo(430,440);x.stroke();
+  x.fillStyle=PAL.navy;x.font="800 18px 'Plus Jakarta Sans'";x.textAlign='left';x.fillText('Option Call Price C_i^BS',72,88);
+  x.textAlign='right';x.fillText('Implied Volatility σ_i →',425,472);
+  x.strokeStyle=PAL.cyan;x.lineWidth=6;x.beginPath();
+  for(let i=0;i<=40;i++){const u=i/40,px=75+u*330,py=415-Math.pow(u,1.25)*270;if(i===0)x.moveTo(px,py);else x.lineTo(px,py);}
+  x.stroke();
+  const u=0.52+0.12*Math.sin(t*1.8),px=75+u*330,py=415-Math.pow(u,1.25)*270;
+  x.setLineDash([8,8]);x.strokeStyle=PAL.aks;x.lineWidth=3;
+  x.beginPath();x.moveTo(60,py);x.lineTo(px,py);x.lineTo(px,440);x.stroke();x.setLineDash([]);
+  x.fillStyle=PAL.aks;x.beginPath();x.arc(px,py,12,0,Math.PI*2);x.fill();x.strokeStyle=PAL.navy;x.lineWidth=3;x.stroke();
+}
+function animCv4(t){
+  const c=$('#cv4'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);
+  x.fillStyle=PAL.teks;x.font="800 20px 'Plus Jakarta Sans'";x.textAlign='center';x.fillText('4×4 Covariance Structure (Σ_IV)',w/2,54);
+  for(let r=0;r<4;r++)for(let cl=0;cl<4;cl++){
+    const diag=r===cl,p=0.5+0.5*Math.sin(t*2.6+r+cl),bx=85+cl*94,by=95+r*94;
+    x.fillStyle=diag?`rgba(0,180,216,${0.75+0.25*p})`:`rgba(255,183,3,${0.45+0.35*p})`;
+    x.beginPath();x.roundRect(bx,by,82,82,12);x.fill();
+    x.fillStyle=diag?'#fff':PAL.teks;x.font="800 18px 'Plus Jakarta Sans'";x.textBaseline='middle';
+    x.fillText(diag?'σ²_IV':'σ ρ σ',bx+41,by+41);
+  }
+}
+function animCv6(t){
+  const c=$('#cv6'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);
+  const p=1+0.05*Math.sin(t*2.8);
+  x.strokeStyle=PAL.cyan;x.lineWidth=5;x.beginPath();x.moveTo(70,150);x.lineTo(w/2,h/2);x.stroke();
+  x.strokeStyle=PAL.aks;x.lineWidth=5;x.beginPath();x.moveTo(70,390);x.lineTo(w/2,h/2);x.stroke();
+  x.fillStyle=PAL.cyan;x.beginPath();x.roundRect(36,116,130,68,12);x.fill();
+  x.fillStyle=PAL.aks;x.beginPath();x.roundRect(36,356,130,68,12);x.fill();
+  x.fillStyle='#fff';x.font="800 18px 'Plus Jakarta Sans'";x.textAlign='center';x.textBaseline='middle';
+  x.fillText('Prior π_IV',101,150);x.fillStyle=PAL.teks;x.fillText('Views Q',101,390);
+  x.save();x.translate(w/2+40,h/2);x.scale(p,p);
+  x.fillStyle=PAL.navy;x.beginPath();x.arc(0,0,96,0,Math.PI*2);x.fill();
+  x.strokeStyle=PAL.cyan;x.lineWidth=6;x.stroke();
+  x.fillStyle='#fff';x.font="800 30px 'Plus Jakarta Sans'";x.fillText('BSL',0,-10);
+  x.fillStyle=PAL.alir;x.font="700 16px 'Plus Jakarta Sans'";x.fillText('POSTERIOR',0,22);
+  x.restore();
+}
+function animCv7(t){
+  const c=$('#cv7'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);
+  for(let i=0;i<5;i++){
+    const a=t*1.25+i*1.25,ex=w/2+Math.cos(a)*220,ey=h/2+Math.sin(a*1.4)*68;
+    x.save();x.translate(ex,ey);x.rotate(Math.cos(a)*.28);
+    x.fillStyle=i===0?PAL.aks:PAL.navy;
+    x.beginPath();x.moveTo(-26,8);x.quadraticCurveTo(-12,-14,0,0);x.quadraticCurveTo(12,-14,26,8);
+    x.quadraticCurveTo(10,0,0,10);x.quadraticCurveTo(-10,0,-26,8);x.fill();
+    x.restore();
+  }
+}
+function animCv8(t){
+  const c=$('#cv8'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);
+  x.strokeStyle=PAL.navy;x.lineWidth=5;x.beginPath();x.moveTo(140,70);x.lineTo(140,450);x.lineTo(1140,450);x.stroke();
+  x.fillStyle=PAL.navy;x.font="800 22px 'Plus Jakarta Sans'";x.textAlign='left';x.fillText('Maximize  wᵀ μ_BSL  (Expected Return) ↑',165,86);
+  x.textAlign='right';x.fillText('Minimize  wᵀ Σ_IV w  (Portfolio Variance) →',1140,488);
+  x.strokeStyle=PAL.cyan;x.lineWidth=8;x.beginPath();
+  for(let i=0;i<=40;i++){const u=i/40,px=210+u*860,py=410-Math.pow(u,.55)*285;if(i===0)x.moveTo(px,py);else x.lineTo(px,py);}
+  x.stroke();
+  for(let i=0;i<7;i++){
+    const u=i/6,px=210+u*860,py=410-Math.pow(u,.55)*285+Math.sin(t*2.6+i)*5;
+    x.fillStyle=i===3?PAL.cyan:PAL.aks;x.beginPath();x.arc(px,py,i===3?20:15,0,Math.PI*2);x.fill();
+    x.strokeStyle=PAL.navy;x.lineWidth=4;x.stroke();
+  }
+}
+
+/* == RUTE BAR 8 LANGKAH =============================================================================== */
+const RUTE_LANGKAH=['01','02','03','04','05','06','07','08'];
+const RX=i=>400+i*160,RY=62,RG=$('#rute');
+svgEl('line',{x1:RX(0),y1:RY,x2:RX(7),y2:RY,stroke:'#0B2545','stroke-width':7,'stroke-dasharray':'0.1 16',opacity:.32},RG);
+const RISI=svgEl('line',{x1:RX(0),y1:RY,x2:RX(0),y2:RY,stroke:'#00B4D8','stroke-width':7,'stroke-linecap':'round'},RG);
+const RNODE=RUTE_LANGKAH.map((nm,i)=>{const g=svgEl('g',{transform:`translate(${RX(i)} ${RY})`},RG);
+  const bg=svgEl('circle',{r:24,fill:'#FFFFFF',stroke:'#0B2545','stroke-width':4},g);
+  const tx=svgEl('text',{y:7,'text-anchor':'middle','font-family':'Plus Jakarta Sans','font-weight':800,'font-size':18,fill:'#0B2545'},g);tx.textContent=nm;
+  return{g,bg,tx};});
+function gambarRute(t){const L=WAKTU.langkah,mu=E.out(seg(t,WAKTU.rute,WAKTU.rute+.6))*(1-seg(t,WAKTU.tutup-.1,WAKTU.tutup+.3));RG.style.opacity=mu;
+  RG.style.transform=`translateY(${(1-mu)*-20}px)`;if(mu<=0)return;
+  let aktif=-1;L.forEach((a,i)=>{if(t>=a)aktif=i;});
+  const nx=aktif<0?0:aktif>=7?7:aktif+seg(t,L[aktif],L[aktif+1]);RISI.setAttribute('x2',RX(0)+nx*160);
+  RNODE.forEach((n,i)=>{const sel=i===aktif,lw=i<aktif,pop=E.back(seg(t,L[i],L[i]+.4));
+    n.bg.setAttribute('fill',sel?PAL.aks:lw?'#48CAE4':'#FFFFFF');n.g.setAttribute('transform',`translate(${RX(i)} ${RY}) scale(${sel?1+.16*pop:lw?.9:.86})`);});}
+
+/* == SCENE ============================================================================================ */
+const SCENE={dur:WAKTU.dur,
+  kata:[['Optimal',.35,.8],['portfolios',.85,1.45],['balance',1.5,1.95],['return',2.0,2.45],['and',2.5,2.7],['risk.',2.75,3.2]].map(([w,t0,t1])=>({w,t0,t1})),
+  sub:{font:"800 46px 'Plus Jakarta Sans'",warna:'#FFFFFF',aksen:PAL.aks,y:.91,maks:6,
+    kunci:['portfolios','return','risk','Black–Scholes','Black–Litterman','MO-BPBO','Pareto']},
+  audio:{vo:[],sfx:[],music:null},
+  build(tl){wIn(tl,$('#jBuka'),WAKTU.judul[0],{y:36,st:.06});wOut(tl,$('#jBuka'),WAKTU.judul[1]-.3);
+    wIn(tl,$('#jTutup'),WAKTU.tutup+.2,{y:36,st:.05});},
+  frame(t){
+    const cx=hermite(t,k=>k[1]),cy=hermite(t,k=>k[2]),zm=Math.exp(hermite(t,k=>Math.log(k[3])));
+    $('#world').style.transform=`translate3d(${W/2-cx*zm}px,${H/2+18-cy*zm}px,0) scale(${zm})`;
+    if(t>WAKTU.butirMuncul){
+      const bx=lerp(0,11340,seg(t,WAKTU.butirMuncul,55.5));
+      C_FLOW.setAttribute('x2',bx);C_FLOW.setAttribute('opacity',1);
+      C_ORB.setAttribute('cx',bx);C_ORB.setAttribute('opacity',1);
+    }else{C_FLOW.setAttribute('opacity',0);C_ORB.setAttribute('opacity',0);}
+    animCv1(t);animCv2(t);animCv3(t);animCv4(t);animCv6(t);animCv7(t);animCv8(t);
+    gambarRute(t);
+  }};

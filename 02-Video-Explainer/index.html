@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multi-Objective Birds of Prey Based Algorithm for Stock Portfolio Optimization Using Multidimensional Black-Scholes-Litterman Model</title>
+<!-- Motion Format · mesin adegan. File ini DIRAKIT oleh `python3 scripts/mf.py rakit <proyek>`
+     dari scene.html + assets/mesin/core.html. Jangan edit index.html langsung: edit scene.html lalu rakit ulang.
+     Buka di browser: autoplay + loop. ?debug=1 = penggeser waktu · ?t=4.2 = berhenti di detik 4,2 ·
+     ?clean=1 = diam untuk render. Tombol: R = ulang, Spasi = jeda. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{--fj:'Plus Jakarta Sans',sans-serif;--tinta:#0B2545;--navy:#002855;--blue:#00629B;--cyan:#00B4D8;--aks:#FFB703}
+#bg{position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,#FFFFFF 0%,#EBF2FA 55%,#DCE7F3 100%)}
+#viewport{position:absolute;inset:0;overflow:hidden;z-index:1}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#conn{position:absolute;left:-800px;top:-400px;width:23500px;height:800px;pointer-events:none;overflow:visible}
+.slide{position:absolute;width:1360px;height:740px;margin-left:-680px;margin-top:-370px;background:#fff;border-radius:22px;
+  border:3px solid #CBD5E1;box-shadow:0 22px 54px rgba(11,37,69,.13);overflow:hidden;font-family:var(--fj);color:var(--tinta);box-sizing:border-box}
+.s-grid{position:absolute;inset:118px 0 0 0;background-image:linear-gradient(to right,rgba(0,98,155,.055) 1px,transparent 1px),
+  linear-gradient(to bottom,rgba(0,98,155,.055) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+.s-head{height:112px;background:var(--navy);border-bottom:6px solid var(--cyan);display:flex;align-items:center;padding:0 34px;gap:22px;box-sizing:border-box}
+.s-num{width:64px;height:60px;border-radius:12px;background:var(--blue);color:#fff;font:800 28px/60px var(--fj);text-align:center;flex-shrink:0}
+.s-tit{flex:1}
+.s-tag{font:700 16px/1.2 var(--fj);color:#93C5FD;letter-spacing:.05em;text-transform:uppercase}
+.s-h1{font:800 32px/1.2 var(--fj);color:#fff;margin-top:2px}
+.s-badge{background:rgba(255,255,255,.12);color:var(--aks);font:800 17px/1 var(--fj);padding:12px 20px;border-radius:10px;letter-spacing:.04em}
+.s-body{position:relative;height:622px;padding:24px 36px;box-sizing:border-box;display:flex;gap:24px;align-items:stretch}
+.col{flex:1;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.col-w{flex:1.25;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;height:100%;align-content:center}
+.card{background:#fff;border:2.5px solid #CBD5E1;border-radius:16px;padding:14px 18px;box-sizing:border-box;position:relative}
+.card.c-cyan{border-color:var(--cyan)}.card.c-gold{border-color:var(--aks)}.card.c-red{border-color:#EF476F}.card.c-navy{background:var(--navy);border-color:var(--navy);color:#fff}
+.card h3{margin:0 0 6px 0;font:800 20px/1.2 var(--fj);color:var(--blue)}
+.card.c-gold h3{color:#B45309}.card.c-red h3{color:#BE123C}.card.c-navy h3{color:var(--aks)}
+.card p{margin:5px 0 0 0;font:600 16px/1.3 var(--fj);color:#475569}
+.card.c-navy p{color:#CBD5E1}
+.eq-box{background:#F8FAFC;border:2px solid #E2E8F0;border-radius:12px;padding:8px 12px;margin-top:6px;font-size:19px;text-align:center}
+.card.c-navy .eq-box{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+.op-row{display:flex;gap:12px;align-items:center}
+.op-eq{flex:1.2}
+.op-cv{width:230px;height:145px;border-radius:10px;background:#F8FAFC;border:2px solid #E2E8F0;flex-shrink:0}
+.card.c-navy .op-cv{background:rgba(255,255,255,.95)}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pill{background:#EFF6FF;border:1.5px solid #BFDBFE;color:#1E3A8A;font:800 14px/1 var(--fj);padding:7px 11px;border-radius:8px}
+.stat-row{display:flex;gap:12px}
+.stat{flex:1;background:#F8FAFC;border:2px solid #CBD5E1;border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font:800 28px/1.1 var(--fj);color:var(--blue)}
+.stat span{font:700 13px/1.2 var(--fj);color:#475569;text-transform:uppercase}
+.katex{font-size:1.0em !important}
+.anim-cv{width:100%;height:100%;display:block;border-radius:14px;background:#F8FAFC;border:2px solid #E2E8F0}
+#rute{position:absolute;left:0;top:0;width:1920px;height:140px;z-index:10;pointer-events:none;overflow:visible;opacity:0}
+.judul{position:absolute;left:120px;right:120px;text-align:center;z-index:20;visibility:hidden;font:800 50px/1.15 var(--fj);color:#002855;letter-spacing:-.015em}
+.judul .k{color:#D97706}.judul .a{color:#0077B6}
+.judul small{display:block;font:700 28px/1.3 var(--fj);color:#334155;margin-top:8px}
+#mfSub{-webkit-text-stroke:8px #0B2545;paint-order:stroke fill;text-shadow:0 4px 0 #0B2545,0 0 16px rgba(11,37,69,.28)!important}
+.muatFont{position:absolute;left:-9999px;top:0}
+</style>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;overflow:hidden;-webkit-font-smoothing:antialiased}
+#stage *{box-sizing:border-box}
+.abs{position:absolute}
+.wd{display:inline-block;white-space:nowrap}.wi{display:inline-block;will-change:transform}
+#grain{position:absolute;inset:-64px;pointer-events:none;z-index:90;mix-blend-mode:overlay;opacity:0}
+#mfSub{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:80;text-align:center}
+#mfSub .sw{display:inline-block;margin:0 .14em;transform-origin:50% 85%}
+#mfLab{position:absolute;inset:0;pointer-events:none;z-index:70;overflow:visible}
+#dbg{position:fixed;left:0;right:0;bottom:0;display:none;gap:10px;align-items:center;padding:8px 12px;background:rgba(0,0,0,.75);color:#fff;font:13px/1 monospace;z-index:999}
+#dbg input{flex:1}
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="bg"></div>
+<div id="viewport">
+  <div id="world">
+    <svg id="conn" viewBox="-800 -400 23500 800"></svg>
+
+    <!-- SLIDE 01 -->
+    <div class="slide" style="left:0px;top:0px">
+      <div class="s-grid"></div>
+      <div class="s-head"><div class="s-num">01</div><div class="s-tit"><div class="s-tag">Background · Portfolio Dynamics</div><div class="s-h1">Volatile Stock Markets &amp; Portfolio Model</div></div><div class="s-badge">BSL · MO-BPBO</div></div>
+      <div class="s-body">
+        <div class="col-w" style="gap:14px">
+          <div style="height:375px"><canvas id="cv1" class="anim-cv" width="720" height="375"></canvas></div>
+          <div class="card c-navy" style="padding:12px 18px">
+            <h3>Portfolio Return &amp; Risk ($N_{\mathrm{asset}}$ Assets, $\sum_{i=1}^{N_{\mathrm{asset}}} w_i = 1$)</h3>
+            <div class="eq-box" style="margin-top:4px;padding:8px 10px;font-size:18px">
+              $\mathbb{E}[r_P] = \mathbf{w}^T\boldsymbol{\mu} = \sum_i w_i\mu_i \qquad \operatorname{Var}(r_P) = \mathbf{w}^T\boldsymbol{\Sigma}\mathbf{w} = \sum_i\sum_j w_i w_j \operatorname{Cov}_{ij}$
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card"><h3>Macroeconomic Shifts</h3><p>Market regimes and shocks alter asset dynamics continuously.</p></div>
+          <div class="card c-red"><h3>Market Uncertainty</h3><p>Non-stationary volatility makes static historical estimates fragile.</p></div>
+          <div class="card c-gold"><h3>Investor Behavior</h3><p>Time-varying risk appetite requires adaptive allocation models.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 02 -->
+    <div class="slide" style="left:1620px;top:0px">
+      <div class="s-grid"></div>
+      <div class="s-head"><div class="s-num">02</div><div class="s-tit"><div class="s-tag">Background · Limitation</div><div class="s-h1">Mean-Variance Fragility &amp; CAPM Limits</div></div><div class="s-badge">BSL · MO-BPBO</div></div>
+      <div class="s-body">
+        <div class="col" style="flex:1.05"><canvas id="cv2" class="anim-cv" width="600" height="540"></canvas></div>
+        <div class="col">
+          <div class="card c-red"><h3>Sensitivity to Estimation Error</h3><p>Small perturbations $\Delta\boldsymbol{\mu}$ trigger extreme swings in optimal weights $\mathbf{w}$.</p></div>
+          <div class="card c-gold"><h3>Backward-Looking Historical Data</h3><p>Historical volatility $\hat{\sigma}$ lags behind prevailing market expectations.</p></div>
+          <div class="card c-cyan"><h3>Limited CAPM Explanatory Power</h3><p>Conventional asset-pricing relationships struggle across shifting market regimes.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 03 -->
+    <div class="slide" style="left:3240px;top:0px">
+      <div class="s-grid"></div>
+      <div class="s-head"><div class="s-num">03</div><div class="s-tit"><div class="s-tag">Method · Option-Implied Risk</div><div class="s-h1">Black–Scholes Implied Volatility ($\sigma_{i,\mathrm{IV}}$)</div></div><div class="s-badge">BSL · MO-BPBO</div></div>
+      <div class="s-body">
+        <div class="col-w">
+          <div class="card c-cyan">
+            <h3>European Call Option Pricing</h3>
+            <div class="eq-box" style="font-size:19px">$$C_i^{\mathrm{BS}} = S_i e^{-q_i T_i}\Phi(d_{1,i}) - K_i e^{-r_f T_i}\Phi(d_{2,i})$$</div>
+            <div class="eq-box" style="font-size:17px;margin-top:8px">$$d_{1,i} = \frac{\ln(S_i/K_i) + (r_f - q_i + \sigma_i^2/2)T_i}{\sigma_i\sqrt{T_i}}, \quad d_{2,i} = d_{1,i} - \sigma_i\sqrt{T_i}$$</div>
+          </div>
+          <div class="card c-navy">
+            <h3>Extracting Forward-Looking Implied Volatility</h3>
+            <div class="eq-box" style="font-size:19px">$$\sigma_{i,\mathrm{IV}} = \underset{\sigma_i>0}{\operatorname{arg\,min}}\left[C_i^{\mathrm{BS}}(\sigma_i) - C_i^{\mathrm{obs}}\right]^2$$</div>
+            <p>Numerical inversion converges onto $\sigma_{i,\mathrm{IV}}$ matching $C_i^{\mathrm{obs}}$.</p>
+          </div>
+        </div>
+        <div class="col" style="flex:0.88"><canvas id="cv3" class="anim-cv" width="490" height="540"></canvas></div>
+      </div>
+    </div>
+
+    <!-- SLIDE 04 -->
+    <div class="slide" style="left:4860px;top:0px">
+      <div class="s-grid"></div>
+      <div class="s-head"><div class="s-num">04</div><div class="s-tit"><div class="s-tag">Method · Covariance Construction</div><div class="s-h1">IV-Based Covariance Matrix ($\boldsymbol{\Sigma}_{\mathrm{IV}}$)</div></div><div class="s-badge">BSL · MO-BPBO</div></div>
+      <div class="s-body">
+        <div class="col" style="flex:0.95"><canvas id="cv4" class="anim-cv" width="540" height="540"></canvas></div>
+        <div class="col-w">
+          <div class="card c-cyan">
+            <h3>Combining IV &amp; Historical Correlation</h3>
+            <div class="eq-box" style="font-size:19px">$$\mathbf{D}_{\mathrm{IV}} = \operatorname{diag}(\sigma_{1,\mathrm{IV}},\ldots,\sigma_{N_{\mathrm{asset}},\mathrm{IV}})$$</div>
+            <div class="eq-box" style="font-size:20px;margin-top:8px">$$\boldsymbol{\Sigma}_{\mathrm{IV}} = \mathbf{D}_{\mathrm{IV}}\boldsymbol{\rho}\mathbf{D}_{\mathrm{IV}}, \quad (\boldsymbol{\Sigma}_{\mathrm{IV}})_{ij} = \sigma_{i,\mathrm{IV}}\rho_{ij}\sigma_{j,\mathrm{IV}}$$</div>
+          </div>
+          <div class="card c-navy">
+            <h3>Positive Semidefiniteness Guarantee</h3>
+            <div class="eq-box" style="font-size:18px">$$\mathbf{x}^T\boldsymbol{\Sigma}_{\mathrm{IV}}\mathbf{x} = (\mathbf{D}_{\mathrm{IV}}\mathbf{x})^T\boldsymbol{\rho}(\mathbf{D}_{\mathrm{IV}}\mathbf{x}) \geq 0 \quad (\text{since } \boldsymbol{\rho}\succeq 0)$$</div>
+            <p>Valid covariance matrix preserving cross-asset diversification.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 05 -->
+    <div class="slide" style="left:6480px;top:0px">
+      <div class="s-grid"></div>
+      <div class="s-head"><div class="s-num">05</div><div class="s-tit"><div class="s-tag">Method · Black–Litterman Prior &amp; Views</div><div class="s-h1">Market Equilibrium &amp; Investor Views</div></div><div class="s-badge">BSL · MO-BPBO</div></div>
+      <div class="s-body">
+        <div class="col" style="flex:1.15">
+          <div class="card c-cyan">
+            <h3>1. Equilibrium Prior ($\boldsymbol{\pi}_{\mathrm{IV}}$)</h3>
+            <div class="eq-box" style="font-size:19px">$$\boldsymbol{\pi}_{\mathrm{IV}} = \delta\boldsymbol{\Sigma}_{\mathrm{IV}}\mathbf{w}^*, \qquad \boldsymbol{\mu} \sim \mathcal{N}(\boldsymbol{\pi}_{\mathrm{IV}}, \tau\boldsymbol{\Sigma}_{\mathrm{IV}})$$</div>
+          </div>
+          <div class="card c-gold">
+            <h3>2. Linear Investor Views ($\mathbf{Q}$)</h3>
+            <div class="eq-box" style="font-size:19px">$$\mathbf{Q} = \mathbf{P}\boldsymbol{\mu} + \boldsymbol{\varepsilon}, \qquad \boldsymbol{\varepsilon} \sim \mathcal{N}(\mathbf{0}, \boldsymbol{\Omega})$$</div>
+            <p>$\mathbf{P}$ maps views; $\boldsymbol{\Omega} \succ 0$ encodes view uncertainty.</p>
+          </div>
+        </div>
+        <div class="col" style="flex:0.85"><canvas id="cv5" class="anim-cv" width="490" height="540"></canvas></div>
+      </div>
+    </div>
+
+    <!-- SLIDE 06 -->
+    <div class="slide" style="left:8100px;top:0px">
+      <div class="s-grid"></div>
+      <div class="s-head"><div class="s-num">06</div><div class="s-tit"><div class="s-tag">Method · Bayesian Fusion</div><div class="s-h1">Black–Scholes–Litterman (BSL) Posterior</div></div><div class="s-badge">BSL · MO-BPBO</div></div>
+      <div class="s-body">
+        <div class="col" style="flex:0.9"><canvas id="cv6" class="anim-cv" width="510" height="540"></canvas></div>
+        <div class="col-w">
+          <div class="card c-navy">
+            <h3>Posterior Distribution: $\boldsymbol{\mu}\mid\mathbf{Q} \sim \mathcal{N}(\boldsymbol{\mu}_{\mathrm{BSL}}, \mathbf{M}_{\mathrm{BSL}})$</h3>
+            <div class="eq-box" style="font-size:19px;margin-top:10px">$$\mathbf{M}_{\mathrm{BSL}} = \left[(\tau\boldsymbol{\Sigma}_{\mathrm{IV}})^{-1} + \mathbf{P}^T\boldsymbol{\Omega}^{-1}\mathbf{P}\right]^{-1}$$</div>
+            <div class="eq-box" style="font-size:19px;margin-top:10px">$$\boldsymbol{\mu}_{\mathrm{BSL}} = \mathbf{M}_{\mathrm{BSL}}\left[(\tau\boldsymbol{\Sigma}_{\mathrm{IV}})^{-1}\boldsymbol{\pi}_{\mathrm{IV}} + \mathbf{P}^T\boldsymbol{\Omega}^{-1}\mathbf{Q}\right]$$</div>
+            <p style="margin-top:10px">Bayesian update shifts prior $\boldsymbol{\pi}_{\mathrm{IV}}$ toward $\boldsymbol{\mu}_{\mathrm{BSL}}$ with tighter variance $\mathbf{M}_{\mathrm{BSL}}$.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 07 -->
+    <div class="slide" style="left:9720px;top:0px">
+      <div class="s-grid"></div>
+      <div class="s-head"><div class="s-num">07</div><div class="s-tit"><div class="s-tag">Algorithm · MO-BPBO Formulation</div><div class="s-h1">Multi-Objective Problem &amp; Initialization</div></div><div class="s-badge">BSL · MO-BPBO</div></div>
+      <div class="s-body">
+        <div class="col">
+          <div class="card c-navy">
+            <h3>Bi-Objective Portfolio MOOP ($\mathbf{w} \in \mathcal{W}$)</h3>
+            <div class="eq-box" style="font-size:19px">$$\min_{\mathbf{w}\in\mathcal{W}} \mathbf{F}(\mathbf{w}) = \begin{bmatrix} -\mathbf{w}^T\boldsymbol{\mu}_{\mathrm{BSL}} \\ \mathbf{w}^T\boldsymbol{\Sigma}_{\mathrm{IV}}\mathbf{w} \end{bmatrix}$$</div>
+            <div class="eq-box" style="font-size:17px;margin-top:8px">$$\mathcal{W} = \left\{\mathbf{w}\in\mathbb{R}^{N_{\mathrm{asset}}} : \sum_{i=1}^{N_{\mathrm{asset}}} w_i = 1,\; 0 \leq w_i \leq 1\right\}$$</div>
+          </div>
+          <div class="card c-cyan">
+            <h3>Uniform Initialization ($N_{\mathrm{pop}}$ Agents)</h3>
+            <div class="eq-box" style="font-size:18px">$$\mathbf{x}_i^0 = \mathbf{LB} + \mathbf{r}_i \odot (\mathbf{UB} - \mathbf{LB}), \quad \mathbf{r}_i \sim \mathcal{U}([0,1]^D)$$</div>
+          </div>
+        </div>
+        <div class="col" style="flex:0.9"><canvas id="cv7" class="anim-cv" width="520" height="540"></canvas></div>
+      </div>
+    </div>
+
+    <!-- SLIDE 08 -->
+    <div class="slide" style="left:11340px;top:0px">
+      <div class="s-grid"></div>
+      <div class="s-head"><div class="s-num">08</div><div class="s-tit"><div class="s-tag">Algorithm · Pareto Selection</div><div class="s-h1">Dominance Sorting &amp; Crowding Distance</div></div><div class="s-badge">BSL · MO-BPBO</div></div>
+      <div class="s-body">
+        <div class="col">
+          <div class="card c-cyan">
+            <h3>Pareto Dominance ($\mathbf{x}_p^t \prec \mathbf{x}_q^t$)</h3>
+            <div class="eq-box" style="font-size:17px">$$F_m(\mathbf{x}_p^t) \leq F_m(\mathbf{x}_q^t)\;\forall m \;\land\; F_m(\mathbf{x}_p^t) < F_m(\mathbf{x}_q^t)\;\exists m$$</div>
+          </div>
+          <div class="card c-gold">
+            <h3>Crowding Distance ($\operatorname{CD}$)</h3>
+            <div class="eq-box" style="font-size:18px">$$\operatorname{CD}(\mathbf{x}_i) = \sum_{m=1}^{M}\frac{F_m(\mathbf{x}_{i+1}^{(m)}) - F_m(\mathbf{x}_{i-1}^{(m)})}{F_m^{\max} - F_m^{\min}}$$</div>
+          </div>
+          <div class="card c-navy">
+            <h3>Guiding Prey: $\mathbf{x}_{\mathrm{prey}}^t = \arg\max_{\mathbf{x}_i^t\in\mathcal{F}_1^t}\operatorname{CD}(\mathbf{x}_i^t)$</h3>
+            <p>Selects the agent with the largest crowding cuboid on $\mathcal{F}_1^t$.</p>
+          </div>
+        </div>
+        <div class="col" style="flex:1.05"><canvas id="cv8" class="anim-cv" width="600" height="540"></canvas></div>
+      </div>
+    </div>
+
+    <!-- SLIDE 09 -->
+    <div class="slide" style="left:12960px;top:0px">
+      <div class="s-grid"></div>
+      <div class="s-head"><div class="s-num">09</div><div class="s-tit"><div class="s-tag">Algorithm · Search Operators</div><div class="s-h1">4 Predatory Position Update Mechanisms</div></div><div class="s-badge">BSL · MO-BPBO</div></div>
+      <div class="s-body">
+        <div class="grid2">
+          <div class="card c-cyan">
+            <h3>1. Individual Hunting</h3>
+            <div class="op-row">
+              <div class="op-eq"><div class="eq-box" style="font-size:15px">$$\widetilde{\mathbf{x}}_i^{t+1} = \mathbf{x}_i^t + \mathbf{r}_i \odot (\mathbf{x}_{\mathrm{prey}}^t - \kappa_1\mathbf{x}_i^t)$$</div><p>Stochastic pull toward $\mathbf{x}_{\mathrm{prey}}^t$.</p></div>
+              <canvas id="cv9a" class="op-cv" width="230" height="145"></canvas>
+            </div>
+          </div>
+          <div class="card c-navy">
+            <h3>2. Cooperative Hunting</h3>
+            <div class="op-row">
+              <div class="op-eq"><div class="eq-box" style="font-size:15px">$$\widetilde{\mathbf{x}}_i^{t+1} = \overline{\mathbf{x}}^t + \mathbf{r}_i \odot (\mathbf{x}_{\mathrm{prey}}^t - \kappa_2\overline{\mathbf{x}}^t)$$</div><p>Flock centroid $\overline{\mathbf{x}}^t$ consensus.</p></div>
+              <canvas id="cv9b" class="op-cv" width="230" height="145"></canvas>
+            </div>
+          </div>
+          <div class="card c-gold">
+            <h3>3. Competition</h3>
+            <div class="op-row">
+              <div class="op-eq"><div class="eq-box" style="font-size:15px">$$\widetilde{\mathbf{x}}_i^{t+1} = \mathbf{x}_i^t + \kappa_3\mathbf{r}_i \odot (\mathbf{x}_i^t - \mathbf{x}_{N_{\mathrm{pop}}}^t)$$</div><p>Rivalry vs trailing $\mathbf{x}_{N_{\mathrm{pop}}}^t$.</p></div>
+              <canvas id="cv9c" class="op-cv" width="230" height="145"></canvas>
+            </div>
+          </div>
+          <div class="card c-red">
+            <h3>4. Relocation Jump</h3>
+            <div class="op-row">
+              <div class="op-eq"><div class="eq-box" style="font-size:15px">$$\widetilde{\mathbf{x}}_i^{t+1} = \mathbf{x}_i^t + s[\mathbf{LB} + \boldsymbol{\zeta}_i\odot(\mathbf{UB}-\mathbf{LB})]$$</div><p>Escapes local Pareto fronts.</p></div>
+              <canvas id="cv9d" class="op-cv" width="230" height="145"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 10 -->
+    <div class="slide" style="left:14580px;top:0px">
+      <div class="s-grid"></div>
+      <div class="s-head"><div class="s-num">10</div><div class="s-tit"><div class="s-tag">Algorithm · Elitist Selection</div><div class="s-h1">Environmental Selection &amp; Leader Update</div></div><div class="s-badge">BSL · MO-BPBO</div></div>
+      <div class="s-body">
+        <div class="col" style="flex:1.05">
+          <div class="card c-cyan">
+            <h3>1. Joint Pool &amp; Truncation ($\mathcal{J}^t = \mathcal{X}^t \cup \mathcal{Q}^t$)</h3>
+            <div class="eq-box" style="font-size:18px">$$\mathcal{X}^{t+1} = \left(\bigcup_{k=1}^{k^*-1}\mathcal{F}_k^t\right) \cup \mathcal{S}_{k^*}^t, \quad |\mathcal{S}_{k^*}^t| = N_{\mathrm{pop}} - \sum_{k=1}^{k^*-1}|\mathcal{F}_k^t|$$</div>
+          </div>
+          <div class="card c-navy">
+            <h3>2. Archive &amp; Leader Refresh ($t+1$)</h3>
+            <div class="eq-box" style="font-size:17px">$$\mathcal{A}^{t+1} = \{\mathbf{x}_q^{t+1}\in\mathcal{X}^{t+1} \mid \nexists\,\mathbf{x}_p^{t+1}\prec\mathbf{x}_q^{t+1}\}$$</div>
+            <div class="eq-box" style="font-size:17px;margin-top:6px">$$\mathbf{x}_{\mathrm{prey}}^{t+1} = \underset{\mathbf{x}_i^{t+1}\in\mathcal{A}^{t+1}}{\operatorname{arg\,max}}\operatorname{CD}(\mathbf{x}_i^{t+1}), \quad \overline{\mathbf{x}}^{t+1} = \frac{1}{N_{\mathrm{pop}}}\sum_i \mathbf{x}_i^{t+1}$$</div>
+          </div>
+        </div>
+        <div class="col" style="flex:0.95"><canvas id="cv10" class="anim-cv" width="540" height="540"></canvas></div>
+      </div>
+    </div>
+
+    <!-- SLIDE 11 -->
+    <div class="slide" style="left:16200px;top:0px">
+      <div class="s-grid"></div>
+      <div class="s-head"><div class="s-num">11</div><div class="s-tit"><div class="s-tag">Methodology · Data &amp; IV Estimation</div><div class="s-h1">FTSE-100 Option Data &amp; No-Arbitrage Screening</div></div><div class="s-badge">BSL · MO-BPBO</div></div>
+      <div class="s-body">
+        <div class="col">
+          <div class="stat-row">
+            <div class="stat"><b>4,465</b><span>Option Contracts</span></div>
+            <div class="stat"><b>22</b><span>FTSE-100 ADRs</span></div>
+            <div class="stat"><b>$&lt;10^{-10}$</b><span>ATM Error</span></div>
+          </div>
+          <div class="card c-navy">
+            <h3>No-Arbitrage Bounds &amp; Midpoint $C_i^{\mathrm{mkt}}$</h3>
+            <div class="eq-box" style="font-size:17px">$$\max\!\left(S_i e^{-q_i T_i} - K_i e^{-r_f T_i},\, 0\right) \leq C_i^{\mathrm{mkt}} < S_i e^{-q_i T_i}$$</div>
+            <p>Bounded Brent over $\sigma_i \in (10^{-4}, 5.0]$ + 1-yr correlation $\boldsymbol{\rho}$.</p>
+          </div>
+        </div>
+        <div class="col" style="flex:0.95"><canvas id="cv11" class="anim-cv" width="540" height="540"></canvas></div>
+      </div>
+    </div>
+
+    <!-- SLIDE 12 -->
+    <div class="slide" style="left:17820px;top:0px">
+      <div class="s-grid"></div>
+      <div class="s-head"><div class="s-num">12</div><div class="s-tit"><div class="s-tag">Methodology · Feasibility Repair</div><div class="s-h1">Convex Simplex &amp; NP-Hard MIQP Repair</div></div><div class="s-badge">BSL · MO-BPBO</div></div>
+      <div class="s-body">
+        <div class="col">
+          <div class="card c-cyan">
+            <h3>1. Simplex Repair: $w_{i,j} = \frac{\max(x_{i,j},0)}{\sum_k \max(x_{i,k},0)}$</h3>
+          </div>
+          <div class="card c-navy">
+            <h3>2. Exact $\mathcal{O}(N_{\mathrm{asset}}\log N_{\mathrm{con}})$ MIQP Repair ($l_b = 5\%$)</h3>
+            <div class="eq-box" style="font-size:17px">$$w_{i,j} = \begin{cases} l_b + (1 - N_{\mathrm{con}}l_b)\dfrac{x_{i,j}}{\sum_{k\in\mathcal{I}_i} x_{i,k}}, & j \in \mathcal{I}_i,\\[8pt] 0, & j \notin \mathcal{I}_i.\end{cases}$$</div>
+            <p>Enforces $\sum z_{i,j}=N_{\mathrm{con}}$, $l_b z_{i,j}\le w_{i,j}\le z_{i,j}$, and $\sum w_{i,j}=1$.</p>
+          </div>
+        </div>
+        <div class="col" style="flex:0.95"><canvas id="cv12" class="anim-cv" width="540" height="540"></canvas></div>
+      </div>
+    </div>
+
+    <!-- SLIDE 13 -->
+    <div class="slide" style="left:19440px;top:0px">
+      <div class="s-grid"></div>
+      <div class="s-head"><div class="s-num">13</div><div class="s-tit"><div class="s-tag">Methodology · Experimental Design</div><div class="s-h1">BSL Parameters &amp; 8 Benchmark Algorithms</div></div><div class="s-badge">BSL · MO-BPBO</div></div>
+      <div class="s-body">
+        <div class="col">
+          <div class="card c-navy">
+            <h3>BSL Parameters &amp; Views ($r_f=0.04, \delta=2.5, \tau=0.05$)</h3>
+            <div class="eq-box" style="font-size:17px">$$\boldsymbol{\Omega} = \operatorname{diag}(\mathbf{P}\tau\boldsymbol{\Sigma}_{\mathrm{IV}}\mathbf{P}^T)$$</div>
+            <p>• <b>Absolute:</b> AZN.L $= 12\%$ · <b>Relative:</b> BP.L $>$ VOD.L by $4\%$</p>
+          </div>
+          <div class="card c-cyan">
+            <h3>8 Competing MAs (100 Pop × 1,000 Gen × 30 Seeds)</h3>
+            <div class="pill-row">
+              <div class="pill">MO-BCO</div><div class="pill">MO-CCO</div><div class="pill">MO-CGO</div><div class="pill">MO-DRA</div>
+              <div class="pill">MO-ECO</div><div class="pill">MOEA/D</div><div class="pill">MO-PSO</div><div class="pill">NSGA-II</div>
+            </div>
+          </div>
+        </div>
+        <div class="col" style="flex:0.95"><canvas id="cv13" class="anim-cv" width="540" height="540"></canvas></div>
+      </div>
+    </div>
+
+    <!-- SLIDE 14 -->
+    <div class="slide" style="left:21060px;top:0px">
+      <div class="s-grid"></div>
+      <div class="s-head"><div class="s-num">14</div><div class="s-tit"><div class="s-tag">Result · Optimal Trade-off</div><div class="s-h1">Non-Dominated Pareto Front Portfolios</div></div><div class="s-badge">BSL · MO-BPBO</div></div>
+      <div class="s-body">
+        <div class="col"><canvas id="cv14" class="anim-cv" width="1280" height="540"></canvas></div>
+      </div>
+    </div>
+  </div>
+</div>
+<svg id="rute" viewBox="0 0 1920 140"></svg>
+<div class="judul" id="jBuka" style="top:22px"><span class="a">MO-BPBO</span> for Stock <span class="k">Portfolio</span> Optimization<small>Using Multidimensional <span class="a">Black–Scholes–Litterman</span> Model</small></div>
+<div class="judul" id="jTutup" style="top:28px"><span class="a">BSL</span> + <span class="k">MO-BPBO</span> Framework<small>Forward-Looking Risk · Diverse <span class="a">Pareto</span> Portfolios</small></div>
+<div class="muatFont" style="font:800 20px 'Plus Jakarta Sans'">a</div><div class="muatFont" style="font:700 20px 'Plus Jakarta Sans'">a</div><div class="muatFont" style="font:600 20px 'Plus Jakarta Sans'">a</div>
+<svg id="mfLab" viewBox="0 0 1920 1080"></svg>
+<div id="mfSub"></div>
+<div id="grain"></div>
+</div>
+<div id="dbg"><button id="dPlay">⏯</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00</span></div>
+<script src="gsap.min.js"></script>
+<script src="kata.js" onerror="window.KATA=window.KATA||null"></script>
+<script>
+/* ================= MESIN MOTION FORMAT =================
+   Aturan emas: semua gerak adalah fungsi dari waktu t (detik). Jangan pakai Date, performance.now,
+   requestAnimationFrame, setTimeout, atau Math.random tanpa benih: render MP4 = lompat ke tiap frame. */
+window.__errs=[];addEventListener('error',e=>__errs.push(String(e.message)));addEventListener('unhandledrejection',e=>__errs.push('Promise: '+String(e.reason&&e.reason.stack||e.reason)));
+const W=1920,H=1080,RASIO='16:9',TEGAK=H>W,q=new URLSearchParams(location.search);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+
+/* ---------- matematika kecil ---------- */
+const lerp=(a,b,k)=>a+(b-a)*k,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const sstep=(a,b,x)=>{const k=clamp((x-a)/(b-a));return k*k*(3-2*k);};
+const seg=(t,a,b)=>clamp((t-a)/(b-a));                 // 0..1 di rentang [a,b]
+const E={lin:k=>k,out:k=>1-Math.pow(1-k,3),in:k=>k*k*k,io:k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,
+  s:k=>k*k*(3-2*k),ox:k=>k>=1?1:1-Math.pow(2,-10*k),
+  back:k=>{const c1=1.6,c3=c1+1;return 1+c3*Math.pow(k-1,3)+c1*Math.pow(k-1,2);},
+  pegas:k=>k>=1?1:1-Math.exp(-6*k)*Math.cos(12*k)};
+const nz=(t,s=0)=>Math.sin(t*1.31+s*7.13)*.5+Math.sin(t*2.71+s*3.37)*.3+Math.sin(t*.613+s*1.71)*.2; // goyang halus -1..1
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const hash=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s);};
+
+/* ---------- DOM & SVG ---------- */
+function mk(tag,cls,parent,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;(parent||$('#stage')).appendChild(e);return e;}
+function svgEl(tag,attrs,parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function kanvas(w=W,h=H,parent){const c=document.createElement('canvas');c.width=w;c.height=h;if(parent){c.style.cssText=`position:absolute;left:0;top:0;width:${w}px;height:${h}px`;parent.appendChild(c);}return c;}
+
+/* ---------- teks per kata: masuk/keluar dengan blur berarah ---------- */
+function split(el){const out=[];(function walk(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3){const parts=c.textContent.split(/(\s+)/);const frag=document.createDocumentFragment();parts.forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){frag.appendChild(document.createTextNode(' '));return;}const wd=document.createElement('span');wd.className='wd';const wi=document.createElement('span');wi.className='wi';wi.textContent=p;wd.appendChild(wi);frag.appendChild(wd);out.push(wi);});c.replaceWith(frag);}else if(c.nodeType===1&&!c.classList.contains('wd'))walk(c);});})(el);return out;}
+const W8=el=>el._w||(el._w=split(el));
+function wIn(tl,el,at,o={}){const ws=W8(el);tl.set(el,{autoAlpha:1},at);tl.fromTo(ws,{yPercent:o.y??80,xPercent:o.x??0,opacity:0,filter:`blur(${o.b??12}px)`,scaleY:o.sy??1.25},{yPercent:0,xPercent:0,opacity:1,filter:'blur(0px)',scaleY:1,duration:o.d??.6,ease:o.ease??'power3.out',stagger:o.st??.07},at);return tl;}
+function wOut(tl,el,at,o={}){const ws=W8(el);tl.to(ws,{yPercent:o.y??-70,xPercent:o.x??0,opacity:0,filter:`blur(${o.b??10}px)`,duration:o.d??.35,ease:'power2.in',stagger:o.st??.025},at);tl.set(el,{autoAlpha:0},at+(o.d??.35)+ws.length*(o.st??.025));return tl;}
+
+/* ---------- butiran film ---------- */
+function grainOn(opacity=.3,blend='overlay'){const c=kanvas(220,220),x=c.getContext('2d'),d=x.createImageData(220,220),r=rng(7);for(let i=0;i<d.data.length;i+=4){const v=r()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255;}x.putImageData(d,0,0);const g=$('#grain');g.style.backgroundImage=`url(${c.toDataURL()})`;g.style.opacity=opacity;g.style.mixBlendMode=blend;}
+function grainFrame(t){const k=Math.floor(t*12);$('#grain').style.transform=`translate(${(k*37)%64-32}px,${(k*53)%64-32}px)`;}
+
+/* ---------- zona aman: tempat teks penting boleh berada ---------- */
+const AMAN=TEGAK?{atas:180,bawah:H-300,kiri:70,kanan:W-150}:{atas:70,bawah:H-90,kiri:110,kanan:W-110};
+
+/* ---------- LABEL PENUNJUK: titik + garis + teks, tanpa kotak ----------
+   const L=label({x:540,y:900,dx:180,dy:-160,teks:'pompa air',warna:'#FFD27A'});
+   di frame(t): L.atur(t, muncul, hilang)            -> garis menggambar, teks masuk
+   objek bergerak / 3D: L.atur(t, muncul, hilang, xLayar, yLayar)  -> titik ikut objek, sisi teks dijaga di zona aman */
+function label(o){const g=svgEl('g',{opacity:0},$('#mfLab'));const w=o.warna||'#FFE7B0',fs=o.ukuran||(TEGAK?54:44);
+  const halo=svgEl('circle',{r:22,fill:w,opacity:.25},g),dot=svgEl('circle',{r:8,fill:w},g);
+  const ln=svgEl('polyline',{fill:'none',stroke:w,'stroke-width':4,'stroke-linecap':'round','stroke-linejoin':'round'},g);
+  const tt=svgEl('text',{fill:o.warnaTeks||'#FFFFFF','font-size':fs,'font-weight':o.tebal||800,style:'paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:10px;stroke-linejoin:round'},g);tt.textContent=o.teks;
+  let len=0,kunci='';
+  function tata(x,y){const kk=Math.round(x)+','+Math.round(y);if(kk===kunci)return;kunci=kk;
+    const d0=Math.abs(o.dx??160),lebar=fs*.58*String(o.teks).length+56;
+    const muatKanan=x+d0+lebar<=AMAN.kanan,muatKiri=x-d0-lebar>=AMAN.kiri;
+    let kanan=(o.dx??160)>=0?(muatKanan||!muatKiri&&AMAN.kanan-x>=x-AMAN.kiri):!(muatKiri||!muatKanan&&x-AMAN.kiri>=AMAN.kanan-x);
+    let tx=kanan?Math.min(x+d0,AMAN.kanan-lebar):Math.max(x-d0,AMAN.kiri+lebar);   // tak ada sisi lega: siku digeser ke dalam
+    const ty=clamp(y+(o.dy??-140),AMAN.atas+fs,AMAN.bawah-fs);
+    halo.setAttribute('cx',x);halo.setAttribute('cy',y);dot.setAttribute('cx',x);dot.setAttribute('cy',y);
+    ln.setAttribute('points',`${x},${y} ${tx},${ty} ${tx+(kanan?40:-40)},${ty}`);len=Math.hypot(tx-x,ty-y)+40;ln.setAttribute('stroke-dasharray',len);
+    tt.setAttribute('x',tx+(kanan?56:-56));tt.setAttribute('y',ty+fs*.35);tt.setAttribute('text-anchor',kanan?'start':'end');}
+  tata(o.x??W/2,o.y??H/2);
+  return{g,atur(t,a,b=1e9,x,y){if(!tt._f){tt._f=1;tt.setAttribute('font-family',o.font||(SUB.cfg?SUB.cfg.font.replace(/^.*?\d+px\s*/,''):'system-ui,sans-serif'));}
+    if(x!=null)tata(x,y);const k=E.out(seg(t,a,a+.5)),h=1-seg(t,b,b+.3);g.setAttribute('opacity',Math.min(1,k*3)*h);
+    ln.setAttribute('stroke-dashoffset',len*(1-k));tt.setAttribute('opacity',E.out(seg(t,a+.25,a+.6)));halo.setAttribute('r',22+8*Math.sin(t*4));}};}
+
+const MFlabel=label;   // nama cadangan bila adegan memakai nama `label` sendiri
+
+/* ---------- SUBTITLE dinamis per kata ----------
+   Sumber kata: window.KATA dari kata.js (dibuat `mf.py kata`) bila ada, selain itu SCENE.kata (contoh). Format [{w,t0,t1}] detik layar.
+   SCENE.sub = { gaya:'polos'|'pil'|'mati', maks:4, y:0.68 (pecahan tinggi) atau fungsi(t,frasa)->{x,y},
+                 font:"800 64px 'Plus Jakarta Sans'", warna:'#fff', aksen:'#FFB547', kunci:['kata','kunci'] } */
+const SUB={frasa:[],cfg:null};
+function subSiapkan(kata,cfg){SUB.cfg=Object.assign({gaya:'polos',maks:TEGAK?4:6,y:TEGAK?.68:.84,warna:'#FFFFFF',aksen:'#FFB547',kunci:[],
+  font:`800 ${TEGAK?64:52}px system-ui,sans-serif`},cfg||{});if(!kata||!kata.length||SUB.cfg.gaya==='mati')return;
+  const c=SUB.cfg,box=$('#mfSub');box.style.font=c.font;box.style.color=c.warna;
+  if(c.gaya==='pil'){box.style.textShadow='none';}else{box.style.textShadow='0 2px 2px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.75),0 0 40px rgba(0,0,0,.5)';}
+  const norm=w=>String(w).toLowerCase().replace(/[^\p{L}\p{N}]/gu,''),kunci=new Set(c.kunci.map(norm));let cur=[];
+  const tutup=()=>{if(cur.length)SUB.frasa.push(cur);cur=[];};
+  kata.forEach((k,i)=>{const prev=kata[i-1];if(cur.length&&(cur.length>=c.maks||/[.,!?;:…]$/.test(prev.w)||k.t0-prev.t1>.35))tutup();cur.push(k);});tutup();
+  SUB.frasa=SUB.frasa.map((ws,i)=>{const el=mk('div','sf',box);el.style.cssText=`position:absolute;left:0;width:100%;opacity:0;padding:0 ${W-AMAN.kanan}px 0 ${AMAN.kiri}px`;
+    const inner=c.gaya==='pil'?mk('span','',el):el;if(c.gaya==='pil')inner.style.cssText='display:inline-block;padding:.12em .5em .18em;border-radius:.6em;background:rgba(12,12,20,.72)';
+    const spans=ws.map(k=>{const s=mk('span','sw',inner);s.textContent=k.w;if(kunci.has(norm(k.w)))s.style.color=c.aksen;return s;});
+    const nxt=kata.indexOf(ws[ws.length-1])+1;const akhir=Math.min(ws[ws.length-1].t1+.35,kata[nxt]?kata[nxt].t0-.07:1e9);
+    return{el,spans,ws,a:ws[0].t0-.06,b:akhir};});}
+function subFrame(t){if(!SUB.frasa.length)return;const c=SUB.cfg;SUB.frasa.forEach(f=>{const on=t>=f.a&&t<f.b;f.el.style.opacity=on?1:0;if(!on)return;
+  let p=typeof c.y==='function'?c.y(t,f):{x:W/2,y:H*c.y};f.el.style.top=(p.y-f.el.offsetHeight/2)+'px';
+  if(p.x!=null&&p.x!==W/2){   // geser ke samping, tapi lebar frasa tetap di dalam AMAN
+    const mid=(AMAN.kiri+AMAN.kanan)/2;let l=1e9,r=-1e9;f.spans.forEach(s=>{l=Math.min(l,s.offsetLeft);r=Math.max(r,s.offsetLeft+s.offsetWidth);});
+    const w=r>l?r-l:0,cx=clamp(mid+p.x-W/2,AMAN.kiri+w/2,AMAN.kanan-w/2);f.el.style.left=(cx-mid)+'px';}else f.el.style.left='0px';
+  f.spans.forEach((s,i)=>{const k=f.ws[i],m=E.back(seg(t,k.t0-.04,k.t0+.14));s.style.opacity=t<k.t0-.04?(c.gaya==='pil'?.35:0):1;s.style.transform=`translateY(${(1-m)*18}px) scale(${.86+.14*m})`;});});}
+</script>
+<script>
+if(typeof renderMathInElement==='function'){
+  renderMathInElement(document.getElementById('world'),{
+    delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+    throwOnError:false
+  });
+}
+
+const PAL={navy:'#002855',blue:'#00629B',cyan:'#00B4D8',alir:'#48CAE4',aks:'#FFB703',merah:'#EF476F',teks:'#0B2545'};
+const WAKTU={dur:131.0, judul:[.35,4.2], pratinjau:[4.8,9.6], butirMuncul:9.8, rute:10.0,
+  langkah:[10.2, 19.2, 27.5, 35.7, 44.5, 52.2, 59.2, 67.3, 77.6, 88.4, 97.5, 109.0, 118.1, 123.5], tutup:127.5};
+
+const KAM=[
+  [0,21060,-110,0.88],[3.8,21060,-110,0.87],[4.6,21060,-80,0.88],
+  [6.4,10530,0,0.083],[8.8,10530,0,0.083],
+  [10.2,0,0,1.05],[18.2,0,0,1.05],
+  [19.2,1620,0,1.05],[26.5,1620,0,1.05],
+  [27.5,3240,0,1.05],[34.7,3240,0,1.05],
+  [35.7,4860,0,1.05],[43.5,4860,0,1.05],
+  [44.5,6480,0,1.05],[51.2,6480,0,1.05],
+  [52.2,8100,0,1.05],[58.2,8100,0,1.05],
+  [59.2,9720,0,1.05],[66.3,9720,0,1.05],
+  [67.3,11340,0,1.05],[76.6,11340,0,1.05],
+  [77.6,12960,0,1.05],[87.4,12960,0,1.05],
+  [88.4,14580,0,1.05],[96.5,14580,0,1.05],
+  [97.5,16200,0,1.05],[108.0,16200,0,1.05],
+  [109.0,17820,0,1.05],[117.1,17820,0,1.05],
+  [118.1,19440,0,1.05],[122.5,19440,0,1.05],
+  [123.5,21060,0,1.05],[126.2,21060,0,1.05],[127.4,21060,0,1.05],
+  [130.6,10530,0,0.083]];
+function hermite(t,ambil){const n=KAM.length;if(t<=KAM[0][0])return ambil(KAM[0]);if(t>=KAM[n-1][0])return ambil(KAM[n-1]);
+  let i=0;while(KAM[i+1][0]<t)i++;const t0=KAM[i][0],t1=KAM[i+1][0],dt=t1-t0,u=(t-t0)/dt,v0=ambil(KAM[i]),v1=ambil(KAM[i+1]);
+  const m=j=>{if(j<=0||j>=n-1)return 0;return(ambil(KAM[j+1])-ambil(KAM[j-1]))/(KAM[j+1][0]-KAM[j-1][0]);};
+  const m0=m(i)*dt,m1=m(i+1)*dt,u2=u*u,u3=u2*u;return(2*u3-3*u2+1)*v0+(u3-2*u2+u)*m0+(-2*u3+3*u2)*v1+(u3-u2)*m1;}
+
+const CONN=$('#conn');
+for(let i=0;i<13;i++)svgEl('line',{x1:i*1620+680,y1:0,x2:(i+1)*1620-680,y2:0,stroke:'#0B2545','stroke-width':7,'stroke-dasharray':'14 14',opacity:.22},CONN);
+const C_FLOW=svgEl('line',{x1:0,y1:0,x2:0,y2:0,stroke:PAL.cyan,'stroke-width':8,opacity:0},CONN);
+const C_ORB=svgEl('circle',{cx:0,cy:0,r:16,fill:'#FFFFFF',stroke:PAL.cyan,'stroke-width':7,opacity:0},CONN);
+
+function arrow(x,x1,y1,x2,y2,col,lw=3){
+  x.strokeStyle=col;x.fillStyle=col;x.lineWidth=lw;
+  x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();
+  const a=Math.atan2(y2-y1,x2-x1);
+  x.beginPath();x.moveTo(x2,y2);x.lineTo(x2-10*Math.cos(a-.4),y2-10*Math.sin(a-.4));x.lineTo(x2-10*Math.cos(a+.4),y2-10*Math.sin(a+.4));x.closePath();x.fill();
+}
+
+// Slide 01: Live portfolio weights w_i summing to 1 driving E[r_P] and Var(r_P)
+function animCv1(t){const c=$('#cv1'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);
+  const raw=[1+.5*Math.sin(t*1.2),1+.5*Math.cos(t*1.5),1+.5*Math.sin(t*1.8+1),1+.5*Math.cos(t*1.1+2)];
+  const sm=raw.reduce((a,b)=>a+b,0),ws=raw.map(v=>v/sm),mus=[.14,.09,.18,.11];
+  let er=0,vr=0;ws.forEach((wi,i)=>{er+=wi*mus[i];vr+=wi*wi*(.03+.015*i);});
+  x.fillStyle=PAL.navy;x.font="800 18px 'Plus Jakarta Sans'";x.textAlign='left';x.fillText('Live Portfolio Allocation Weights (Σ w_i = 1.00)',28,36);
+  ws.forEach((wi,i)=>{const by=64+i*56,bw=wi*420;
+    x.fillStyle='#E2E8F0';x.beginPath();x.roundRect(120,by,300,34,8);x.fill();
+    x.fillStyle=i%2?PAL.blue:PAL.cyan;x.beginPath();x.roundRect(120,by,Math.min(300,bw*2.2),34,8);x.fill();
+    x.fillStyle=PAL.teks;x.font="700 16px 'Plus Jakarta Sans'";x.fillText(`Asset ${i+1}`,28,by+22);
+    x.fillText(`w=${wi.toFixed(2)}  μ=${(mus[i]*100).toFixed(0)}%`,435,by+22);});
+  x.fillStyle=PAL.navy;x.beginPath();x.roundRect(28,300,664,54,12);x.fill();
+  x.fillStyle=PAL.alir;x.font="800 19px 'Plus Jakarta Sans'";x.fillText(`E[r_P] = ${(er*100).toFixed(1)}%`,60,333);
+  x.fillStyle=PAL.aks;x.fillText(`Var(r_P) = ${(vr*100).toFixed(2)}%`,390,333);}
+
+// Slide 02: Estimation Error Sensitivity (small Δμ -> huge Δw swings)
+function animCv2(t){const c=$('#cv2'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);
+  const eps=Math.sin(t*2.0);
+  x.fillStyle=PAL.navy;x.font="800 18px 'Plus Jakarta Sans'";x.textAlign='center';x.fillText('Small Input Error Δμ  →  Unstable Weights Δw',w/2,42);
+  // Input bars (tiny perturbation)
+  x.fillStyle=PAL.teks;x.font="700 15px 'Plus Jakarta Sans'";x.fillText('Expected Return Input (μ ± Δμ)',150,86);
+  for(let i=0;i<3;i++){const v=90+(i===0?eps*12:i===1?-eps*10:eps*6),bx=55+i*72;
+    x.fillStyle=PAL.blue;x.beginPath();x.roundRect(bx,230-v,42,v,6);x.fill();}
+  arrow(x,275,180,335,180,PAL.merah,5);
+  x.fillStyle=PAL.merah;x.font="800 15px 'Plus Jakarta Sans'";x.fillText('MV Solver',305,160);
+  // Output weights (wildly swinging)
+  x.fillStyle=PAL.teks;x.font="700 15px 'Plus Jakarta Sans'";x.fillText('Unstable Weights (w_i)',465,86);
+  const ws=[120+eps*95, 110-eps*85, 80+eps*65];
+  ws.forEach((v,i)=>{const bx=370+i*68;x.fillStyle=v>160||v<45?PAL.merah:PAL.cyan;
+    x.beginPath();x.roundRect(bx,280-v,42,Math.max(18,v),6);x.fill();});
+  x.fillStyle='#FEF2F2';x.beginPath();x.roundRect(40,340,520,160,14);x.fill();x.strokeStyle=PAL.merah;x.lineWidth=2.5;x.stroke();
+  x.fillStyle='#BE123C';x.font="800 18px 'Plus Jakarta Sans'";x.fillText('Estimation Error Amplification',w/2,385);
+  x.fillStyle='#475569';x.font="600 16px 'Plus Jakarta Sans'";x.fillText(`Δμ = ${(eps*0.8).toFixed(2)}%   ⇒   Weight Swing = ±${Math.abs(eps*42).toFixed(0)}%`,w/2,430);
+  x.fillText('Historical sample covariances amplify noise.',w/2,464);}
+
+// Slide 03: Brent Root-Finding convergence onto C_i^obs
+function animCv3(t){const c=$('#cv3'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);
+  x.strokeStyle=PAL.navy;x.lineWidth=4;x.beginPath();x.moveTo(65,65);x.lineTo(65,440);x.lineTo(445,440);x.stroke();
+  x.fillStyle=PAL.navy;x.font="800 17px 'Plus Jakarta Sans'";x.textAlign='left';x.fillText('Call Price C_i^BS(σ_i)',76,80);
+  x.textAlign='right';x.fillText('Volatility σ_i →',440,474);
+  const f=u=>415-Math.pow(u,1.25)*290;
+  x.strokeStyle=PAL.cyan;x.lineWidth=6;x.beginPath();for(let i=0;i<=40;i++){const u=i/40,px=75+u*345,py=f(u);if(i===0)x.moveTo(px,py);else x.lineTo(px,py);}x.stroke();
+  // Target C_i^obs
+  const uT=.62,yT=f(uT);x.setLineDash([8,8]);x.strokeStyle=PAL.merah;x.lineWidth=3;x.beginPath();x.moveTo(65,yT);x.lineTo(430,yT);x.stroke();x.setLineDash([]);
+  x.fillStyle=PAL.merah;x.textAlign='left';x.fillText('C_i^obs',74,yT-10);
+  // Brent converging step
+  const cyc=(t*.45)%1,uK=uT+Math.cos(cyc*14)*0.32*Math.exp(-cyc*3.2),px=75+uK*345,py=f(uK);
+  x.setLineDash([5,5]);x.strokeStyle=PAL.aks;x.lineWidth=2.5;x.beginPath();x.moveTo(px,py);x.lineTo(px,440);x.stroke();x.setLineDash([]);
+  x.fillStyle=PAL.aks;x.beginPath();x.arc(px,py,11,0,Math.PI*2);x.fill();x.strokeStyle=PAL.navy;x.lineWidth=3;x.stroke();
+  x.fillStyle=PAL.navy;x.font="800 16px 'Plus Jakarta Sans'";x.textAlign='center';x.fillText('Brent → σ_i,IV',px,462);}
+
+// Slide 04: Matrix sweep Σ_IV = D_IV ρ D_IV
+function animCv4(t){const c=$('#cv4'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);
+  const act=((t*1.4)|0)%16,ar=(act/4)|0,ac=act%4;
+  x.fillStyle=PAL.teks;x.font="800 19px 'Plus Jakarta Sans'";x.textAlign='center';x.fillText('Element-wise: (Σ_IV)_ij = σ_i,IV · ρ_ij · σ_j,IV',w/2,46);
+  for(let r=0;r<4;r++)for(let cl=0;cl<4;cl++){const diag=r===cl,hi=r===ar&&cl===ac,bx=85+cl*94,by=82+r*94;
+    x.fillStyle=hi?PAL.navy:diag?PAL.cyan:PAL.aks;x.beginPath();x.roundRect(bx,by,82,82,12);x.fill();
+    if(hi){x.strokeStyle='#FFFFFF';x.lineWidth=4;x.stroke();}
+    x.fillStyle=hi||diag?'#fff':PAL.teks;x.font="800 16px 'Plus Jakarta Sans'";x.textBaseline='middle';
+    x.fillText(diag?`σ²_${r+1},IV`:`σ${r+1}ρ${r+1}${cl+1}σ${cl+1}`,bx+41,by+41);}
+  x.fillStyle=PAL.navy;x.beginPath();x.roundRect(45,472,450,46,10);x.fill();
+  x.fillStyle=PAL.alir;x.font="700 16px 'Plus Jakarta Sans'";x.fillText(`Computing cell (${ar+1},${ac+1}): σ_${ar+1},IV × ρ_${ar+1}${ac+1} × σ_${ac+1},IV`,w/2,495);}
+
+// Slide 05: Live Gaussian Distributions for Prior π_IV & Views Q
+function animCv5(t){const c=$('#cv5'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);
+  const gauss=(mu,sg,col,fill)=>{x.strokeStyle=col;x.fillStyle=fill;x.lineWidth=4;x.beginPath();x.moveTo(40,420);
+    for(let i=0;i<=80;i++){const u=-3+i*6/80,px=40+i*(w-80)/80,y=Math.exp(-0.5*Math.pow((u-mu)/sg,2));x.lineTo(px,420-y*250);}
+    x.lineTo(w-40,420);x.closePath();x.fill();x.stroke();};
+  x.strokeStyle=PAL.navy;x.lineWidth=3;x.beginPath();x.moveTo(40,420);x.lineTo(w-40,420);x.stroke();
+  gauss(-0.6,0.85,PAL.cyan,'rgba(0,180,216,0.18)');
+  gauss(0.9+0.15*Math.sin(t*1.8),0.65,PAL.aks,'rgba(255,183,3,0.22)');
+  x.fillStyle=PAL.blue;x.font="800 18px 'Plus Jakarta Sans'";x.textAlign='center';
+  x.fillText('Prior  N(π_IV, τΣ_IV)',160,120);x.fillStyle='#B45309';x.fillText('Views  N(Q, Ω)',360,140);}
+
+// Slide 06: Bayesian Fusion shifting Prior + Views -> Sharper Posterior μ_BSL
+function animCv6(t){const c=$('#cv6'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);
+  const gauss=(mu,sg,col,dash=false)=>{x.strokeStyle=col;x.lineWidth=4;if(dash)x.setLineDash([7,7]);x.beginPath();
+    for(let i=0;i<=80;i++){const u=-3+i*6/80,px=35+i*(w-70)/80,y=Math.exp(-0.5*Math.pow((u-mu)/sg,2))/sg;if(i===0)x.moveTo(px,420-y*140);else x.lineTo(px,420-y*140);}
+    x.stroke();x.setLineDash([]);};
+  x.strokeStyle=PAL.navy;x.lineWidth=3;x.beginPath();x.moveTo(35,420);x.lineTo(w-35,420);x.stroke();
+  gauss(-0.7,0.9,PAL.cyan,true);gauss(0.9,0.75,PAL.aks,true);
+  const blend=0.5+0.5*Math.sin(t*1.4),muP=lerp(-0.7,0.25,blend),sgP=lerp(0.9,0.48,blend);
+  gauss(muP,sgP,PAL.navy,false);
+  x.fillStyle=PAL.navy;x.font="800 18px 'Plus Jakarta Sans'";x.textAlign='center';x.fillText('Posterior N(μ_BSL, M_BSL)',w/2,70);
+  x.fillStyle=PAL.cyan;x.font="700 15px 'Plus Jakarta Sans'";x.fillText('--- Prior π_IV',110,465);
+  x.fillStyle='#B45309';x.fillText('--- Views Q',255,465);
+  x.fillStyle=PAL.navy;x.fillText('— Posterior μ_BSL',400,465);}
+
+// Slide 07: Uniform Initialization inside [LB, UB] box
+function animCv7(t){const c=$('#cv7'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);
+  x.strokeStyle=PAL.navy;x.lineWidth=3;x.setLineDash([8,6]);x.strokeRect(70,80,w-140,h-160);x.setLineDash([]);
+  x.fillStyle=PAL.navy;x.font="800 17px 'Plus Jakarta Sans'";x.textAlign='left';x.fillText('LB',72,h-56);
+  x.textAlign='right';x.fillText('UB',w-72,68);x.textAlign='center';x.fillText('Uniform Sampling: x_i^0 = LB + r_i ⊙ (UB − LB)',w/2,38);
+  const k=((t*.5)%1)*14;
+  for(let i=0;i<14;i++){if(i>k)continue;const px=95+hash(i*7.1)*(w-190),py=105+hash(i*3.7)*(h-210);
+    x.fillStyle=i%3===0?PAL.aks:PAL.cyan;x.beginPath();x.arc(px,py,9,0,Math.PI*2);x.fill();x.strokeStyle=PAL.navy;x.lineWidth=2.5;x.stroke();}}
+
+// Slide 08: Non-Dominated Layers F1, F2, F3 + Actual Crowding Distance Cuboids + Prey Selection
+function animCv8(t){const c=$('#cv8'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);
+  x.strokeStyle=PAL.navy;x.lineWidth=4;x.beginPath();x.moveTo(65,50);x.lineTo(65,470);x.lineTo(550,470);x.stroke();
+  x.fillStyle=PAL.navy;x.font="800 16px 'Plus Jakarta Sans'";x.textAlign='left';x.fillText('F_2 (Variance)',78,66);
+  x.textAlign='right';x.fillText('F_1 (−Return) →',545,502);
+  const f1=[[120,130],[185,205],[270,295],[385,365],[485,425]];
+  const f2=[[170,115],[255,180],[350,245],[460,315]];
+  // Crowding distance cuboid around the sparsest point f1[2] = [270,295]
+  const pulse=0.6+0.4*Math.sin(t*3.2);
+  x.strokeStyle=`rgba(255,183,3,${pulse})`;x.lineWidth=3.5;x.setLineDash([7,5]);
+  x.strokeRect(f1[1][0],f1[1][1],f1[3][0]-f1[1][0],f1[3][1]-f1[1][1]);x.setLineDash([]);
+  x.fillStyle='rgba(255,183,3,0.14)';x.fillRect(f1[1][0],f1[1][1],f1[3][0]-f1[1][0],f1[3][1]-f1[1][1]);
+  // Front lines
+  x.strokeStyle=PAL.cyan;x.lineWidth=3;x.beginPath();f1.forEach(([px,py],i)=>i?x.lineTo(px,py):x.moveTo(px,py));x.stroke();
+  f2.forEach(([px,py])=>{x.fillStyle='#94A3B8';x.beginPath();x.arc(px,py,7,0,Math.PI*2);x.fill();});
+  f1.forEach(([px,py],i)=>{const prey=i===2;
+    x.fillStyle=prey?PAL.aks:PAL.cyan;x.beginPath();x.arc(px,py,prey?13:9,0,Math.PI*2);x.fill();
+    x.strokeStyle=PAL.navy;x.lineWidth=3;x.stroke();});
+  x.fillStyle='#B45309';x.font="800 16px 'Plus Jakarta Sans'";x.textAlign='left';x.fillText('max CD ⇒ x_prey^t',f1[2][0]+18,f1[2][1]-12);
+  x.fillStyle=PAL.blue;x.fillText('F_1^t',125,112);x.fillStyle='#64748B';x.fillText('F_2^t',175,98);}
+
+// Slide 09: 4 Live Vector Diagrams for the 4 Predatory Movement Strategies
+function animCv9(t){
+  const p=(t*.7)%1;
+  // 9a: Individual hunting (x_i -> x_prey)
+  {const c=$('#cv9a'),x=c.getContext('2d');x.clearRect(0,0,230,145);
+    const xi=[45,110],xp=[180,35],cur=[lerp(xi[0],xp[0],p*.75),lerp(xi[1],xp[1],p*.75)];
+    arrow(x,xi[0],xi[1],cur[0],cur[1],PAL.cyan,3);
+    x.fillStyle=PAL.aks;x.beginPath();x.arc(xp[0],xp[1],9,0,Math.PI*2);x.fill();
+    x.fillStyle=PAL.navy;x.beginPath();x.arc(cur[0],cur[1],7,0,Math.PI*2);x.fill();}
+  // 9b: Cooperative hunting (swarm centroid x_bar -> x_prey)
+  {const c=$('#cv9b'),x=c.getContext('2d');x.clearRect(0,0,230,145);
+    const xb=[75,95],xp=[185,35];
+    [[45,70],[60,120],[100,110]].forEach(([ax,ay])=>{x.fillStyle='#94A3B8';x.beginPath();x.arc(ax,ay,5,0,Math.PI*2);x.fill();});
+    arrow(x,xb[0],xb[1],lerp(xb[0],xp[0],p*.7),lerp(xb[1],xp[1],p*.7),PAL.blue,3);
+    x.fillStyle=PAL.aks;x.beginPath();x.arc(xp[0],xp[1],9,0,Math.PI*2);x.fill();
+    x.fillStyle=PAL.cyan;x.beginPath();x.arc(xb[0],xb[1],7,0,Math.PI*2);x.fill();}
+  // 9c: Competition (x_i moves away from trailing x_Npop)
+  {const c=$('#cv9c'),x=c.getContext('2d');x.clearRect(0,0,230,145);
+    const xN=[50,110],xi=[115,75],nx=[115+p*65,75-p*35];
+    x.fillStyle=PAL.merah;x.beginPath();x.arc(xN[0],xN[1],7,0,Math.PI*2);x.fill();
+    arrow(x,xi[0],xi[1],nx[0],nx[1],PAL.aks,3);
+    x.fillStyle=PAL.navy;x.beginPath();x.arc(nx[0],nx[1],7,0,Math.PI*2);x.fill();}
+  // 9d: Relocation jump (long random jump escaping local front)
+  {const c=$('#cv9d'),x=c.getContext('2d');x.clearRect(0,0,230,145);
+    x.strokeStyle='#CBD5E1';x.lineWidth=3;x.beginPath();x.arc(65,105,34,Math.PI,Math.PI*1.6);x.stroke();
+    const x0=[55,95],x1=[175,38];
+    x.setLineDash([5,4]);arrow(x,x0[0],x0[1],lerp(x0[0],x1[0],p),lerp(x0[1],x1[1],p),PAL.merah,3);x.setLineDash([]);
+    x.fillStyle=PAL.merah;x.beginPath();x.arc(lerp(x0[0],x1[0],p),lerp(x0[1],x1[1],p),7,0,Math.PI*2);x.fill();}
+}
+
+// Slide 10: Elitist Selection Pipeline (X^t + Q^t -> J^t -> F1, F2, S_k* -> X^{t+1})
+function animCv10(t){const c=$('#cv10'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);
+  const box=(bx,by,bw,bh,col,txt)=>{x.fillStyle=col;x.beginPath();x.roundRect(bx,by,bw,bh,12);x.fill();
+    x.fillStyle='#fff';x.font="800 17px 'Plus Jakarta Sans'";x.textAlign='center';x.textBaseline='middle';x.fillText(txt,bx+bw/2,by+bh/2);};
+  box(40,60,190,64,PAL.blue,'Parents  X^t');box(310,60,190,64,PAL.aks,'Offspring  Q^t');
+  arrow(x,135,126,230,185,PAL.blue,4);arrow(x,405,126,310,185,PAL.aks,4);
+  box(110,190,320,62,PAL.navy,'Joint Pool  J^t = X^t ∪ Q^t');
+  arrow(x,270,254,270,305,PAL.cyan,4);
+  // Sorted fronts truncation
+  const u=0.5+0.5*Math.sin(t*2.0);
+  box(70,310,120,68,PAL.cyan,'F_1^t (Keep)');
+  box(210,310,120,68,PAL.blue,'F_2^t (CD)');
+  x.fillStyle=`rgba(239,71,111,${0.4+0.4*u})`;x.beginPath();x.roundRect(350,310,120,68,12);x.fill();
+  x.fillStyle='#fff';x.fillText('F_3^t (Drop)',410,344);
+  arrow(x,200,382,270,432,PAL.navy,4);
+  box(110,436,320,66,PAL.navy,'Next Gen  X^{t+1}  &  Archive  A^{t+1}');}
+
+// Slide 11: No-Arbitrage Bounds Filtering on 4,465 Option Contracts
+function animCv11(t){const c=$('#cv11'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);
+  x.strokeStyle=PAL.navy;x.lineWidth=3.5;x.beginPath();x.moveTo(65,55);x.lineTo(65,465);x.lineTo(495,465);x.stroke();
+  x.fillStyle=PAL.navy;x.font="800 16px 'Plus Jakarta Sans'";x.textAlign='left';x.fillText('Option Price C_i^mkt',76,70);
+  x.textAlign='right';x.fillText('Underlying / Strike Ratio →',490,498);
+  // Upper & lower no-arbitrage bands
+  x.strokeStyle=PAL.blue;x.lineWidth=3;x.beginPath();x.moveTo(75,200);x.lineTo(475,90);x.stroke();
+  x.beginPath();x.moveTo(75,460);x.lineTo(250,460);x.lineTo(475,260);x.stroke();
+  x.fillStyle='rgba(0,180,216,0.12)';x.beginPath();x.moveTo(75,200);x.lineTo(475,90);x.lineTo(475,260);x.lineTo(250,460);x.lineTo(75,460);x.closePath();x.fill();
+  for(let i=0;i<18;i++){const u=hash(i*3.1),px=95+u*360,hi=200-u*110,lo=u<.45?460:460-(u-.45)/.55*200;
+    const bad=i%5===0,py=bad?(i%2?hi-28:lo+18):lerp(hi+20,lo-20,hash(i*7.7));
+    const pulse=bad?1:0.8+0.2*Math.sin(t*3+i);
+    x.fillStyle=bad?PAL.merah:PAL.cyan;x.beginPath();x.arc(px,py,7*pulse,0,Math.PI*2);x.fill();}}
+
+// Slide 12: Exact O(N log N_con) MIQP Cardinality Repair Visualization
+function animCv12(t){const c=$('#cv12'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);
+  x.fillStyle=PAL.navy;x.font="800 17px 'Plus Jakarta Sans'";x.textAlign='center';x.fillText('MIQP Repair: Top-N_con Selection & Buy-in l_b = 5%',w/2,44);
+  const raw=[0.78,0.12,0.64,0.85,0.22,0.55],top=[true,false,true,true,false,true],rep=[0.31,0,0.25,0.34,0,0.10];
+  const blend=0.5+0.5*Math.sin(t*1.6);
+  for(let i=0;i<6;i++){const by=84+i*66,val=lerp(raw[i],rep[i],blend);
+    x.fillStyle=PAL.teks;x.font="700 15px 'Plus Jakarta Sans'";x.textAlign='left';x.fillText(`Asset ${i+1}`,35,by+24);
+    x.fillStyle=top[i]?PAL.cyan:'#CBD5E1';x.beginPath();x.roundRect(120,by,Math.max(4,val*360),36,8);x.fill();
+    x.fillStyle=top[i]?PAL.navy:'#94A3B8';x.fillText(`${(val*100).toFixed(0)}%`,492,by+24);}
+  // l_b = 5% threshold line
+  x.setLineDash([6,6]);x.strokeStyle=PAL.aks;x.lineWidth=3;x.beginPath();x.moveTo(120+0.05*360,72);x.lineTo(120+0.05*360,475);x.stroke();x.setLineDash([]);
+  x.fillStyle='#B45309';x.font="800 15px 'Plus Jakarta Sans'";x.textAlign='left';x.fillText('l_b = 5% min buy-in',142,498);}
+
+// Slide 13: Benchmark Convergence (MO-BPBO vs 8 MAs over 1,000 Generations)
+function animCv13(t){const c=$('#cv13'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);
+  x.strokeStyle=PAL.navy;x.lineWidth=3.5;x.beginPath();x.moveTo(70,60);x.lineTo(70,455);x.lineTo(495,455);x.stroke();
+  x.fillStyle=PAL.navy;x.font="800 16px 'Plus Jakarta Sans'";x.textAlign='left';x.fillText('IGD / Error vs Ground Truth ↓',82,76);
+  x.textAlign='right';x.fillText('1,000 Generations →',490,488);
+  const prog=0.25+0.75*((t*.35)%1);
+  const curve=(rate,col,lw)=>{x.strokeStyle=col;x.lineWidth=lw;x.beginPath();
+    for(let i=0;i<=40;i++){const u=(i/40)*prog,px=80+u*390,py=110+(1-Math.exp(-u*rate))*315;if(i===0)x.moveTo(px,py);else x.lineTo(px,py);}x.stroke();};
+  curve(1.8,'#94A3B8',2.5);curve(2.4,'#64748B',2.5);curve(3.2,PAL.aks,3);curve(5.2,PAL.cyan,5.5);
+  x.fillStyle=PAL.cyan;x.font="800 16px 'Plus Jakarta Sans'";x.textAlign='left';x.fillText('MO-BPBO (Fastest Convergence)',180,410);}
+
+// Slide 14: Final Pareto Front Curve
+function animCv14(t){const c=$('#cv14'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);
+  x.strokeStyle=PAL.navy;x.lineWidth=5;x.beginPath();x.moveTo(140,70);x.lineTo(140,450);x.lineTo(1140,450);x.stroke();
+  x.fillStyle=PAL.navy;x.font="800 22px 'Plus Jakarta Sans'";x.textAlign='left';x.fillText('Maximize  wᵀ μ_BSL  (Expected Return) ↑',165,86);
+  x.textAlign='right';x.fillText('Minimize  wᵀ Σ_IV w  (Portfolio Variance) →',1140,488);
+  x.strokeStyle=PAL.cyan;x.lineWidth=8;x.beginPath();for(let i=0;i<=40;i++){const u=i/40,px=210+u*860,py=410-Math.pow(u,.55)*285;if(i===0)x.moveTo(px,py);else x.lineTo(px,py);}x.stroke();
+  for(let i=0;i<7;i++){const u=i/6,px=210+u*860,py=410-Math.pow(u,.55)*285+Math.sin(t*2.6+i)*5;
+    x.fillStyle=i===3?PAL.cyan:PAL.aks;x.beginPath();x.arc(px,py,i===3?20:15,0,Math.PI*2);x.fill();x.strokeStyle=PAL.navy;x.lineWidth=4;x.stroke();}}
+
+/* == RUTE BAR 14 LANGKAH ============================================================================== */
+const RUTE_LANGKAH=['01','02','03','04','05','06','07','08','09','10','11','12','13','14'];
+const RX=i=>258+i*108,RY=58,RG=$('#rute');
+svgEl('line',{x1:RX(0),y1:RY,x2:RX(13),y2:RY,stroke:'#0B2545','stroke-width':5,'stroke-dasharray':'0.1 12',opacity:.32},RG);
+const RISI=svgEl('line',{x1:RX(0),y1:RY,x2:RX(0),y2:RY,stroke:'#00B4D8','stroke-width':5,'stroke-linecap':'round'},RG);
+const RNODE=RUTE_LANGKAH.map((nm,i)=>{const g=svgEl('g',{transform:`translate(${RX(i)} ${RY})`},RG);
+  const bg=svgEl('circle',{r:19,fill:'#FFFFFF',stroke:'#0B2545','stroke-width':3.5},g);
+  const tx=svgEl('text',{y:5,'text-anchor':'middle','font-family':'Plus Jakarta Sans','font-weight':800,'font-size':14,fill:'#0B2545'},g);tx.textContent=nm;
+  return{g,bg,tx};});
+function gambarRute(t){const L=WAKTU.langkah,mu=E.out(seg(t,WAKTU.rute,WAKTU.rute+.6))*(1-seg(t,WAKTU.tutup-.1,WAKTU.tutup+.3));RG.style.opacity=mu;
+  RG.style.transform=`translateY(${(1-mu)*-20}px)`;if(mu<=0)return;
+  let aktif=-1;L.forEach((a,i)=>{if(t>=a)aktif=i;});
+  const nx=aktif<0?0:aktif>=13?13:aktif+seg(t,L[aktif],L[aktif+1]);RISI.setAttribute('x2',RX(0)+nx*108);
+  RNODE.forEach((n,i)=>{const sel=i===aktif,lw=i<aktif,pop=E.back(seg(t,L[i],L[i]+.4));
+    n.bg.setAttribute('fill',sel?PAL.aks:lw?'#48CAE4':'#FFFFFF');n.g.setAttribute('transform',`translate(${RX(i)} ${RY}) scale(${sel?1+.16*pop:lw?.9:.86})`);});}
+
+const SCENE={dur:WAKTU.dur,
+  kata:null,
+  sub:{font:"800 46px 'Plus Jakarta Sans'",warna:'#FFFFFF',aksen:PAL.aks,y:.91,maks:6,
+    kunci:['portfolios','return','risk','Black-Scholes','Black-Litterman','MO-BPBO','Pareto','FTSE','MIQP','crowding']},
+  audio:{
+    vo:[
+      {src:'assets/audio/vo-01.mp3',at:0.40,teks:'Optimal stock portfolios must balance expected return against market risk. Here is how our integrated framework solves this challenge.'},
+      {src:'assets/audio/vo-02.mp3',at:10.20,teks:'Financial markets constantly shift with macroeconomic conditions and investor behavior, making portfolio allocation challenging.'},
+      {src:'assets/audio/vo-03.mp3',at:19.20,teks:'Classical Mean-Variance models rely on historical data, making weights unstable when market expectations change.'},
+      {src:'assets/audio/vo-04.mp3',at:27.50,teks:'To capture forward-looking risk, we extract Black-Scholes implied volatility directly from observed option prices.'},
+      {src:'assets/audio/vo-05.mp3',at:35.70,teks:'Combining implied volatilities with historical correlations produces a valid, positive semidefinite covariance matrix.'},
+      {src:'assets/audio/vo-06.mp3',at:44.50,teks:'Next, we compute market equilibrium returns as our prior, and model investor views with their uncertainties.'},
+      {src:'assets/audio/vo-07.mp3',at:52.20,teks:'The Black-Scholes-Litterman model fuses both sources into an updated posterior return distribution.'},
+      {src:'assets/audio/vo-08.mp3',at:59.20,teks:'We then formulate portfolio allocation as a bi-objective problem, initialized across a population of search agents.'},
+      {src:'assets/audio/vo-09.mp3',at:67.30,teks:'Using non-dominated sorting and crowding distance, MO-BPBO selects the least-crowded leader on the Pareto front as the guiding prey.'},
+      {src:'assets/audio/vo-10.mp3',at:77.60,teks:'Search agents explore and exploit via four predatory strategies: individual hunting, cooperative hunting, competition, and relocation jumps.'},
+      {src:'assets/audio/vo-11.mp3',at:88.40,teks:'Elitist environmental selection preserves top solutions across generations and refreshes the guiding prey and swarm centroid.'},
+      {src:'assets/audio/vo-12.mp3',at:97.50,teks:'For empirical validation, we screen four thousand four hundred sixty-five FTSE one hundred option contracts using no-arbitrage bounds and Brent inversion.'},
+      {src:'assets/audio/vo-13.mp3',at:109.00,teks:'We enforce both convex simplex budgets and NP-hard cardinality constraints via an exact closed-form repair operator.'},
+      {src:'assets/audio/vo-14.mp3',at:118.10,teks:'Benchmarked against eight multi-objective algorithms over thirty seeds, MO-BPBO achieves a well-distributed Pareto front of optimal portfolios.'}
+    ],
+    sfx:[
+      {src:'assets/audio/sfx-whoosh.mp3',at:4.8,vol:.35},
+      {src:'assets/audio/sfx-pop.mp3',at:9.9,vol:.35},
+      {src:'assets/audio/sfx-whoosh.mp3',at:58.9,vol:.30},
+      {src:'assets/audio/sfx-chime.mp3',at:123.2,vol:.35}
+    ],
+    music:null
+  },
+  build(tl){wIn(tl,$('#jBuka'),WAKTU.judul[0],{y:36,st:.06});wOut(tl,$('#jBuka'),WAKTU.judul[1]-.3);
+    wIn(tl,$('#jTutup'),WAKTU.tutup+.2,{y:36,st:.05});},
+  frame(t){
+    const cx=hermite(t,k=>k[1]),cy=hermite(t,k=>k[2]),zm=Math.exp(hermite(t,k=>Math.log(k[3])));
+    $('#world').style.transform=`translate3d(${W/2-cx*zm}px,${H/2+18-cy*zm}px,0) scale(${zm})`;
+    if(t>WAKTU.butirMuncul){
+      const bx=lerp(0,21060,seg(t,WAKTU.butirMuncul,125.0));
+      C_FLOW.setAttribute('x2',bx);C_FLOW.setAttribute('opacity',1);
+      C_ORB.setAttribute('cx',bx);C_ORB.setAttribute('opacity',1);
+    }else{C_FLOW.setAttribute('opacity',0);C_ORB.setAttribute('opacity',0);}
+    animCv1(t);animCv2(t);animCv3(t);animCv4(t);animCv5(t);animCv6(t);
+    animCv7(t);animCv8(t);animCv9(t);animCv10(t);animCv11(t);animCv12(t);animCv13(t);animCv14(t);
+    gambarRute(t);
+  }};
+</script>
+<script>
+/* ---------- boot: timeline, audio pratinjau, autoplay + loop, penggeser debug, API render ---------- */
+(function(){
+const DUR=SCENE.dur;const tl=gsap.timeline({paused:true});
+if(SCENE.build)SCENE.build(tl);tl.set({},{},DUR);
+window.AUDIO_PLAN=Object.assign({dur:DUR,vo:[],sfx:[],music:null,loops:[]},SCENE.audio||{});
+subSiapkan((window.KATA&&window.KATA.length)?window.KATA:SCENE.kata,SCENE.sub);   /* kata.js (dari suara asli) menang atas contoh kata di scene */
+const P=window.AUDIO_PLAN,EV=[];const A=src=>{const a=new Audio(src);a.preload='auto';return a;};
+P.vo.forEach(v=>EV.push({at:v.at,el:A(v.src),vol:v.vol??1}));
+if(P.music)EV.push({at:P.music.at||0,el:A(P.music.src),vol:Math.min(1,P.music.vol??.15),music:1});
+P.sfx.forEach(s=>EV.push({at:s.at,el:A(s.src),vol:Math.min(1,s.vol??.5)}));
+let live=false,lastT=0;const dbgOn=q.has('debug');
+function frame(t){SCENE.frame&&SCENE.frame(t);subFrame(t);grainFrame(t);}
+tl.eventCallback('onUpdate',()=>{const t=tl.time();frame(t);
+  if(live&&!tl.paused())EV.forEach(e=>{if(e.at>=lastT&&e.at<t&&t-e.at<.25){e.el.volume=e.vol;e.el.currentTime=0;e.el.play().catch(()=>{});}});
+  lastT=t;if(dbgOn){$('#dScrub').value=t/DUR*1000;$('#dClock').textContent=t.toFixed(2);}});
+const stopAudio=()=>EV.forEach(e=>e.el.pause());
+function start(){stopAudio();lastT=-1;live=true;tl.play(0);}
+tl.eventCallback('onComplete',()=>start());
+async function seek(t){live=false;tl.pause(t,true);frame(t);if(SCENE.siap)await SCENE.siap(t);}
+window.MF={W,H,RASIO,DURATION:DUR,tl,ready:false,seek,play:start};
+addEventListener('keydown',e=>{if(/^[rR]$/.test(e.key))start();if(e.code==='Space'){e.preventDefault();if(tl.paused())tl.play();else{tl.pause();stopAudio();}}});
+if(dbgOn){$('#dbg').style.display='flex';const sc=$('#dScrub');sc.addEventListener('input',()=>{live=false;stopAudio();tl.pause();tl.time(sc.value/1000*DUR);frame(tl.time());});$('#dPlay').onclick=()=>{if(tl.paused()){live=true;lastT=tl.time();tl.play();}else{tl.pause();stopAudio();}};}
+const muatAwal=SCENE.muat?Promise.resolve(SCENE.muat()):Promise.resolve();
+Promise.all([document.fonts.ready,muatAwal]).then(()=>new Promise(r=>setTimeout(r,80))).then(()=>{
+  try{tl.pause(0,true);frame(0);}catch(err){__errs.push('frame(0): '+String(err&&err.stack||err));}window.MF.ready=true;
+  if(q.has('t')){seek(parseFloat(q.get('t'))||0);return;}
+  if(q.has('clean'))return;
+  const probe=EV.find(e=>e.music)||EV[0];if(!probe){start();return;}
+  probe.el.volume=0;probe.el.play().then(()=>{probe.el.pause();start();}).catch(()=>{const go=()=>{removeEventListener('pointerdown',go);removeEventListener('keydown',go);start();};addEventListener('pointerdown',go);addEventListener('keydown',go);});
+});
+})();
+</script>
+</body>
+</html>

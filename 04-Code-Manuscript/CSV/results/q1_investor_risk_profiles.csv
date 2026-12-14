@@ -1,0 +1,4 @@
+Risk_Profile,Expected_Return_pct,Volatility_pct,Sharpe_Ratio,Active_Assets_gt1pct,HHI,Effective_N,Shannon_Entropy,VaR_95_Param_pct,CVaR_95_Param_pct,VaR_95_Hist_pct,CVaR_95_Hist_pct,Top_Holdings
+Conservative (Min-Risk),4.42,12.8,0.032493,10,0.13696,7.3,2.111637,1.31,1.65,1.33,1.81,"HLN.L (19.0%), NG.L (19.0%), BP.L (16.9%)"
+Balanced (Max-Sharpe),9.95,23.98,0.248373,4,0.308672,3.24,1.285312,2.44,3.08,2.06,2.5,"AZN.L (43.1%), LLOY.L (29.2%), BATS.L (15.1%)"
+Aggressive (Max-Return),11.96,43.17,0.18437,1,1.0,1.0,-0.0,4.43,5.56,2.88,3.9,LLOY.L (100.0%)

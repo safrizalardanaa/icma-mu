@@ -1,0 +1,4 @@
+Model,Runtime_sec,Expected_Return_pct,Volatility_pct,Sharpe_Ratio,Active_Assets_gt1pct,HHI,Effective_N,Shannon_Entropy,VaR_95_Param_pct,CVaR_95_Param_pct,VaR_95_Hist_pct,CVaR_95_Hist_pct
+Black-Litterman (BL-Hist),5.81,8.58,21.29,0.215212,3,0.442792,2.26,0.913454,2.17,2.73,2.11,2.62
+BS Equilibrium (No BL),5.87,8.82,24.99,0.192926,5,0.228463,4.38,1.540996,2.55,3.21,1.95,2.51
+Proposed BSL,5.72,9.95,23.98,0.248373,4,0.308672,3.24,1.285312,2.44,3.08,2.06,2.5

@@ -1,0 +1,1837 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="792pt" height="403.2pt" viewBox="0 0 792 403.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-08T23:07:07.130892</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 403.2 
+L 792 403.2 
+L 792 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 20.592 393.12 
+L 239.976 393.12 
+Q 251.064 393.12 251.064 387.4752 
+L 251.064 70.1568 
+Q 251.064 64.512 239.976 64.512 
+L 20.592 64.512 
+Q 9.504 64.512 9.504 70.1568 
+L 9.504 387.4752 
+Q 9.504 393.12 20.592 393.12 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 285.912 393.12 
+L 506.088 393.12 
+Q 517.176 393.12 517.176 387.4752 
+L 517.176 70.1568 
+Q 517.176 64.512 506.088 64.512 
+L 285.912 64.512 
+Q 274.824 64.512 274.824 70.1568 
+L 274.824 387.4752 
+Q 274.824 393.12 285.912 393.12 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 552.024 393.12 
+L 771.408 393.12 
+Q 782.496 393.12 782.496 387.4752 
+L 782.496 70.1568 
+Q 782.496 64.512 771.408 64.512 
+L 552.024 64.512 
+Q 540.936 64.512 540.936 70.1568 
+L 540.936 387.4752 
+Q 540.936 393.12 552.024 393.12 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 20.592 55.6416 
+L 771.408 55.6416 
+Q 782.496 55.6416 782.496 49.9968 
+L 782.496 12.9024 
+Q 782.496 7.2576 771.408 7.2576 
+L 20.592 7.2576 
+Q 9.504 7.2576 9.504 12.9024 
+L 9.504 49.9968 
+Q 9.504 55.6416 20.592 55.6416 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #0f2942"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 19.008 91.9296 
+L 241.56 91.9296 
+Q 251.064 91.9296 251.064 87.0912 
+L 251.064 69.3504 
+Q 251.064 64.512 241.56 64.512 
+L 19.008 64.512 
+Q 9.504 64.512 9.504 69.3504 
+L 9.504 87.0912 
+Q 9.504 91.9296 19.008 91.9296 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #1d4ed8"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 284.328 91.9296 
+L 507.672 91.9296 
+Q 517.176 91.9296 517.176 87.0912 
+L 517.176 69.3504 
+Q 517.176 64.512 507.672 64.512 
+L 284.328 64.512 
+Q 274.824 64.512 274.824 69.3504 
+L 274.824 87.0912 
+Q 274.824 91.9296 284.328 91.9296 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #0f766e"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 550.44 91.9296 
+L 772.992 91.9296 
+Q 782.496 91.9296 782.496 87.0912 
+L 782.496 69.3504 
+Q 782.496 64.512 772.992 64.512 
+L 550.44 64.512 
+Q 540.936 64.512 540.936 69.3504 
+L 540.936 87.0912 
+Q 540.936 91.9296 550.44 91.9296 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #b91c1c"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 293.832 215.712 
+L 498.168 215.712 
+Q 506.088 215.712 506.088 211.68 
+L 506.088 103.2192 
+Q 506.088 99.1872 498.168 99.1872 
+L 293.832 99.1872 
+Q 285.912 99.1872 285.912 103.2192 
+L 285.912 211.68 
+Q 285.912 215.712 293.832 215.712 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #f0fdfa; stroke: #5eead4; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 293.832 385.056 
+L 498.168 385.056 
+Q 506.088 385.056 506.088 381.024 
+L 506.088 225.792 
+Q 506.088 221.76 498.168 221.76 
+L 293.832 221.76 
+Q 285.912 221.76 285.912 225.792 
+L 285.912 381.024 
+Q 285.912 385.056 293.832 385.056 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #ffffff; stroke: #cbd5e1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 559.944 260.064 
+L 763.488 260.064 
+Q 771.408 260.064 771.408 256.032 
+L 771.408 102.816 
+Q 771.408 98.784 763.488 98.784 
+L 559.944 98.784 
+Q 552.024 98.784 552.024 102.816 
+L 552.024 256.032 
+Q 552.024 260.064 559.944 260.064 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #ffffff; stroke: #cbd5e1; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'Calibri'; text-anchor: middle; fill: #ffffff" x="396" y="27.1356" transform="rotate(-0 396 27.1356)">Multi-Objective Birds of Prey-Based Optimization for Black–Scholes–Litterman Portfolio Allocation</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10.4px; font-family: 'Calibri'; text-anchor: middle; fill: #bae6fd" x="396" y="46.1456" transform="rotate(-0 396 46.1456)">Option-Implied Volatility Covariance  •  22 FTSE 100 Equities  •  30-Run Statistical Benchmark (1,000 Generations)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'Calibri'; text-anchor: middle; fill: #ffffff" x="130.284" y="81.2208" transform="rotate(-0 130.284 81.2208)">1. Market-Implied BSL Framework</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'Calibri'; text-anchor: middle; fill: #ffffff" x="396" y="81.2208" transform="rotate(-0 396 81.2208)">2. MO-BPBO Engine &amp; Ranking</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'Calibri'; text-anchor: middle; fill: #ffffff" x="661.716" y="81.2208" transform="rotate(-0 661.716 81.2208)">3. Efficient Frontier &amp; Outcomes</text>
+   </g>
+   <g id="patch_12">
+    <path d="M 28.512 154.0224 
+L 116.82 154.0224 
+Q 124.74 154.0224 124.74 149.9904 
+L 124.74 104.832 
+Q 124.74 100.8 116.82 100.8 
+L 28.512 100.8 
+Q 20.592 100.8 20.592 104.832 
+L 20.592 149.9904 
+Q 20.592 154.0224 28.512 154.0224 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #eff6ff; stroke: #60a5fa; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 143.748 154.0224 
+L 232.056 154.0224 
+Q 239.976 154.0224 239.976 149.9904 
+L 239.976 104.832 
+Q 239.976 100.8 232.056 100.8 
+L 143.748 100.8 
+Q 135.828 100.8 135.828 104.832 
+L 135.828 149.9904 
+Q 135.828 154.0224 143.748 154.0224 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #eff6ff; stroke: #60a5fa; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 28.512 222.5664 
+L 232.056 222.5664 
+Q 239.976 222.5664 239.976 218.5344 
+L 239.976 179.8272 
+Q 239.976 175.7952 232.056 175.7952 
+L 28.512 175.7952 
+Q 20.592 175.7952 20.592 179.8272 
+L 20.592 218.5344 
+Q 20.592 222.5664 28.512 222.5664 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #ffffff; stroke: #3b82f6; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 28.512 295.9488 
+L 232.056 295.9488 
+Q 239.976 295.9488 239.976 291.9168 
+L 239.976 248.3712 
+Q 239.976 244.3392 232.056 244.3392 
+L 28.512 244.3392 
+Q 20.592 244.3392 20.592 248.3712 
+L 20.592 291.9168 
+Q 20.592 295.9488 28.512 295.9488 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #ffffff; stroke: #3b82f6; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 28.512 385.056 
+L 232.056 385.056 
+Q 239.976 385.056 239.976 381.024 
+L 239.976 322.1568 
+Q 239.976 318.1248 232.056 318.1248 
+L 28.512 318.1248 
+Q 20.592 318.1248 20.592 322.1568 
+L 20.592 381.024 
+Q 20.592 385.056 28.512 385.056 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #0f2942; stroke: #0f2942; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 10.2px; font-family: 'Calibri'; text-anchor: middle; fill: #115e59" x="396" y="111.0108" transform="rotate(-0 396 111.0108)">MO-BPBO Evolutionary Search Cycle</text>
+   </g>
+   <g id="patch_17">
+    <path d="M 300.168 137.8944 
+L 491.832 137.8944 
+Q 498.168 137.8944 498.168 134.6688 
+L 498.168 118.5408 
+Q 498.168 115.3152 491.832 115.3152 
+L 300.168 115.3152 
+Q 293.832 115.3152 293.832 118.5408 
+L 293.832 134.6688 
+Q 293.832 137.8944 300.168 137.8944 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #ffffff; stroke: #0d9488; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 298.584 165.7152 
+L 388.08 165.7152 
+Q 392.832 165.7152 392.832 163.296 
+L 392.832 153.6192 
+Q 392.832 151.2 388.08 151.2 
+L 298.584 151.2 
+Q 293.832 151.2 293.832 153.6192 
+L 293.832 163.296 
+Q 293.832 165.7152 298.584 165.7152 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #ccfbf1; stroke: #14b8a6; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 403.92 165.7152 
+L 493.416 165.7152 
+Q 498.168 165.7152 498.168 163.296 
+L 498.168 153.6192 
+Q 498.168 151.2 493.416 151.2 
+L 403.92 151.2 
+Q 399.168 151.2 399.168 153.6192 
+L 399.168 163.296 
+Q 399.168 165.7152 403.92 165.7152 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #ccfbf1; stroke: #14b8a6; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 298.584 183.456 
+L 388.08 183.456 
+Q 392.832 183.456 392.832 181.0368 
+L 392.832 171.36 
+Q 392.832 168.9408 388.08 168.9408 
+L 298.584 168.9408 
+Q 293.832 168.9408 293.832 171.36 
+L 293.832 181.0368 
+Q 293.832 183.456 298.584 183.456 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #99f6e4; stroke: #14b8a6; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 403.92 183.456 
+L 493.416 183.456 
+Q 498.168 183.456 498.168 181.0368 
+L 498.168 171.36 
+Q 498.168 168.9408 493.416 168.9408 
+L 403.92 168.9408 
+Q 399.168 168.9408 399.168 171.36 
+L 399.168 181.0368 
+Q 399.168 183.456 403.92 183.456 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #99f6e4; stroke: #14b8a6; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 300.168 210.8736 
+L 491.832 210.8736 
+Q 498.168 210.8736 498.168 207.648 
+L 498.168 194.7456 
+Q 498.168 191.52 491.832 191.52 
+L 300.168 191.52 
+Q 293.832 191.52 293.832 194.7456 
+L 293.832 207.648 
+Q 293.832 210.8736 300.168 210.8736 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #0f766e; stroke: #0f766e; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; text-anchor: middle; fill: #0f2942" x="396" y="231.8708" transform="rotate(-0 396 231.8708)">30-Run Overall Friedman Rank (Mean &amp; Std)</text>
+   </g>
+   <g id="patch_23">
+    <path d="M 297 381.4272 
+L 495 381.4272 
+Q 499.752 381.4272 499.752 379.008 
+L 499.752 370.944 
+Q 499.752 368.5248 495 368.5248 
+L 297 368.5248 
+Q 292.248 368.5248 292.248 370.944 
+L 292.248 379.008 
+Q 292.248 381.4272 297 381.4272 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #ccfbf1; stroke: #5eead4; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; text-anchor: middle; fill: #0f2942" x="661.716" y="109.298" transform="rotate(-0 661.716 109.298)">BSL Pareto Frontier &amp; Investor Profiles</text>
+   </g>
+   <g id="patch_24">
+    <path d="M 558.36 303.6096 
+L 765.072 303.6096 
+Q 771.408 303.6096 771.408 300.384 
+L 771.408 271.3536 
+Q 771.408 268.128 765.072 268.128 
+L 558.36 268.128 
+Q 552.024 268.128 552.024 271.3536 
+L 552.024 300.384 
+Q 552.024 303.6096 558.36 303.6096 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #fef2f2; stroke: #fca5a5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 558.36 344.3328 
+L 765.072 344.3328 
+Q 771.408 344.3328 771.408 341.1072 
+L 771.408 312.0768 
+Q 771.408 308.8512 765.072 308.8512 
+L 558.36 308.8512 
+Q 552.024 308.8512 552.024 312.0768 
+L 552.024 341.1072 
+Q 552.024 344.3328 558.36 344.3328 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #fffbeb; stroke: #fcd34d; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 558.36 385.056 
+L 765.072 385.056 
+Q 771.408 385.056 771.408 381.8304 
+L 771.408 352.8 
+Q 771.408 349.5744 765.072 349.5744 
+L 558.36 349.5744 
+Q 552.024 349.5744 552.024 352.8 
+L 552.024 381.8304 
+Q 552.024 385.056 558.36 385.056 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #eff6ff; stroke: #93c5fd; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; text-anchor: middle; fill: #1e3a8a" x="72.666" y="117.362" transform="rotate(-0 72.666 117.362)">Options Market (BS)</text>
+   </g>
+   <g id="text_10">
+    <!-- Implied Volatility $\sigma_{\mathrm{IV}}$ -->
+    <g style="fill: #1e293b" transform="translate(36.322 132.707306)">
+     <text>
+      <tspan x="0" y="-0.015625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">I</tspan>
+      <tspan x="2.2164" y="-0.015625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">m</tspan>
+      <tspan x="9.243591" y="-0.015625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">p</tspan>
+      <tspan x="13.865387" y="-0.015625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">l</tspan>
+      <tspan x="15.884201" y="-0.015625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">i</tspan>
+      <tspan x="17.903015" y="-0.015625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">e</tspan>
+      <tspan x="22.279984" y="-0.015625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">d</tspan>
+      <tspan x="26.901779" y="-0.015625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="28.890533" y="-0.015625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">V</tspan>
+      <tspan x="33.881729" y="-0.015625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">o</tspan>
+      <tspan x="38.520706" y="-0.015625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">l</tspan>
+      <tspan x="40.53952" y="-0.015625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">a</tspan>
+      <tspan x="44.753265" y="-0.015625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">t</tspan>
+      <tspan x="47.699875" y="-0.015625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">i</tspan>
+      <tspan x="49.718689" y="-0.015625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">l</tspan>
+      <tspan x="51.737503" y="-0.015625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">i</tspan>
+      <tspan x="53.756317" y="-0.015625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">t</tspan>
+      <tspan x="56.702927" y="-0.015625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">y</tspan>
+      <tspan x="60.684723" y="-0.015625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="62.673477" y="-0.015625" style="font-style: italic; font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">σ</tspan>
+      <tspan x="67.35112" y="1.217187" style="font-size: 6.16px; font-family: 'Calibri'; fill: #1e293b">I</tspan>
+      <tspan x="68.9026" y="1.217187" style="font-size: 6.16px; font-family: 'Calibri'; fill: #1e293b">V</tspan>
+     </text>
+    </g>
+    <text style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b" transform="translate(38.900812 143.449494)">22 FTSE 100 Stocks</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; text-anchor: middle; fill: #1e3a8a" x="187.902" y="117.362" transform="rotate(-0 187.902 117.362)">Equity History</text>
+   </g>
+   <g id="text_12">
+    <!-- Correlations $\mathbf{R}$ ($\rho_{ij}$) -->
+    <g style="fill: #1e293b" transform="translate(155.078 132.311306)">
+     <text>
+      <tspan x="0" y="-0.90625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">C</tspan>
+      <tspan x="4.690521" y="-0.90625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">o</tspan>
+      <tspan x="9.329498" y="-0.90625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">r</tspan>
+      <tspan x="12.396378" y="-0.90625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">r</tspan>
+      <tspan x="15.463257" y="-0.90625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">e</tspan>
+      <tspan x="19.840225" y="-0.90625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">l</tspan>
+      <tspan x="21.859039" y="-0.90625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">a</tspan>
+      <tspan x="26.072784" y="-0.90625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">t</tspan>
+      <tspan x="29.019394" y="-0.90625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">i</tspan>
+      <tspan x="31.038208" y="-0.90625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">o</tspan>
+      <tspan x="35.677185" y="-0.90625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">n</tspan>
+      <tspan x="40.298981" y="-0.90625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">s</tspan>
+      <tspan x="43.739563" y="-0.90625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="50.680862" y="-0.90625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="52.669617" y="-0.90625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">(</tspan>
+      <tspan x="62.904733" y="-0.90625" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">)</tspan>
+      <tspan x="45.728317" y="-0.90625" style="font-weight: 700; font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">R</tspan>
+      <tspan x="55.337036" y="-0.90625" style="font-style: italic; font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">ρ</tspan>
+      <tspan x="59.81279" y="0.326562" style="font-style: italic; font-size: 6.16px; font-family: 'Calibri'; fill: #1e293b">i</tspan>
+      <tspan x="61.22596" y="0.326562" style="font-style: italic; font-size: 6.16px; font-family: 'Calibri'; fill: #1e293b">j</tspan>
+     </text>
+    </g>
+    <!-- Market Weights $\mathbf{w}^*$ -->
+    <g style="fill: #1e293b" transform="translate(152.218 143.845494)">
+     <text>
+      <tspan x="0" y="-0.86875" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">M</tspan>
+      <tspan x="7.521164" y="-0.86875" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">a</tspan>
+      <tspan x="11.734909" y="-0.86875" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">r</tspan>
+      <tspan x="14.801788" y="-0.86875" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">k</tspan>
+      <tspan x="18.800766" y="-0.86875" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">e</tspan>
+      <tspan x="23.177734" y="-0.86875" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">t</tspan>
+      <tspan x="26.124344" y="-0.86875" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="28.113098" y="-0.86875" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">W</tspan>
+      <tspan x="35.939224" y="-0.86875" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">e</tspan>
+      <tspan x="40.316193" y="-0.86875" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">i</tspan>
+      <tspan x="42.335007" y="-0.86875" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">g</tspan>
+      <tspan x="46.475723" y="-0.86875" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">h</tspan>
+      <tspan x="51.097519" y="-0.86875" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">t</tspan>
+      <tspan x="54.044128" y="-0.86875" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">s</tspan>
+      <tspan x="57.484711" y="-0.86875" style="font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="59.473465" y="-0.86875" style="font-weight: 700; font-size: 8.8px; font-family: 'Calibri'; fill: #1e293b">w</tspan>
+      <tspan x="67.074267" y="-3.745313" style="font-size: 6.16px; font-family: 'Calibri'; fill: #1e293b">*</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 10.2px; font-family: 'Calibri'; text-anchor: middle; fill: #1d4ed8" x="130.284" y="191.6508" transform="rotate(-0 130.284 191.6508)">Implied-Volatility Covariance Matrix</text>
+   </g>
+   <g id="text_14">
+    <!-- $\mathbf{\Sigma}_{\mathrm{IV}} = \mathrm{diag}(\sigma_{\mathrm{IV}})\,\mathbf{R}\,\mathrm{diag}(\sigma_{\mathrm{IV}})$   →   Prior $\mathbf{\pi}_{\mathrm{IV}} = \delta \mathbf{\Sigma}_{\mathrm{IV}} \mathbf{w}^*$ -->
+    <g style="fill: #0f172a" transform="translate(45.734 210.5877)">
+     <text>
+      <tspan x="0" y="-0.792188" style="font-weight: 700; font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a">Σ</tspan>
+      <tspan x="48.549882" y="-0.792188" style="font-weight: 700; font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a">R</tspan>
+      <tspan x="124.947166" y="-0.792188" style="font-weight: 700; font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a">π</tspan>
+      <tspan x="147.370058" y="-0.792188" style="font-weight: 700; font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a">Σ</tspan>
+      <tspan x="156.925853" y="-0.792188" style="font-weight: 700; font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a">w</tspan>
+      <tspan x="4.248897" y="0.454687" style="font-size: 6.23px; font-family: 'Calibri'; fill: #0f172a">I</tspan>
+      <tspan x="5.816912" y="0.454687" style="font-size: 6.23px; font-family: 'Calibri'; fill: #0f172a">V</tspan>
+      <tspan x="39.375009" y="0.454687" style="font-size: 6.23px; font-family: 'Calibri'; fill: #0f172a">I</tspan>
+      <tspan x="40.943024" y="0.454687" style="font-size: 6.23px; font-family: 'Calibri'; fill: #0f172a">V</tspan>
+      <tspan x="77.305551" y="0.454687" style="font-size: 6.23px; font-family: 'Calibri'; fill: #0f172a">I</tspan>
+      <tspan x="78.873566" y="0.454687" style="font-size: 6.23px; font-family: 'Calibri'; fill: #0f172a">V</tspan>
+      <tspan x="130.168476" y="0.454687" style="font-size: 6.23px; font-family: 'Calibri'; fill: #0f172a">I</tspan>
+      <tspan x="131.73649" y="0.454687" style="font-size: 6.23px; font-family: 'Calibri'; fill: #0f172a">V</tspan>
+      <tspan x="151.618955" y="0.454687" style="font-size: 6.23px; font-family: 'Calibri'; fill: #0f172a">I</tspan>
+      <tspan x="153.186969" y="0.454687" style="font-size: 6.23px; font-family: 'Calibri'; fill: #0f172a">V</tspan>
+      <tspan x="164.607713" y="-3.701563" style="font-size: 6.23px; font-family: 'Calibri'; fill: #0f172a">*</tspan>
+      <tspan x="10.96232" y="-0.792188" style="font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a">=</tspan>
+      <tspan x="16.796793" y="-0.792188" style="font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a">d</tspan>
+      <tspan x="21.467844" y="-0.792188" style="font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a">i</tspan>
+      <tspan x="23.508173" y="-0.792188" style="font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a">a</tspan>
+      <tspan x="27.766825" y="-0.792188" style="font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a">g</tspan>
+      <tspan x="31.95167" y="-0.792188" style="font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a">(</tspan>
+      <tspan x="44.681908" y="-0.792188" style="font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a">)</tspan>
+      <tspan x="54.727334" y="-0.792188" style="font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a">d</tspan>
+      <tspan x="59.398386" y="-0.792188" style="font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a">i</tspan>
+      <tspan x="61.438714" y="-0.792188" style="font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a">a</tspan>
+      <tspan x="65.697366" y="-0.792188" style="font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a">g</tspan>
+      <tspan x="69.882211" y="-0.792188" style="font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a">(</tspan>
+      <tspan x="82.61245" y="-0.792188" style="font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a">)</tspan>
+      <tspan x="85.308296" y="-0.792188" style="font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a"> </tspan>
+      <tspan x="87.318245" y="-0.792188" style="font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a"> </tspan>
+      <tspan x="89.328194" y="-0.792188" style="font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a"> </tspan>
+      <tspan x="91.338142" y="-0.792188" style="font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a">→</tspan>
+      <tspan x="99.386589" y="-0.792188" style="font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a"> </tspan>
+      <tspan x="101.396538" y="-0.792188" style="font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a"> </tspan>
+      <tspan x="103.406486" y="-0.792188" style="font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a"> </tspan>
+      <tspan x="105.416435" y="-0.792188" style="font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a">P</tspan>
+      <tspan x="110.009346" y="-0.792188" style="font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a">r</tspan>
+      <tspan x="113.108909" y="-0.792188" style="font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a">i</tspan>
+      <tspan x="115.149238" y="-0.792188" style="font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a">o</tspan>
+      <tspan x="119.837654" y="-0.792188" style="font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a">r</tspan>
+      <tspan x="122.937218" y="-0.792188" style="font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a"> </tspan>
+      <tspan x="136.881899" y="-0.792188" style="font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a">=</tspan>
+      <tspan x="34.647516" y="-0.792188" style="font-style: italic; font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a">σ</tspan>
+      <tspan x="72.578058" y="-0.792188" style="font-style: italic; font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a">σ</tspan>
+      <tspan x="142.716371" y="-0.792188" style="font-style: italic; font-size: 8.9px; font-family: 'Calibri'; fill: #0f172a">δ</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 10.2px; font-family: 'Calibri'; text-anchor: middle; fill: #1d4ed8" x="130.284" y="259.3884" transform="rotate(-0 130.284 259.3884)">Black–Litterman Posterior Fusion</text>
+   </g>
+   <g id="text_16">
+    <!-- Equilibrium Prior ($\mathbf{\pi}_{\mathrm{IV}}, \tau\mathbf{\Sigma}_{\mathrm{IV}}$)  +  Investor Views ($\mathbf{P}, \mathbf{Q}, \mathbf{\Omega}$) -->
+    <g style="fill: #334155" transform="translate(38.314 274.6882)">
+     <text>
+      <tspan x="0" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">E</tspan>
+      <tspan x="4.150391" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">q</tspan>
+      <tspan x="8.616211" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">u</tspan>
+      <tspan x="13.082031" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">i</tspan>
+      <tspan x="15.032715" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">l</tspan>
+      <tspan x="16.983398" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">i</tspan>
+      <tspan x="18.934082" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">b</tspan>
+      <tspan x="23.399902" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">r</tspan>
+      <tspan x="26.363281" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">i</tspan>
+      <tspan x="28.313965" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">u</tspan>
+      <tspan x="32.779785" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">m</tspan>
+      <tspan x="39.569824" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155"> </tspan>
+      <tspan x="41.491455" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">P</tspan>
+      <tspan x="45.882568" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">r</tspan>
+      <tspan x="48.845947" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">i</tspan>
+      <tspan x="50.796631" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">o</tspan>
+      <tspan x="55.279053" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">r</tspan>
+      <tspan x="58.242432" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155"> </tspan>
+      <tspan x="60.164062" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">(</tspan>
+      <tspan x="72.806758" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">,</tspan>
+      <tspan x="88.699209" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">)</tspan>
+      <tspan x="91.276602" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155"> </tspan>
+      <tspan x="93.198232" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155"> </tspan>
+      <tspan x="95.119863" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">+</tspan>
+      <tspan x="99.353262" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155"> </tspan>
+      <tspan x="101.274893" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155"> </tspan>
+      <tspan x="103.196523" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">I</tspan>
+      <tspan x="105.338125" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">n</tspan>
+      <tspan x="109.803945" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">v</tspan>
+      <tspan x="113.643057" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">e</tspan>
+      <tspan x="117.872305" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">s</tspan>
+      <tspan x="121.196768" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">t</tspan>
+      <tspan x="124.043936" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">o</tspan>
+      <tspan x="128.526357" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">r</tspan>
+      <tspan x="131.489736" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155"> </tspan>
+      <tspan x="133.411367" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">V</tspan>
+      <tspan x="138.234121" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">i</tspan>
+      <tspan x="140.184805" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">e</tspan>
+      <tspan x="144.414053" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">w</tspan>
+      <tspan x="150.490225" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">s</tspan>
+      <tspan x="153.814687" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155"> </tspan>
+      <tspan x="155.736318" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">(</tspan>
+      <tspan x="162.837637" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">,</tspan>
+      <tspan x="172.134512" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">,</tspan>
+      <tspan x="181.385732" y="-0.109375" style="font-size: 8.5px; font-family: 'Calibri'; fill: #334155">)</tspan>
+      <tspan x="62.741455" y="-0.109375" style="font-weight: 700; font-size: 8.5px; font-family: 'Calibri'; fill: #334155">π</tspan>
+      <tspan x="79.563594" y="-0.109375" style="font-weight: 700; font-size: 8.5px; font-family: 'Calibri'; fill: #334155">Σ</tspan>
+      <tspan x="158.313711" y="-0.109375" style="font-weight: 700; font-size: 8.5px; font-family: 'Calibri'; fill: #334155">P</tspan>
+      <tspan x="166.303213" y="-0.109375" style="font-weight: 700; font-size: 8.5px; font-family: 'Calibri'; fill: #334155">Q</tspan>
+      <tspan x="175.600088" y="-0.109375" style="font-weight: 700; font-size: 8.5px; font-family: 'Calibri'; fill: #334155">Ω</tspan>
+      <tspan x="67.733271" y="1.08125" style="font-size: 5.95px; font-family: 'Calibri'; fill: #334155">I</tspan>
+      <tspan x="69.232393" y="1.08125" style="font-size: 5.95px; font-family: 'Calibri'; fill: #334155">V</tspan>
+      <tspan x="83.625723" y="1.08125" style="font-size: 5.95px; font-family: 'Calibri'; fill: #334155">I</tspan>
+      <tspan x="85.124844" y="1.08125" style="font-size: 5.95px; font-family: 'Calibri'; fill: #334155">V</tspan>
+      <tspan x="76.272334" y="-0.109375" style="font-style: italic; font-size: 8.5px; font-family: 'Calibri'; fill: #334155">τ</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_27">
+    <path d="M 39.6 291.1104 
+L 220.968 291.1104 
+Q 225.72 291.1104 225.72 288.6912 
+L 225.72 281.0304 
+Q 225.72 278.6112 220.968 278.6112 
+L 39.6 278.6112 
+Q 34.848 278.6112 34.848 281.0304 
+L 34.848 288.6912 
+Q 34.848 291.1104 39.6 291.1104 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #dbeafe; stroke: #93c5fd; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'Calibri'; text-anchor: middle; fill: #ffffff" x="130.284" y="332.7958" transform="rotate(-0 130.284 332.7958)">Bi-Objective Portfolio Optimization</text>
+   </g>
+   <g id="text_18">
+    <!-- Maximize Return:   $\mathbf{w}^T \mathbf{\mu}_{\mathrm{BSL}}$ -->
+    <g style="fill: #7dd3fc" transform="translate(77.511 350.5096)">
+     <text>
+      <tspan x="0" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #7dd3fc">M</tspan>
+      <tspan x="8.562698" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #7dd3fc">a</tspan>
+      <tspan x="13.398956" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #7dd3fc">x</tspan>
+      <tspan x="17.90036" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #7dd3fc">i</tspan>
+      <tspan x="20.306534" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #7dd3fc">m</tspan>
+      <tspan x="28.276062" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #7dd3fc">i</tspan>
+      <tspan x="30.682236" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #7dd3fc">z</tspan>
+      <tspan x="34.576111" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #7dd3fc">e</tspan>
+      <tspan x="39.508041" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #7dd3fc"> </tspan>
+      <tspan x="41.72287" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #7dd3fc">R</tspan>
+      <tspan x="47.238403" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #7dd3fc">e</tspan>
+      <tspan x="52.170334" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #7dd3fc">t</tspan>
+      <tspan x="55.566711" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #7dd3fc">u</tspan>
+      <tspan x="60.823929" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #7dd3fc">r</tspan>
+      <tspan x="64.306412" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #7dd3fc">n</tspan>
+      <tspan x="69.563629" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #7dd3fc">:</tspan>
+      <tspan x="72.266388" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #7dd3fc"> </tspan>
+      <tspan x="74.481216" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #7dd3fc"> </tspan>
+      <tspan x="76.696045" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #7dd3fc"> </tspan>
+      <tspan x="78.910873" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #7dd3fc">w</tspan>
+      <tspan x="89.861561" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #7dd3fc">μ</tspan>
+      <tspan x="86.290811" y="-3.66875" style="font-style: italic; font-size: 6.86px; font-family: 'Calibri'; fill: #7dd3fc">T</tspan>
+      <tspan x="95.461988" y="0.909375" style="font-size: 6.86px; font-family: 'Calibri'; fill: #7dd3fc">B</tspan>
+      <tspan x="99.192263" y="0.909375" style="font-size: 6.86px; font-family: 'Calibri'; fill: #7dd3fc">S</tspan>
+      <tspan x="102.343245" y="0.909375" style="font-size: 6.86px; font-family: 'Calibri'; fill: #7dd3fc">L</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_19">
+    <!-- Minimize Variance:   $\mathbf{w}^T \mathbf{\Sigma}_{\mathrm{IV}} \mathbf{w}$ -->
+    <g style="fill: #fca5a5" transform="translate(73.346 365.0248)">
+     <text>
+      <tspan x="0" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #fca5a5">M</tspan>
+      <tspan x="8.562698" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #fca5a5">i</tspan>
+      <tspan x="10.968872" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #fca5a5">n</tspan>
+      <tspan x="16.226089" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #fca5a5">i</tspan>
+      <tspan x="18.632263" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #fca5a5">m</tspan>
+      <tspan x="26.601791" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #fca5a5">i</tspan>
+      <tspan x="29.007965" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #fca5a5">z</tspan>
+      <tspan x="32.90184" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #fca5a5">e</tspan>
+      <tspan x="37.833771" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #fca5a5"> </tspan>
+      <tspan x="40.048599" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #fca5a5">V</tspan>
+      <tspan x="45.841583" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #fca5a5">a</tspan>
+      <tspan x="50.677841" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #fca5a5">r</tspan>
+      <tspan x="54.160324" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #fca5a5">i</tspan>
+      <tspan x="56.566498" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #fca5a5">a</tspan>
+      <tspan x="61.402756" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #fca5a5">n</tspan>
+      <tspan x="66.659973" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #fca5a5">c</tspan>
+      <tspan x="70.759552" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #fca5a5">e</tspan>
+      <tspan x="75.691483" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #fca5a5">:</tspan>
+      <tspan x="78.394241" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #fca5a5"> </tspan>
+      <tspan x="80.60907" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #fca5a5"> </tspan>
+      <tspan x="82.823898" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #fca5a5"> </tspan>
+      <tspan x="85.038727" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #fca5a5">w</tspan>
+      <tspan x="95.989414" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #fca5a5">Σ</tspan>
+      <tspan x="106.519142" y="-0.464063" style="font-weight: 700; font-size: 9.8px; font-family: 'Calibri'; fill: #fca5a5">w</tspan>
+      <tspan x="92.418664" y="-3.66875" style="font-style: italic; font-size: 6.86px; font-family: 'Calibri'; fill: #fca5a5">T</tspan>
+      <tspan x="100.671384" y="0.909375" style="font-size: 6.86px; font-family: 'Calibri'; fill: #fca5a5">I</tspan>
+      <tspan x="102.399231" y="0.909375" style="font-size: 6.86px; font-family: 'Calibri'; fill: #fca5a5">V</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_20">
+    <!-- s.t.  $\sum w_i = 1,\; w_i \geq 0$   (+ Cardinality $K$, Floor $\geq 5\%$) -->
+    <g style="fill: #e2e8f0" transform="translate(49.434 379.092)">
+     <text>
+      <tspan x="0" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">s</tspan>
+      <tspan x="3.281693" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">.</tspan>
+      <tspan x="5.399841" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">t</tspan>
+      <tspan x="8.210373" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">.</tspan>
+      <tspan x="10.328522" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0"> </tspan>
+      <tspan x="12.225433" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0"> </tspan>
+      <tspan x="14.122345" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">∑</tspan>
+      <tspan x="27.531215" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">=</tspan>
+      <tspan x="33.037563" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">1</tspan>
+      <tspan x="37.290233" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">,</tspan>
+      <tspan x="51.424291" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">≥</tspan>
+      <tspan x="56.930639" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">0</tspan>
+      <tspan x="61.183309" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0"> </tspan>
+      <tspan x="63.080221" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0"> </tspan>
+      <tspan x="64.977133" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0"> </tspan>
+      <tspan x="66.874044" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">(</tspan>
+      <tspan x="69.41828" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">+</tspan>
+      <tspan x="73.597204" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0"> </tspan>
+      <tspan x="75.494116" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">C</tspan>
+      <tspan x="79.968023" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">a</tspan>
+      <tspan x="83.987173" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">r</tspan>
+      <tspan x="86.91242" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">d</tspan>
+      <tspan x="91.320776" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">i</tspan>
+      <tspan x="93.246359" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">n</tspan>
+      <tspan x="97.654714" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">a</tspan>
+      <tspan x="101.673864" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">l</tspan>
+      <tspan x="103.599447" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">i</tspan>
+      <tspan x="105.52503" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">t</tspan>
+      <tspan x="108.335562" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">y</tspan>
+      <tspan x="112.133474" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0"> </tspan>
+      <tspan x="118.389578" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">,</tspan>
+      <tspan x="120.483145" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0"> </tspan>
+      <tspan x="122.380056" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">F</tspan>
+      <tspan x="126.235327" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">l</tspan>
+      <tspan x="128.16091" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">o</tspan>
+      <tspan x="132.585653" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">o</tspan>
+      <tspan x="137.010397" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">r</tspan>
+      <tspan x="139.935644" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0"> </tspan>
+      <tspan x="143.159979" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">≥</tspan>
+      <tspan x="148.666326" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">5</tspan>
+      <tspan x="152.918997" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">%</tspan>
+      <tspan x="158.916983" y="-0.1875" style="font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">)</tspan>
+      <tspan x="18.661804" y="-0.1875" style="font-style: italic; font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">w</tspan>
+      <tspan x="42.554881" y="-0.1875" style="font-style: italic; font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">w</tspan>
+      <tspan x="114.030386" y="-0.1875" style="font-style: italic; font-size: 8.4px; font-family: 'Calibri'; fill: #e2e8f0">K</tspan>
+      <tspan x="24.65979" y="0.989063" style="font-style: italic; font-size: 5.88px; font-family: 'Calibri'; fill: #e2e8f0">i</tspan>
+      <tspan x="48.552867" y="0.989063" style="font-style: italic; font-size: 5.88px; font-family: 'Calibri'; fill: #e2e8f0">i</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'Calibri'; text-anchor: middle; fill: #0f766e" x="396" y="125.7042" transform="rotate(-0 396 125.7042)">Pareto Ranking &amp; Crowding Distance</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 8.3px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="396" y="134.3246" transform="rotate(-0 396 134.3246)">Density-aware prey &amp; leader selection</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Calibri'; text-anchor: middle; fill: #0f766e" x="343.332" y="160.6576" transform="rotate(-0 343.332 160.6576)">Individual Hunting</text>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Calibri'; text-anchor: middle; fill: #0f766e" x="448.668" y="160.6576" transform="rotate(-0 448.668 160.6576)">Cooperative Hunting</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Calibri'; text-anchor: middle; fill: #115e59" x="343.332" y="178.3984" transform="rotate(-0 343.332 178.3984)">Competition</text>
+   </g>
+   <g id="text_26">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Calibri'; text-anchor: middle; fill: #115e59" x="448.668" y="178.3984" transform="rotate(-0 448.668 178.3984)">Relocation</text>
+   </g>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Calibri'; text-anchor: middle; fill: #ffffff" x="396" y="203.4468" transform="rotate(-0 396 203.4468)">Simplex Weight Repair  +  Elitist Pareto Archive</text>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Calibri'; text-anchor: middle; fill: #115e59" x="396" y="377.076" transform="rotate(-0 396 377.076)">Top Clique (SR, HV, IGD)  •  2.6× Faster than MOEA/D</text>
+   </g>
+   <g id="text_29">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'Calibri'; text-anchor: start; fill: #991b1b" x="559.944" y="281.782112" transform="rotate(-0 559.944 281.782112)">Model Ablation Superiority</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: start; fill: #1e293b" x="559.944" y="295.929568" transform="rotate(-0 559.944 295.929568)">BSL SR = 0.248 &gt; BL-Hist (0.215) &amp; BS-Eq (0.193)  |  CVaR 2.50%</text>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'Calibri'; text-anchor: start; fill: #92400e" x="559.944" y="322.505312" transform="rotate(-0 559.944 322.505312)">Parameter Sensitivity Robustness</text>
+   </g>
+   <g id="text_32">
+    <!-- Verified $\tau$-invariance  |  Monotonic SR &amp; return growth ($\delta$ = 0 to 4) -->
+    <g style="fill: #1e293b" transform="translate(559.944 336.652768)">
+     <text>
+      <tspan x="0" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">V</tspan>
+      <tspan x="4.308563" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">e</tspan>
+      <tspan x="8.086899" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">r</tspan>
+      <tspan x="10.734329" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">i</tspan>
+      <tspan x="12.477036" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">f</tspan>
+      <tspan x="14.794464" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">i</tspan>
+      <tspan x="16.53717" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">e</tspan>
+      <tspan x="20.315506" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">d</tspan>
+      <tspan x="24.305191" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="28.962296" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">-</tspan>
+      <tspan x="31.28714" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">i</tspan>
+      <tspan x="33.029846" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">n</tspan>
+      <tspan x="37.019531" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">v</tspan>
+      <tspan x="40.449326" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">a</tspan>
+      <tspan x="44.086761" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">r</tspan>
+      <tspan x="46.734192" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">i</tspan>
+      <tspan x="48.476898" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">a</tspan>
+      <tspan x="52.114334" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">n</tspan>
+      <tspan x="56.104019" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">c</tspan>
+      <tspan x="59.315048" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">e</tspan>
+      <tspan x="63.093384" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="64.810135" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="66.526886" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">|</tspan>
+      <tspan x="70.023422" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="71.740173" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="73.456924" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">M</tspan>
+      <tspan x="79.949432" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">o</tspan>
+      <tspan x="83.953949" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">n</tspan>
+      <tspan x="87.943634" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">o</tspan>
+      <tspan x="91.948151" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">t</tspan>
+      <tspan x="94.49176" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">o</tspan>
+      <tspan x="98.496277" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">n</tspan>
+      <tspan x="102.485962" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">i</tspan>
+      <tspan x="104.228668" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">c</tspan>
+      <tspan x="107.439697" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="109.156448" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">S</tspan>
+      <tspan x="112.645569" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">R</tspan>
+      <tspan x="116.768738" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="118.485489" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">&amp;</tspan>
+      <tspan x="123.665405" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="125.382156" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">r</tspan>
+      <tspan x="128.029587" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">e</tspan>
+      <tspan x="131.807922" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">t</tspan>
+      <tspan x="134.351532" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">u</tspan>
+      <tspan x="138.341217" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">r</tspan>
+      <tspan x="140.988647" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">n</tspan>
+      <tspan x="144.978333" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="146.695084" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">g</tspan>
+      <tspan x="150.269485" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">r</tspan>
+      <tspan x="152.916916" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">o</tspan>
+      <tspan x="156.921432" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">w</tspan>
+      <tspan x="162.349777" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">t</tspan>
+      <tspan x="164.893387" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">h</tspan>
+      <tspan x="168.883072" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="170.599823" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">(</tspan>
+      <tspan x="176.877274" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="178.594025" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">=</tspan>
+      <tspan x="182.376068" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="184.092819" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">0</tspan>
+      <tspan x="187.941605" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="189.658356" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">t</tspan>
+      <tspan x="192.201965" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">o</tspan>
+      <tspan x="196.206482" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="197.923233" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">4</tspan>
+      <tspan x="201.772018" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">)</tspan>
+      <tspan x="26.021942" y="-0.6875" style="font-style: italic; font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">τ</tspan>
+      <tspan x="172.90242" y="-0.6875" style="font-style: italic; font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">δ</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_33">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'Calibri'; text-anchor: start; fill: #1e3a8a" x="559.944" y="363.228512" transform="rotate(-0 559.944 363.228512)">Cardinality &amp; Floor Sweet Spot</text>
+   </g>
+   <g id="text_34">
+    <!-- $K$ = 5 ($w_i \geq 5\%$): Peak SR = 0.249  |  Lower HHI (0.266 vs 0.309) -->
+    <g style="fill: #1e293b" transform="translate(559.944 377.375968)">
+     <text>
+      <tspan x="0" y="-0.6875" style="font-style: italic; font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">K</tspan>
+      <tspan x="19.02887" y="-0.6875" style="font-style: italic; font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">w</tspan>
+      <tspan x="3.94519" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="5.661942" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">=</tspan>
+      <tspan x="9.443985" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="11.160736" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">5</tspan>
+      <tspan x="15.009521" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="16.726273" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">(</tspan>
+      <tspan x="27.055807" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">≥</tspan>
+      <tspan x="32.039206" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">5</tspan>
+      <tspan x="35.887991" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">%</tspan>
+      <tspan x="41.316336" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">)</tspan>
+      <tspan x="43.618933" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">:</tspan>
+      <tspan x="45.650854" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="47.367606" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">P</tspan>
+      <tspan x="51.290549" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">e</tspan>
+      <tspan x="55.068884" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">a</tspan>
+      <tspan x="58.70632" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">k</tspan>
+      <tspan x="62.158362" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="63.875113" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">S</tspan>
+      <tspan x="67.364233" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">R</tspan>
+      <tspan x="71.487402" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="73.204153" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">=</tspan>
+      <tspan x="76.986197" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="78.702948" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">0</tspan>
+      <tspan x="82.551733" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">.</tspan>
+      <tspan x="84.46871" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">2</tspan>
+      <tspan x="88.317496" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">4</tspan>
+      <tspan x="92.166281" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">9</tspan>
+      <tspan x="96.015067" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="97.731818" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="99.448569" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">|</tspan>
+      <tspan x="102.945105" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="104.661856" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="106.378607" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">L</tspan>
+      <tspan x="109.571097" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">o</tspan>
+      <tspan x="113.575613" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">w</tspan>
+      <tspan x="119.003958" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">e</tspan>
+      <tspan x="122.782294" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">r</tspan>
+      <tspan x="125.429724" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="127.146475" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">H</tspan>
+      <tspan x="131.877737" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">H</tspan>
+      <tspan x="136.609" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">I</tspan>
+      <tspan x="138.522269" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="140.23902" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">(</tspan>
+      <tspan x="142.541617" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">0</tspan>
+      <tspan x="146.390402" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">.</tspan>
+      <tspan x="148.307379" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">2</tspan>
+      <tspan x="152.156165" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">6</tspan>
+      <tspan x="156.00495" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">6</tspan>
+      <tspan x="159.853735" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="161.570486" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">v</tspan>
+      <tspan x="165.000281" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">s</tspan>
+      <tspan x="167.970297" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+      <tspan x="169.687048" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">0</tspan>
+      <tspan x="173.535834" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">.</tspan>
+      <tspan x="175.452811" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">3</tspan>
+      <tspan x="179.301596" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">0</tspan>
+      <tspan x="183.150381" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">9</tspan>
+      <tspan x="186.999167" y="-0.6875" style="font-size: 7.6px; font-family: 'Calibri'; fill: #1e293b">)</tspan>
+      <tspan x="24.457214" y="0.376563" style="font-style: italic; font-size: 5.32px; font-family: 'Calibri'; fill: #1e293b">i</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_28">
+    <path d="M 72.666 157.632103 
+Q 72.666 164.907203 72.666 170.785331 
+" clip-path="url(#p4c8810492d)" style="fill: none; stroke: #2563eb; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 76.516 164.735331 
+L 72.666 170.785331 
+L 68.816 164.735331 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #2563eb; stroke: #2563eb; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 187.902 157.632103 
+Q 187.902 164.907203 187.902 170.785331 
+" clip-path="url(#p4c8810492d)" style="fill: none; stroke: #2563eb; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 191.752 164.735331 
+L 187.902 170.785331 
+L 184.052 164.735331 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #2563eb; stroke: #2563eb; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_35">
+    <!-- Posterior Expected Return Vector  $\mathbf{\mu}_{\mathrm{BSL}}$ -->
+    <g style="fill: #1e3a8a" transform="translate(57.8025 287.1358)">
+     <text>
+      <tspan x="0" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a">P</tspan>
+      <tspan x="4.839935" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a">o</tspan>
+      <tspan x="9.728714" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a">s</tspan>
+      <tspan x="13.356445" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a">t</tspan>
+      <tspan x="16.509064" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a">e</tspan>
+      <tspan x="21.087021" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a">r</tspan>
+      <tspan x="24.319565" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a">i</tspan>
+      <tspan x="26.55304" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a">o</tspan>
+      <tspan x="31.441818" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a">r</tspan>
+      <tspan x="34.674362" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a"> </tspan>
+      <tspan x="36.730225" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a">E</tspan>
+      <tspan x="41.166092" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a">x</tspan>
+      <tspan x="45.344421" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a">p</tspan>
+      <tspan x="50.224319" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a">e</tspan>
+      <tspan x="54.802277" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a">c</tspan>
+      <tspan x="58.60762" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a">t</tspan>
+      <tspan x="61.760239" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a">e</tspan>
+      <tspan x="66.338196" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a">d</tspan>
+      <tspan x="71.218094" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a"> </tspan>
+      <tspan x="73.273956" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a">R</tspan>
+      <tspan x="78.393631" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a">e</tspan>
+      <tspan x="82.971588" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a">t</tspan>
+      <tspan x="86.124207" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a">u</tspan>
+      <tspan x="91.004105" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a">r</tspan>
+      <tspan x="94.236649" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a">n</tspan>
+      <tspan x="99.116547" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a"> </tspan>
+      <tspan x="101.172409" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a">V</tspan>
+      <tspan x="106.549622" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a">e</tspan>
+      <tspan x="111.127579" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a">c</tspan>
+      <tspan x="114.932922" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a">t</tspan>
+      <tspan x="118.085541" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a">o</tspan>
+      <tspan x="122.974319" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a">r</tspan>
+      <tspan x="126.206863" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a"> </tspan>
+      <tspan x="128.262726" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a"> </tspan>
+      <tspan x="130.318588" y="-0.828125" style="font-weight: 700; font-size: 9.1px; font-family: 'Calibri'; fill: #1e3a8a">μ</tspan>
+      <tspan x="135.517078" y="0.446875" style="font-size: 6.37px; font-family: 'Calibri'; fill: #1e3a8a">B</tspan>
+      <tspan x="138.97963" y="0.446875" style="font-size: 6.37px; font-family: 'Calibri'; fill: #1e3a8a">S</tspan>
+      <tspan x="141.904461" y="0.446875" style="font-size: 6.37px; font-family: 'Calibri'; fill: #1e3a8a">L</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_30">
+    <path d="M 130.284 226.176103 
+Q 130.284 233.451203 130.284 239.2362 
+" clip-path="url(#p4c8810492d)" style="fill: none; stroke: #2563eb; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 134.134 233.1862 
+L 130.284 239.2362 
+L 126.434 233.1862 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #2563eb; stroke: #2563eb; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_31">
+    <path d="M 130.284 299.564902 
+Q 130.284 307.039251 130.284 313.023496 
+" clip-path="url(#p4c8810492d)" style="fill: none; stroke: #0f2942; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 134.134 306.973496 
+L 130.284 313.023496 
+L 126.434 306.973496 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #0f2942; stroke: #0f2942; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_32">
+    <path d="M 396 140.701936 
+Q 396 144.546895 396 147.088014 
+" clip-path="url(#p4c8810492d)" style="fill: none; stroke: #0f766e; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 399.15 142.138014 
+L 396 147.088014 
+L 392.85 142.138014 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #0f766e; stroke: #0f766e; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_33">
+    <path d="M 396 186.26265 
+Q 396 187.486227 396 187.405963 
+" clip-path="url(#p4c8810492d)" style="fill: none; stroke: #0f766e; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 399.15 182.455963 
+L 396 187.405963 
+L 392.85 182.455963 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #0f766e; stroke: #0f766e; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_34">
+    <path d="M 255.9744 217.3248 
+L 263.5776 217.3248 
+L 271.1808 229.824 
+L 263.5776 242.3232 
+L 255.9744 242.3232 
+L 263.5776 229.824 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #1d4ed8"/>
+   </g>
+   <g id="patch_35">
+    <path d="M 522.0864 217.3248 
+L 529.6896 217.3248 
+L 537.2928 229.824 
+L 529.6896 242.3232 
+L 522.0864 242.3232 
+L 529.6896 229.824 
+z
+" clip-path="url(#p4c8810492d)" style="fill: #0f766e"/>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_36">
+    <path d="M 331.848 343.5264 
+L 491.04 343.5264 
+L 491.04 237.888 
+L 331.848 237.888 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 331.848 343.5264 
+L 331.848 237.888 
+" clip-path="url(#p0d3c52a78e)" style="fill: none; stroke-dasharray: 0.8,1.32; stroke-dashoffset: 0; stroke: #94a3b8; stroke-opacity: 0.55; stroke-width: 0.8"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="mebfb0e9599" d="M 0 0 
+L 0 3.5 
+" style="stroke: #334155; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mebfb0e9599" x="331.848" y="343.5264" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_36">
+      <text style="font-size: 8.1px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="331.848" y="354.6014" transform="rotate(-0 331.848 354.6014)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 369.750857 343.5264 
+L 369.750857 237.888 
+" clip-path="url(#p0d3c52a78e)" style="fill: none; stroke-dasharray: 0.8,1.32; stroke-dashoffset: 0; stroke: #94a3b8; stroke-opacity: 0.55; stroke-width: 0.8"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mebfb0e9599" x="369.750857" y="343.5264" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_37">
+      <text style="font-size: 8.1px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="369.750857" y="354.6014" transform="rotate(-0 369.750857 354.6014)">2</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 407.653714 343.5264 
+L 407.653714 237.888 
+" clip-path="url(#p0d3c52a78e)" style="fill: none; stroke-dasharray: 0.8,1.32; stroke-dashoffset: 0; stroke: #94a3b8; stroke-opacity: 0.55; stroke-width: 0.8"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mebfb0e9599" x="407.653714" y="343.5264" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_38">
+      <text style="font-size: 8.1px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="407.653714" y="354.6014" transform="rotate(-0 407.653714 354.6014)">4</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 445.556571 343.5264 
+L 445.556571 237.888 
+" clip-path="url(#p0d3c52a78e)" style="fill: none; stroke-dasharray: 0.8,1.32; stroke-dashoffset: 0; stroke: #94a3b8; stroke-opacity: 0.55; stroke-width: 0.8"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#mebfb0e9599" x="445.556571" y="343.5264" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_39">
+      <text style="font-size: 8.1px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="445.556571" y="354.6014" transform="rotate(-0 445.556571 354.6014)">6</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 483.459429 343.5264 
+L 483.459429 237.888 
+" clip-path="url(#p0d3c52a78e)" style="fill: none; stroke-dasharray: 0.8,1.32; stroke-dashoffset: 0; stroke: #94a3b8; stroke-opacity: 0.55; stroke-width: 0.8"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#mebfb0e9599" x="483.459429" y="343.5264" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_40">
+      <text style="font-size: 8.1px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="483.459429" y="354.6014" transform="rotate(-0 483.459429 354.6014)">8</text>
+     </g>
+    </g>
+    <g id="text_41">
+     <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: middle; fill: #1e293b" x="411.444" y="365.0014" transform="rotate(-0 411.444 365.0014)">Overall Average Rank (Lower is Better)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_11"/>
+     <g id="text_42">
+      <text style="font-size: 8.3px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="328.848" y="338.075418" transform="rotate(-0 328.848 338.075418)">MO-DRA</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_12"/>
+     <g id="text_43">
+      <text style="font-size: 8.3px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="328.848" y="327.011489" transform="rotate(-0 328.848 327.011489)">MOPSO</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_13"/>
+     <g id="text_44">
+      <text style="font-size: 8.3px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="328.848" y="315.947559" transform="rotate(-0 328.848 315.947559)">MO-CCO</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_14"/>
+     <g id="text_45">
+      <text style="font-size: 8.3px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="328.848" y="304.88363" transform="rotate(-0 328.848 304.88363)">MO-ECO</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_15"/>
+     <g id="text_46">
+      <text style="font-size: 8.3px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="328.848" y="293.8197" transform="rotate(-0 328.848 293.8197)">MO-CGO</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_16"/>
+     <g id="text_47">
+      <text style="font-size: 8.3px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="328.848" y="282.75577" transform="rotate(-0 328.848 282.75577)">MOEA/D</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_17"/>
+     <g id="text_48">
+      <text style="font-size: 8.3px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="328.848" y="271.691841" transform="rotate(-0 328.848 271.691841)">MO-BCO</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_18"/>
+     <g id="text_49">
+      <text style="font-size: 8.3px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="328.848" y="260.627911" transform="rotate(-0 328.848 260.627911)">NSGA-II</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_19"/>
+     <g id="text_50">
+      <text style="font-weight: 700; font-size: 8.3px; font-family: 'Calibri'; text-anchor: end; fill: #0f766e" x="328.848" y="249.563982" transform="rotate(-0 328.848 249.563982)">MO-BPBO</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_37">
+    <path d="M 331.848 338.724655 
+L 465.329355 338.724655 
+L 465.329355 331.201182 
+L 331.848 331.201182 
+z
+" clip-path="url(#p0d3c52a78e)" style="fill: #94a3b8; stroke: #64748b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_38">
+    <path d="M 331.848 327.660725 
+L 456.611698 327.660725 
+L 456.611698 320.137253 
+L 331.848 320.137253 
+z
+" clip-path="url(#p0d3c52a78e)" style="fill: #94a3b8; stroke: #64748b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_39">
+    <path d="M 331.848 316.596795 
+L 450.736376 316.596795 
+L 450.736376 309.073323 
+L 331.848 309.073323 
+z
+" clip-path="url(#p0d3c52a78e)" style="fill: #94a3b8; stroke: #64748b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_40">
+    <path d="M 331.848 305.532866 
+L 449.473453 305.532866 
+L 449.473453 298.009394 
+L 331.848 298.009394 
+z
+" clip-path="url(#p0d3c52a78e)" style="fill: #94a3b8; stroke: #64748b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_41">
+    <path d="M 331.848 294.468936 
+L 439.113086 294.468936 
+L 439.113086 286.945464 
+L 331.848 286.945464 
+z
+" clip-path="url(#p0d3c52a78e)" style="fill: #94a3b8; stroke: #64748b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_42">
+    <path d="M 331.848 283.405006 
+L 416.560886 283.405006 
+L 416.560886 275.881534 
+L 331.848 275.881534 
+z
+" clip-path="url(#p0d3c52a78e)" style="fill: #94a3b8; stroke: #64748b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_43">
+    <path d="M 331.848 272.341077 
+L 399.631006 272.341077 
+L 399.631006 264.817605 
+L 331.848 264.817605 
+z
+" clip-path="url(#p0d3c52a78e)" style="fill: #94a3b8; stroke: #64748b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_44">
+    <path d="M 331.848 261.277147 
+L 382.700937 261.277147 
+L 382.700937 253.753675 
+L 331.848 253.753675 
+z
+" clip-path="url(#p0d3c52a78e)" style="fill: #94a3b8; stroke: #64748b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_45">
+    <path d="M 331.848 250.213218 
+L 379.28968 250.213218 
+L 379.28968 242.689745 
+L 331.848 242.689745 
+z
+" clip-path="url(#p0d3c52a78e)" style="fill: #0f766e; stroke: #042f2e; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_46">
+    <path d="M 331.848 343.5264 
+L 331.848 237.888 
+" style="fill: none; stroke: #94a3b8; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_47">
+    <path d="M 331.848 343.5264 
+L 491.04 343.5264 
+" style="fill: none; stroke: #94a3b8; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_51">
+    <text style="font-size: 7.9px; font-family: 'Calibri'; text-anchor: start; fill: #334155" x="467.982555" y="336.937918" transform="rotate(-0 467.982555 336.937918)">7.0</text>
+   </g>
+   <g id="text_52">
+    <text style="font-size: 7.9px; font-family: 'Calibri'; text-anchor: start; fill: #334155" x="459.264898" y="325.873989" transform="rotate(-0 459.264898 325.873989)">6.6</text>
+   </g>
+   <g id="text_53">
+    <text style="font-size: 7.9px; font-family: 'Calibri'; text-anchor: start; fill: #334155" x="453.389576" y="314.810059" transform="rotate(-0 453.389576 314.810059)">6.3</text>
+   </g>
+   <g id="text_54">
+    <text style="font-size: 7.9px; font-family: 'Calibri'; text-anchor: start; fill: #334155" x="452.126653" y="303.74613" transform="rotate(-0 452.126653 303.74613)">6.2</text>
+   </g>
+   <g id="text_55">
+    <text style="font-size: 7.9px; font-family: 'Calibri'; text-anchor: start; fill: #334155" x="441.766286" y="292.6822" transform="rotate(-0 441.766286 292.6822)">5.7</text>
+   </g>
+   <g id="text_56">
+    <text style="font-size: 7.9px; font-family: 'Calibri'; text-anchor: start; fill: #334155" x="419.214086" y="281.61827" transform="rotate(-0 419.214086 281.61827)">4.5</text>
+   </g>
+   <g id="text_57">
+    <text style="font-size: 7.9px; font-family: 'Calibri'; text-anchor: start; fill: #334155" x="402.284206" y="270.554341" transform="rotate(-0 402.284206 270.554341)">3.6</text>
+   </g>
+   <g id="text_58">
+    <text style="font-size: 7.9px; font-family: 'Calibri'; text-anchor: start; fill: #334155" x="385.354137" y="259.490411" transform="rotate(-0 385.354137 259.490411)">2.7</text>
+   </g>
+   <g id="text_59">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Calibri'; text-anchor: start; fill: #0f766e" x="381.94288" y="248.526482" transform="rotate(-0 381.94288 248.526482)">2.5  (#1)</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_48">
+    <path d="M 586.872 233.0496 
+L 763.488 233.0496 
+L 763.488 115.3152 
+L 586.872 115.3152 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m90e72fd929" d="M 0 1.870829 
+C 0.49615 1.870829 0.972045 1.673706 1.322876 1.322876 
+C 1.673706 0.972045 1.870829 0.49615 1.870829 0 
+C 1.870829 -0.49615 1.673706 -0.972045 1.322876 -1.322876 
+C 0.972045 -1.673706 0.49615 -1.870829 0 -1.870829 
+C -0.49615 -1.870829 -0.972045 -1.673706 -1.322876 -1.322876 
+C -1.673706 -0.972045 -1.870829 -0.49615 -1.870829 0 
+C -1.870829 0.49615 -1.673706 0.972045 -1.322876 1.322876 
+C -0.972045 1.673706 -0.49615 1.870829 0 1.870829 
+z
+" style="stroke: #64748b; stroke-opacity: 0.85; stroke-width: 0.4"/>
+    </defs>
+    <g clip-path="url(#pba4beb1d87)">
+     <use xlink:href="#m90e72fd929" x="683.085192" y="152.706773" style="fill: #cbd5e1; fill-opacity: 0.85; stroke: #64748b; stroke-opacity: 0.85; stroke-width: 0.4"/>
+     <use xlink:href="#m90e72fd929" x="733.868546" y="143.44064" style="fill: #cbd5e1; fill-opacity: 0.85; stroke: #64748b; stroke-opacity: 0.85; stroke-width: 0.4"/>
+     <use xlink:href="#m90e72fd929" x="685.987098" y="173.092267" style="fill: #cbd5e1; fill-opacity: 0.85; stroke: #64748b; stroke-opacity: 0.85; stroke-width: 0.4"/>
+     <use xlink:href="#m90e72fd929" x="704.699388" y="226.83584" style="fill: #cbd5e1; fill-opacity: 0.85; stroke: #64748b; stroke-opacity: 0.85; stroke-width: 0.4"/>
+     <use xlink:href="#m90e72fd929" x="665.323526" y="197.620267" style="fill: #cbd5e1; fill-opacity: 0.85; stroke: #64748b; stroke-opacity: 0.85; stroke-width: 0.4"/>
+     <use xlink:href="#m90e72fd929" x="687.438051" y="199.473493" style="fill: #cbd5e1; fill-opacity: 0.85; stroke: #64748b; stroke-opacity: 0.85; stroke-width: 0.4"/>
+     <use xlink:href="#m90e72fd929" x="686.487427" y="163.608107" style="fill: #cbd5e1; fill-opacity: 0.85; stroke: #64748b; stroke-opacity: 0.85; stroke-width: 0.4"/>
+     <use xlink:href="#m90e72fd929" x="654.666527" y="219.531947" style="fill: #cbd5e1; fill-opacity: 0.85; stroke: #64748b; stroke-opacity: 0.85; stroke-width: 0.4"/>
+     <use xlink:href="#m90e72fd929" x="683.385389" y="157.8304" style="fill: #cbd5e1; fill-opacity: 0.85; stroke: #64748b; stroke-opacity: 0.85; stroke-width: 0.4"/>
+     <use xlink:href="#m90e72fd929" x="750.329358" y="126.652587" style="fill: #cbd5e1; fill-opacity: 0.85; stroke: #64748b; stroke-opacity: 0.85; stroke-width: 0.4"/>
+     <use xlink:href="#m90e72fd929" x="638.505913" y="193.586773" style="fill: #cbd5e1; fill-opacity: 0.85; stroke: #64748b; stroke-opacity: 0.85; stroke-width: 0.4"/>
+     <use xlink:href="#m90e72fd929" x="714.0055" y="157.285333" style="fill: #cbd5e1; fill-opacity: 0.85; stroke: #64748b; stroke-opacity: 0.85; stroke-width: 0.4"/>
+     <use xlink:href="#m90e72fd929" x="700.246463" y="172.22016" style="fill: #cbd5e1; fill-opacity: 0.85; stroke: #64748b; stroke-opacity: 0.85; stroke-width: 0.4"/>
+     <use xlink:href="#m90e72fd929" x="664.172771" y="221.385173" style="fill: #cbd5e1; fill-opacity: 0.85; stroke: #64748b; stroke-opacity: 0.85; stroke-width: 0.4"/>
+     <use xlink:href="#m90e72fd929" x="697.444623" y="225.745707" style="fill: #cbd5e1; fill-opacity: 0.85; stroke: #64748b; stroke-opacity: 0.85; stroke-width: 0.4"/>
+     <use xlink:href="#m90e72fd929" x="728.114767" y="155.323093" style="fill: #cbd5e1; fill-opacity: 0.85; stroke: #64748b; stroke-opacity: 0.85; stroke-width: 0.4"/>
+     <use xlink:href="#m90e72fd929" x="667.324841" y="222.802347" style="fill: #cbd5e1; fill-opacity: 0.85; stroke: #64748b; stroke-opacity: 0.85; stroke-width: 0.4"/>
+     <use xlink:href="#m90e72fd929" x="674.229376" y="209.50272" style="fill: #cbd5e1; fill-opacity: 0.85; stroke: #64748b; stroke-opacity: 0.85; stroke-width: 0.4"/>
+     <use xlink:href="#m90e72fd929" x="694.742849" y="194.45888" style="fill: #cbd5e1; fill-opacity: 0.85; stroke: #64748b; stroke-opacity: 0.85; stroke-width: 0.4"/>
+     <use xlink:href="#m90e72fd929" x="657.268236" y="198.819413" style="fill: #cbd5e1; fill-opacity: 0.85; stroke: #64748b; stroke-opacity: 0.85; stroke-width: 0.4"/>
+     <use xlink:href="#m90e72fd929" x="675.280066" y="206.777387" style="fill: #cbd5e1; fill-opacity: 0.85; stroke: #64748b; stroke-opacity: 0.85; stroke-width: 0.4"/>
+     <use xlink:href="#m90e72fd929" x="716.357045" y="214.953387" style="fill: #cbd5e1; fill-opacity: 0.85; stroke: #64748b; stroke-opacity: 0.85; stroke-width: 0.4"/>
+    </g>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_6">
+     <g id="line2d_20">
+      <path d="M 634.403218 233.0496 
+L 634.403218 115.3152 
+" clip-path="url(#pba4beb1d87)" style="fill: none; stroke-dasharray: 0.8,1.32; stroke-dashoffset: 0; stroke: #94a3b8; stroke-opacity: 0.5; stroke-width: 0.8"/>
+     </g>
+     <g id="line2d_21">
+      <g>
+       <use xlink:href="#mebfb0e9599" x="634.403218" y="233.0496" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_60">
+      <text style="font-size: 8px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="634.403218" y="244.0496" transform="rotate(-0 634.403218 244.0496)">20</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_22">
+      <path d="M 684.436079 233.0496 
+L 684.436079 115.3152 
+" clip-path="url(#pba4beb1d87)" style="fill: none; stroke-dasharray: 0.8,1.32; stroke-dashoffset: 0; stroke: #94a3b8; stroke-opacity: 0.5; stroke-width: 0.8"/>
+     </g>
+     <g id="line2d_23">
+      <g>
+       <use xlink:href="#mebfb0e9599" x="684.436079" y="233.0496" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_61">
+      <text style="font-size: 8px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="684.436079" y="244.0496" transform="rotate(-0 684.436079 244.0496)">30</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_24">
+      <path d="M 734.468941 233.0496 
+L 734.468941 115.3152 
+" clip-path="url(#pba4beb1d87)" style="fill: none; stroke-dasharray: 0.8,1.32; stroke-dashoffset: 0; stroke: #94a3b8; stroke-opacity: 0.5; stroke-width: 0.8"/>
+     </g>
+     <g id="line2d_25">
+      <g>
+       <use xlink:href="#mebfb0e9599" x="734.468941" y="233.0496" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_62">
+      <text style="font-size: 8px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="734.468941" y="244.0496" transform="rotate(-0 734.468941 244.0496)">40</text>
+     </g>
+    </g>
+    <g id="text_63">
+     <!-- Implied Volatility Risk $\sigma$ (%) -->
+     <g style="fill: #1e293b" transform="translate(627.665 254.4996)">
+      <text>
+       <tspan x="0" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">I</tspan>
+       <tspan x="2.165222" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">m</tspan>
+       <tspan x="9.030151" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">p</tspan>
+       <tspan x="13.545227" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">l</tspan>
+       <tspan x="15.517426" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">i</tspan>
+       <tspan x="17.489624" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">e</tspan>
+       <tspan x="21.765518" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">d</tspan>
+       <tspan x="26.280594" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+       <tspan x="28.223419" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">V</tspan>
+       <tspan x="33.099365" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">o</tspan>
+       <tspan x="37.631226" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">l</tspan>
+       <tspan x="39.603424" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">a</tspan>
+       <tspan x="43.719864" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">t</tspan>
+       <tspan x="46.598434" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">i</tspan>
+       <tspan x="48.570633" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">l</tspan>
+       <tspan x="50.542831" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">i</tspan>
+       <tspan x="52.51503" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">t</tspan>
+       <tspan x="55.3936" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">y</tspan>
+       <tspan x="59.283447" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+       <tspan x="61.226273" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">R</tspan>
+       <tspan x="65.89241" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">i</tspan>
+       <tspan x="67.864609" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">s</tspan>
+       <tspan x="71.225739" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">k</tspan>
+       <tspan x="75.13237" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+       <tspan x="81.644821" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+       <tspan x="83.587646" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">(</tspan>
+       <tspan x="86.193466" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">%</tspan>
+       <tspan x="92.336655" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">)</tspan>
+       <tspan x="77.075195" y="-0.046875" style="font-style: italic; font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">σ</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_10">
+     <g id="line2d_26">
+      <path d="M 586.872 213.4272 
+L 763.488 213.4272 
+" clip-path="url(#pba4beb1d87)" style="fill: none; stroke-dasharray: 0.8,1.32; stroke-dashoffset: 0; stroke: #94a3b8; stroke-opacity: 0.5; stroke-width: 0.8"/>
+     </g>
+     <g id="line2d_27">
+      <defs>
+       <path id="me230ccfd4e" d="M 0 0 
+L -3.5 0 
+" style="stroke: #334155; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#me230ccfd4e" x="586.872" y="213.4272" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_64">
+      <text style="font-size: 8px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="581.872" y="216.4272" transform="rotate(-0 581.872 216.4272)">4</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_28">
+      <path d="M 586.872 191.624533 
+L 763.488 191.624533 
+" clip-path="url(#pba4beb1d87)" style="fill: none; stroke-dasharray: 0.8,1.32; stroke-dashoffset: 0; stroke: #94a3b8; stroke-opacity: 0.5; stroke-width: 0.8"/>
+     </g>
+     <g id="line2d_29">
+      <g>
+       <use xlink:href="#me230ccfd4e" x="586.872" y="191.624533" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_65">
+      <text style="font-size: 8px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="581.872" y="194.624533" transform="rotate(-0 581.872 194.624533)">6</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_30">
+      <path d="M 586.872 169.821867 
+L 763.488 169.821867 
+" clip-path="url(#pba4beb1d87)" style="fill: none; stroke-dasharray: 0.8,1.32; stroke-dashoffset: 0; stroke: #94a3b8; stroke-opacity: 0.5; stroke-width: 0.8"/>
+     </g>
+     <g id="line2d_31">
+      <g>
+       <use xlink:href="#me230ccfd4e" x="586.872" y="169.821867" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_66">
+      <text style="font-size: 8px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="581.872" y="172.821867" transform="rotate(-0 581.872 172.821867)">8</text>
+     </g>
+    </g>
+    <g id="ytick_13">
+     <g id="line2d_32">
+      <path d="M 586.872 148.0192 
+L 763.488 148.0192 
+" clip-path="url(#pba4beb1d87)" style="fill: none; stroke-dasharray: 0.8,1.32; stroke-dashoffset: 0; stroke: #94a3b8; stroke-opacity: 0.5; stroke-width: 0.8"/>
+     </g>
+     <g id="line2d_33">
+      <g>
+       <use xlink:href="#me230ccfd4e" x="586.872" y="148.0192" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_67">
+      <text style="font-size: 8px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="581.872" y="151.0192" transform="rotate(-0 581.872 151.0192)">10</text>
+     </g>
+    </g>
+    <g id="ytick_14">
+     <g id="line2d_34">
+      <path d="M 586.872 126.216533 
+L 763.488 126.216533 
+" clip-path="url(#pba4beb1d87)" style="fill: none; stroke-dasharray: 0.8,1.32; stroke-dashoffset: 0; stroke: #94a3b8; stroke-opacity: 0.5; stroke-width: 0.8"/>
+     </g>
+     <g id="line2d_35">
+      <g>
+       <use xlink:href="#me230ccfd4e" x="586.872" y="126.216533" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_68">
+      <text style="font-size: 8px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="581.872" y="129.216533" transform="rotate(-0 581.872 129.216533)">12</text>
+     </g>
+    </g>
+    <g id="text_69">
+     <!-- Expected Return $\mu_{\mathrm{BSL}}$ (%) -->
+     <g style="fill: #1e293b" transform="translate(569.612 217.4404) rotate(-90)">
+      <text>
+       <tspan x="0" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">E</tspan>
+       <tspan x="4.196167" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">x</tspan>
+       <tspan x="7.918167" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">p</tspan>
+       <tspan x="12.433243" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">e</tspan>
+       <tspan x="16.709137" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">c</tspan>
+       <tspan x="20.343018" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">t</tspan>
+       <tspan x="23.221588" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">e</tspan>
+       <tspan x="27.497482" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">d</tspan>
+       <tspan x="32.012558" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+       <tspan x="33.955383" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">R</tspan>
+       <tspan x="38.621521" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">e</tspan>
+       <tspan x="42.897415" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">t</tspan>
+       <tspan x="45.775986" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">u</tspan>
+       <tspan x="50.291061" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">r</tspan>
+       <tspan x="53.287125" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">n</tspan>
+       <tspan x="57.8022" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+       <tspan x="73.135199" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b"> </tspan>
+       <tspan x="75.078024" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">(</tspan>
+       <tspan x="77.683844" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">%</tspan>
+       <tspan x="83.827032" y="-0.046875" style="font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">)</tspan>
+       <tspan x="59.745026" y="-0.046875" style="font-style: italic; font-size: 8.6px; font-family: 'Calibri'; fill: #1e293b">μ</tspan>
+       <tspan x="64.369202" y="1.157813" style="font-size: 6.02px; font-family: 'Calibri'; fill: #1e293b">B</tspan>
+       <tspan x="67.641373" y="1.157813" style="font-size: 6.02px; font-family: 'Calibri'; fill: #1e293b">S</tspan>
+       <tspan x="70.405388" y="1.157813" style="font-size: 6.02px; font-family: 'Calibri'; fill: #1e293b">L</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_36">
+    <path d="M 597.483425 207.279603 
+L 597.750374 203.921934 
+L 598.532671 200.564265 
+L 599.81048 197.206596 
+L 601.528654 193.848927 
+L 603.623406 190.491258 
+L 606.056783 187.133589 
+L 608.794797 183.77592 
+L 611.805894 180.418251 
+L 615.045516 177.060582 
+L 618.461569 173.702913 
+L 622.063726 170.345244 
+L 625.888928 166.987575 
+L 629.963865 163.629906 
+L 634.371483 160.272237 
+L 639.259133 156.914568 
+L 644.722097 153.556899 
+L 650.688114 150.19923 
+L 657.508066 146.841561 
+L 665.413492 143.483892 
+L 674.657962 140.126223 
+L 687.875817 136.768554 
+L 705.696631 133.410885 
+L 726.846313 130.053215 
+L 750.349279 126.695546 
+" clip-path="url(#pba4beb1d87)" style="fill: none; stroke: #0f172a; stroke-width: 2.2; stroke-linecap: square"/>
+   </g>
+   <g id="patch_49">
+    <path d="M 586.872 233.0496 
+L 586.872 115.3152 
+" style="fill: none; stroke: #94a3b8; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_50">
+    <path d="M 586.872 233.0496 
+L 763.488 233.0496 
+" style="fill: none; stroke: #94a3b8; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_37">
+    <path d="M 598.364761 208.894302 
+L 598.391225 207.641556 
+L 598.708853 203.633123 
+L 599.142368 202.026788 
+L 599.60985 200.871496 
+L 599.904107 199.13555 
+L 600.953835 198.032023 
+L 600.96631 197.2133 
+L 601.913426 195.747613 
+L 603.17738 194.349065 
+L 603.978746 193.348188 
+L 604.083351 191.790471 
+L 605.511808 190.602543 
+L 606.571507 189.472591 
+L 607.433735 188.740415 
+L 608.334895 187.740011 
+L 608.947852 185.442366 
+L 609.476588 184.996848 
+L 609.97739 183.906935 
+L 611.538416 181.951549 
+L 613.936896 179.235047 
+L 615.196885 178.137744 
+L 616.500858 176.78273 
+L 617.944843 175.555015 
+L 618.509433 174.9228 
+L 620.036196 174.094179 
+L 620.161335 173.10469 
+L 621.410592 172.043451 
+L 622.68515 170.770962 
+L 624.504082 169.867584 
+L 624.726477 169.163734 
+L 626.673296 168.267188 
+L 627.526024 166.924197 
+L 628.742935 166.228442 
+L 628.928376 165.335616 
+L 631.016223 164.273752 
+L 631.837154 162.991553 
+L 633.238776 162.174825 
+L 634.724836 161.014921 
+L 634.906928 160.888761 
+L 637.327942 159.505429 
+L 638.094498 158.2318 
+L 639.974377 157.885521 
+L 641.668349 156.38586 
+L 642.486068 155.708945 
+L 644.767466 154.512229 
+L 645.873891 153.371064 
+L 648.095774 152.325822 
+L 649.801066 151.330681 
+L 651.792147 150.671814 
+L 652.520927 149.505012 
+L 654.293595 148.511303 
+L 655.860704 147.773259 
+L 658.561751 146.705791 
+L 660.333222 146.11314 
+L 661.978017 145.395581 
+L 662.497594 144.643979 
+L 664.390888 144.035834 
+L 668.194197 142.591037 
+L 668.840131 142.187275 
+L 673.421422 140.52411 
+L 674.784544 140.069285 
+L 677.130306 139.359431 
+L 680.697284 138.401453 
+L 683.08845 137.816694 
+L 684.208269 137.55506 
+L 686.066973 137.135333 
+L 689.387696 136.423448 
+L 692.088625 135.873918 
+L 693.023769 135.688898 
+L 694.703403 135.362629 
+L 695.867068 135.140815 
+L 697.171298 134.896006 
+L 699.865973 134.401793 
+L 699.889474 134.397547 
+L 703.053412 133.835058 
+L 704.664705 133.555087 
+L 706.639385 133.217363 
+L 708.998786 132.820986 
+L 710.947979 132.498907 
+L 713.982056 132.00637 
+L 717.069612 131.515111 
+L 720.633598 130.959195 
+L 721.414044 130.838926 
+L 723.751305 130.481677 
+L 725.900793 130.156801 
+L 728.138797 129.82204 
+L 731.374443 129.3439 
+L 732.796764 129.135769 
+L 734.63665 128.868284 
+L 737.789386 128.41427 
+L 738.832717 128.265167 
+L 741.865447 127.834795 
+L 744.407744 127.477319 
+L 745.367804 127.343066 
+L 747.133216 127.097214 
+L 748.131929 126.958701 
+L 750.29229 126.666152 
+L 750.349279 126.652587 
+L 750.349279 126.652587 
+" clip-path="url(#pba4beb1d87)" style="fill: none; stroke-dasharray: 6.66,2.88; stroke-dashoffset: 0; stroke: #dc2626; stroke-width: 1.8"/>
+   </g>
+   <g id="PathCollection_2">
+    <defs>
+     <path id="md159b8ca20" d="M -3.24037 3.24037 
+L 3.24037 3.24037 
+L 3.24037 -3.24037 
+L -3.24037 -3.24037 
+z
+" style="stroke: #0f172a; stroke-width: 0.8"/>
+    </defs>
+    <g clip-path="url(#pba4beb1d87)">
+     <use xlink:href="#md159b8ca20" x="598.379558" y="208.84864" style="fill: #2563eb; stroke: #0f172a; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="PathCollection_3">
+    <defs>
+     <path id="m751c7c9e2e" d="M 0 -5.361903 
+L -1.203822 -1.656919 
+L -5.099472 -1.656919 
+L -1.947825 0.632887 
+L -3.151647 4.33787 
+L -0 2.048065 
+L 3.151647 4.33787 
+L 1.947825 0.632887 
+L 5.099472 -1.656919 
+L 1.203822 -1.656919 
+z
+" style="stroke: #0f172a; stroke-width: 0.8"/>
+    </defs>
+    <g clip-path="url(#pba4beb1d87)">
+     <use xlink:href="#m751c7c9e2e" x="654.316297" y="148.564267" style="fill: #d97706; stroke: #0f172a; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="PathCollection_4">
+    <defs>
+     <path id="mb65bc7d071" d="M 0 4.582576 
+L 4.582576 0 
+L 0 -4.582576 
+L -4.582576 0 
+z
+" style="stroke: #0f172a; stroke-width: 0.8"/>
+    </defs>
+    <g clip-path="url(#pba4beb1d87)">
+     <use xlink:href="#mb65bc7d071" x="750.329358" y="126.652587" style="fill: #b91c1c; stroke: #0f172a; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="legend_1">
+    <g id="patch_51">
+     <path d="M 683.021094 229.3496 
+L 758.308 229.3496 
+Q 759.788 229.3496 759.788 227.8696 
+L 759.788 196.7896 
+Q 759.788 195.3096 758.308 195.3096 
+L 683.021094 195.3096 
+Q 681.541094 195.3096 681.541094 196.7896 
+L 681.541094 227.8696 
+Q 681.541094 229.3496 683.021094 229.3496 
+z
+" style="fill: #ffffff; opacity: 0.92; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="PathCollection_5">
+     <g>
+      <use xlink:href="#m90e72fd929" x="689.311094" y="201.1371" style="fill: #cbd5e1; fill-opacity: 0.85; stroke: #64748b; stroke-opacity: 0.85; stroke-width: 0.4"/>
+     </g>
+    </g>
+    <g id="text_70">
+     <text style="font-size: 7.4px; font-family: 'Calibri'; text-anchor: start" x="700.781094" y="203.0796" transform="rotate(-0 700.781094 203.0796)">22 FTSE 100 Stocks</text>
+    </g>
+    <g id="line2d_38">
+     <path d="M 683.761094 211.5896 
+L 689.311094 211.5896 
+L 694.861094 211.5896 
+" style="fill: none; stroke: #0f172a; stroke-width: 2.2; stroke-linecap: square"/>
+    </g>
+    <g id="text_71">
+     <text style="font-size: 7.4px; font-family: 'Calibri'; text-anchor: start" x="700.781094" y="214.1796" transform="rotate(-0 700.781094 214.1796)">Exact SLSQP</text>
+    </g>
+    <g id="line2d_39">
+     <path d="M 683.761094 222.6896 
+L 689.311094 222.6896 
+L 694.861094 222.6896 
+" style="fill: none; stroke-dasharray: 6.66,2.88; stroke-dashoffset: 0; stroke: #dc2626; stroke-width: 1.8"/>
+    </g>
+    <g id="text_72">
+     <text style="font-size: 7.4px; font-family: 'Calibri'; text-anchor: start" x="700.781094" y="225.2796" transform="rotate(-0 700.781094 225.2796)">MO-BPBO (BSL)</text>
+    </g>
+   </g>
+   <g id="patch_52">
+    <path d="M 604.845771 208.946799 
+Q 602.611959 208.912889 600.378148 208.878979 
+" style="fill: none; stroke: #2563eb; stroke-width: 0.75; stroke-linecap: round"/>
+   </g>
+   <g id="text_73">
+    <g id="patch_53">
+     <path d="M 608.379558 219.803312 
+L 649.159496 219.803312 
+Q 650.375496 219.803312 650.375496 218.587312 
+L 650.375496 200.032624 
+Q 650.375496 198.816624 649.159496 198.816624 
+L 608.379558 198.816624 
+Q 607.163558 198.816624 607.163558 200.032624 
+L 607.163558 218.587312 
+Q 607.163558 219.803312 608.379558 219.803312 
+z
+" style="fill: #ffffff; opacity: 0.94; stroke: #2563eb; stroke-width: 0.65; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Calibri'; fill: #2563eb" transform="translate(608.379558 206.571296)">Conservative</text>
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Calibri'; fill: #2563eb" transform="translate(608.379558 215.84864)">(Min-Risk)</text>
+   </g>
+   <g id="patch_54">
+    <path d="M 668.440924 157.169668 
+Q 662.232088 153.386947 656.023253 149.604226 
+" style="fill: none; stroke: #d97706; stroke-width: 0.75; stroke-linecap: round"/>
+   </g>
+   <g id="text_74">
+    <g id="patch_55">
+     <path d="M 661.316297 179.518939 
+L 714.485422 179.518939 
+Q 715.701422 179.518939 715.701422 178.302939 
+L 715.701422 159.748251 
+Q 715.701422 158.532251 714.485422 158.532251 
+L 661.316297 158.532251 
+Q 660.100297 158.532251 660.100297 159.748251 
+L 660.100297 178.302939 
+Q 660.100297 179.518939 661.316297 179.518939 
+z
+" style="fill: #ffffff; opacity: 0.94; stroke: #d97706; stroke-width: 0.65; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Calibri'; fill: #d97706" transform="translate(661.316297 166.286923)">Balanced</text>
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Calibri'; fill: #d97706" transform="translate(661.316297 175.564267)">(Max-SR = 0.248)</text>
+   </g>
+   <g id="patch_56">
+    <path d="M 729.296011 136.077193 
+Q 738.899921 131.77388 748.503831 127.470567 
+" style="fill: none; stroke: #b91c1c; stroke-width: 0.75; stroke-linecap: round"/>
+   </g>
+   <g id="text_75">
+    <g id="patch_57">
+     <path d="M 692.329358 155.607259 
+L 725.927295 155.607259 
+Q 727.143295 155.607259 727.143295 154.391259 
+L 727.143295 135.836571 
+Q 727.143295 134.620571 725.927295 134.620571 
+L 692.329358 134.620571 
+Q 691.113358 134.620571 691.113358 135.836571 
+L 691.113358 154.391259 
+Q 691.113358 155.607259 692.329358 155.607259 
+z
+" style="fill: #ffffff; opacity: 0.94; stroke: #b91c1c; stroke-width: 0.65; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Calibri'; fill: #b91c1c" transform="translate(692.329358 142.375243)">Aggressive</text>
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Calibri'; fill: #b91c1c" transform="translate(692.329358 151.652587)">(Max-Ret)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p4c8810492d">
+   <rect x="0" y="0" width="792" height="403.2"/>
+  </clipPath>
+  <clipPath id="p0d3c52a78e">
+   <rect x="331.848" y="237.888" width="159.192" height="105.6384"/>
+  </clipPath>
+  <clipPath id="pba4beb1d87">
+   <rect x="586.872" y="115.3152" width="176.616" height="117.7344"/>
+  </clipPath>
+ </defs>
+</svg>

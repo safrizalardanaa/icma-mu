@@ -1,0 +1,8 @@
+Constraint_Setting,K_Assets,Floor_Bound,Best_Sharpe,Hypervolume,Max_Single_Weight_pct,HHI,Effective_N,Runtime_sec
+Unconstrained,4,w_i >= 0%,0.248373,0.016888,43.06,0.308672,3.24,5.7
+Cardinality K=3 + Floor,3,w_i >= 5%,0.246225,0.016342,45.77,0.363215,2.75,6.3
+Cardinality K=5 + Floor,5,w_i >= 5%,0.249193,0.016468,41.56,0.265577,3.77,6.2
+Cardinality K=8 + Floor,8,w_i >= 5%,0.247062,0.016041,39.14,0.217708,4.59,6.18
+Cardinality K=10 + Floor,10,w_i >= 5%,0.243937,0.015408,39.54,0.204363,4.89,6.27
+Cardinality K=15 + Floor,15,w_i >= 5%,0.222228,0.012335,23.47,0.097639,10.24,6.41
+Cardinality K=20 + Floor,20,w_i >= 5%,0.167798,0.009142,5.0,0.05,20.0,6.31

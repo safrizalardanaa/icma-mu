@@ -1,0 +1,1614 @@
+<canvas id="bg-particles" aria-hidden="true"></canvas>
+  <div id="viewport">
+    <main id="stage" class="is-cover" aria-label="Presentation Stage">
+
+      <!-- SLIDE 01: COVER -->
+      <section class="slide is-active" data-slide="0" data-sec="Cover" data-title="Cover: BSL + MO-BPBO Framework">
+        <div class="cover-accent-bar"></div>
+        <div class="s-grid full"></div>
+        <div class="cover-wrap">
+          <div class="cover-top">
+            <div class="brand-group">
+              <div class="logo-box">
+                <img src="/assets/logo/Logo-UB.webp" alt="University of Brawijaya Logo" />
+              </div>
+              <div class="brand-text">
+                <div class="inst">University of Brawijaya</div>
+                <div class="dept">Faculty of Science, Technology, and Mathematics &middot; Department of Mathematics
+                </div>
+              </div>
+            </div>
+
+            <div class="conf-badge">
+              <div class="conf-meta">
+                <div class="conf-kicker">International Conference</div>
+                <div class="conf-name">The 11th International Conference in Mathematics and Application &ndash; Mahidol
+                  University</div>
+              </div>
+              <img src="/assets/logo/Logo-ICMA-MU.png" alt="ICMA-MU Logo" />
+            </div>
+          </div>
+
+          <div class="cover-center">
+            <div class="cover-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <span>IEEE Academic &middot; Portfolio Optimization Research</span>
+            </div>
+            <h1 class="cover-title">
+              <span class="hl">Multi-Objective Birds of Prey Based Algorithm</span> for Stock Portfolio Optimization
+              Using Multidimensional <span class="hl">Black&ndash;Scholes&ndash;Litterman</span> Model
+            </h1>
+            <div class="cover-rule"></div>
+          </div>
+
+          <div class="cover-bottom">
+            <div class="authors-grid">
+              <div class="author-card">
+                <div class="author-role">Presenter &amp; First Author</div>
+                <div class="author-name">Safrizal Ardana Ardiyansa., S. Mat., M. Mat.</div>
+              </div>
+              <div class="author-card sup">
+                <div class="author-role">Supervisor / Co-Author</div>
+                <div class="author-name">Prof. Drs. Mohamad Muslikh, M.Si., Ph.D.</div>
+              </div>
+            </div>
+            <button type="button" class="start-btn" id="btn-start">
+              <span>Start Presentation</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 02: INTERACTIVE OUTLINE -->
+      <section class="slide" data-slide="1" data-sec="Outline" data-title="Interactive Outline &amp; Agenda">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">02</div>
+          <div class="s-tit">
+            <div class="s-tag">Presentation Roadmap &amp; Research Structure</div>
+            <div class="s-h1">Interactive Outline &amp; Research Agenda</div>
+          </div>
+          <div class="s-badge">BSL &middot; MO-BPBO</div>
+        </div>
+        <div class="s-body">
+          <div class="agenda-grid">
+            <button type="button" class="agenda-card" data-goto="2">
+              <div class="ag-top"><span class="ag-num">SECTION 01</span><img class="ag-ico"
+                  src="/assets/icons/chart-up.png" alt="" /><span class="ag-range">Slides 03&ndash;06</span></div>
+              <h3 class="ag-title">Background &amp; Framework</h3>
+              <p class="ag-desc">Market volatility, Mean&ndash;Variance sensitivity, research gap, and our integrated
+                Black&ndash;Scholes&ndash;Litterman and multi-objective optimization framework.</p>
+              <span class="ag-jump">Jump to Section &rarr;</span>
+            </button>
+
+            <button type="button" class="agenda-card" data-goto="6">
+              <div class="ag-top"><span class="ag-num">SECTION 02</span><img class="ag-ico"
+                  src="/assets/icons/brain-fusion.png" alt="" /><span class="ag-range">Slides 07&ndash;11</span></div>
+              <h3 class="ag-title">Black&ndash;Scholes&ndash;Litterman Model</h3>
+              <p class="ag-desc">Forward-looking volatility from options, correlation structure, market equilibrium,
+                investor views, and Bayesian return fusion.</p>
+              <span class="ag-jump">Jump to Section &rarr;</span>
+            </button>
+
+            <button type="button" class="agenda-card" data-goto="11">
+              <div class="ag-top"><span class="ag-num">SECTION 03</span><img class="ag-ico"
+                  src="/assets/icons/eagle-prey.png" alt="" /><span class="ag-range">Slides 12&ndash;17</span></div>
+              <h3 class="ag-title">MO-BPBO Algorithm</h3>
+              <p class="ag-desc">Multi-objective portfolio search, Pareto diversity ranking, four predatory search
+                operators, and elitist survival selection.</p>
+              <span class="ag-jump">Jump to Section &rarr;</span>
+            </button>
+
+            <button type="button" class="agenda-card" data-goto="17">
+              <div class="ag-top"><span class="ag-num">SECTION 04</span><img class="ag-ico"
+                  src="/assets/icons/database-filter.png" alt="" /><span class="ag-range">Slides 18&ndash;21</span></div>
+              <h3 class="ag-title">Empirical Methodology</h3>
+              <p class="ag-desc">Option screening across 4,465 FTSE-100 contracts, exact constraint repair, model
+                configuration, and comparison against eight optimizers.</p>
+              <span class="ag-jump">Jump to Section &rarr;</span>
+            </button>
+
+            <button type="button" class="agenda-card is-results" data-goto="21">
+              <div class="ag-top"><span class="ag-num">SECTION 05</span><img class="ag-ico"
+                  src="/assets/icons/trophy-pareto.png" alt="" /><span class="ag-range">Slides 22&ndash;31</span></div>
+              <h3 class="ag-title">Interactive Results &amp; Discussion</h3>
+              <p class="ag-desc">Pareto frontiers, 30-run convergence, statistical rankings, portfolio allocations,
+                model ablation, asset-count limits, and investor risk profiles.</p>
+              <span class="ag-jump">Jump to Results &rarr;</span>
+            </button>
+
+            <button type="button" class="agenda-card is-concl" data-goto="31">
+              <div class="ag-top"><span class="ag-num">SECTION 06</span><img class="ag-ico"
+                  src="/assets/icons/lightbulb-future.png" alt="" /><span class="ag-range">Slides 32&ndash;33</span></div>
+              <h3 class="ag-title">Conclusions &amp; Future Work</h3>
+              <p class="ag-desc">Synthesis of key empirical findings, practical portfolio implications, and future
+                research directions.</p>
+              <span class="ag-jump">Jump to Conclusions &rarr;</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+            <!-- SECTION DIVIDER 01: BACKGROUND &AMP; FRAMEWORK -->
+      <section class="slide sec-divider" data-slide="2" data-sec="Background" data-title="Section 01: Background &amp; Framework">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">03</div>
+          <div class="s-tit">
+            <div class="s-tag">Section 01 of 06 &middot; Chapter Transition</div>
+            <div class="s-h1">Background &amp; Framework</div>
+          </div>
+          <div class="s-badge">BACKGROUND</div>
+        </div>
+        <div class="s-body">
+          <div class="sec-div-hero">
+            <div class="sec-div-wm">01</div>
+            <div class="sec-div-top">
+              <div class="sec-div-ico"><img src="/assets/icons/chart-up.png" alt="" /></div>
+            </div>
+            <div class="sec-div-mid">
+              <h2 class="sec-div-title">Background &amp; Framework</h2>
+              <div class="sec-div-rule"></div>
+              <p class="sec-div-desc">Examining volatile stock market dynamics, Mean&ndash;Variance sensitivity, traditional model limitations, and our integrated Black&ndash;Scholes&ndash;Litterman and multi-objective optimization framework.</p>
+            </div>
+            <div class="sec-div-foot">
+              <button type="button" class="sec-div-go" data-goto="3">Enter Section 01 &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+<!-- SLIDE 03: BACKGROUND 1 -->
+      <section class="slide" data-slide="3" data-sec="Background"
+        data-title="Volatile Stock Markets &amp; Portfolio Model">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">04</div>
+          <div class="s-tit">
+            <div class="s-tag">Background &middot; Portfolio Dynamics</div>
+            <div class="s-h1">Volatile Stock Markets &amp; Portfolio Model</div>
+          </div>
+          <div class="s-badge">BSL &middot; MO-BPBO</div>
+        </div>
+        <div class="s-body">
+          <div class="col-w" style="gap:14px">
+            <div style="height:370px"><canvas id="cv1" class="anim-cv" width="720" height="370"></canvas></div>
+            <div class="card c-navy" style="padding:12px 18px">
+              <h3><img class="card-ico" src="/assets/icons/chart-up.png" alt="" />Portfolio Return &amp; Risk
+                (Weights Sum to 100%)</h3>
+              <div class="eq-box" style="margin-top:4px;padding:8px 10px;font-size:18px">
+                $\mathbb{E}[r_P] = \mathbf{w}^T\boldsymbol{\mu} = \sum_i w_i\mu_i \qquad \operatorname{Var}(r_P) =
+                \mathbf{w}^T\boldsymbol{\Sigma}\mathbf{w} = \sum_i\sum_j w_i w_j \operatorname{Cov}_{ij}$
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card c-red">
+              <h3><img class="card-ico" src="/assets/icons/globe-economy.png" alt="" />Macroeconomic Regimes</h3>
+              <p>Shifting economic cycles alter cross-asset return dynamics continuously.</p>
+            </div>
+            <div class="card c-red">
+              <h3><img class="card-ico" src="/assets/icons/pulse-wave.png" alt="" />Non-Stationary Volatility</h3>
+              <p>Market uncertainty invalidates static variance assumptions.</p>
+            </div>
+            <div class="card c-gold">
+              <h3><img class="card-ico" src="/assets/icons/balance-scale.png" alt="" />Competing Objectives</h3>
+              <p>Investors must simultaneously maximize expected return and minimize variance.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 04: BACKGROUND 2 -->
+      <section class="slide" data-slide="4" data-sec="Background"
+        data-title="Mean-Variance Fragility &amp; CAPM Limits">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">05</div>
+          <div class="s-tit">
+            <div class="s-tag">Background &middot; Problem Statement</div>
+            <div class="s-h1">Mean&ndash;Variance Fragility &amp; Estimation Limits</div>
+          </div>
+          <div class="s-badge">BSL &middot; MO-BPBO</div>
+        </div>
+        <div class="s-body">
+          <div class="col" style="flex:1.05"><canvas id="cv2" class="anim-cv" width="600" height="540"></canvas></div>
+          <div class="col">
+            <div class="card c-red">
+              <h3><img class="card-ico" src="/assets/icons/warning-risk.png" alt="" />1. Sensitivity to Return Errors
+              </h3>
+              <p>Small errors in expected return estimates cause extreme, unstable swings in portfolio weights.</p>
+            </div>
+            <div class="card c-red">
+              <h3><img class="card-ico" src="/assets/icons/clock-history.png" alt="" />2. Backward-Looking Risk</h3>
+              <p>Historical sample volatility reacts slowly and lags behind forward-looking market expectations.</p>
+            </div>
+            <div class="card c-red">
+              <h3><img class="card-ico" src="/assets/icons/puzzle-gap.png" alt="" />3. Single-Objective &amp; Equilibrium Limits
+              </h3>
+              <p>Standard Capital Asset Pricing struggles across market regimes, while the original optimizer handles only one objective.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 05: RESEARCH GAP & INTEGRATED ARCHITECTURE (NEW BRIDGE SLIDE) -->
+      <section class="slide" data-slide="5" data-sec="Background"
+        data-title="Research Gap &amp; Integrated Framework Architecture">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">06</div>
+          <div class="s-tit">
+            <div class="s-tag">Background &middot; Research Gap &amp; Contribution</div>
+            <div class="s-h1">Integrated BSL + MO-BPBO Framework Architecture</div>
+          </div>
+          <div class="s-badge">BSL &middot; MO-BPBO</div>
+        </div>
+        <div class="s-body col-flow">
+          <div class="arch-flow">
+            <div class="arch-node gold">
+              <div class="arch-top"><span class="arch-step">Stage 1 &middot; Data</span><img class="arch-ico"
+                  src="/assets/icons/database-filter.png" alt="" /></div>
+              <h4>Option-Implied Risk</h4>
+              <p>Extract forward-looking implied volatility from <b>4,465</b> FTSE-100 option contracts and combine with 1-year return correlations.</p>
+            </div>
+            <div class="arch-arrow"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg></div>
+
+            <div class="arch-node">
+              <div class="arch-top"><span class="arch-step">Stage 2 &middot; BSL Model</span><img class="arch-ico"
+                  src="/assets/icons/brain-fusion.png" alt="" /></div>
+              <h4>Bayesian Fusion</h4>
+              <p>Construct a valid covariance matrix, derive market equilibrium returns, and blend in investor views via Bayesian updating.</p>
+            </div>
+            <div class="arch-arrow"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg></div>
+
+            <div class="arch-node navy">
+              <div class="arch-top"><span class="arch-step">Stage 3 &middot; MO-BPBO</span><img class="arch-ico"
+                  src="/assets/icons/eagle-prey.png" alt="" /></div>
+              <h4>Pareto Search</h4>
+              <p>Simultaneously maximize return and minimize risk using four adaptive search operators guided by the least-crowded Pareto leader.</p>
+            </div>
+            <div class="arch-arrow"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg></div>
+
+            <div class="arch-node">
+              <div class="arch-top"><span class="arch-step">Stage 4 &middot; Repair</span><img class="arch-ico"
+                  src="/assets/icons/wrench-repair.png" alt="" /></div>
+              <h4>Feasible Portfolios</h4>
+              <p>Enforce fully invested weights, active stock count limits, and a 5% minimum allocation floor via exact repair.</p>
+            </div>
+          </div>
+
+          <div class="grid3">
+            <div class="card c-cyan">
+              <h3><img class="card-ico" src="/assets/icons/math-sigma.png" alt="" />Contribution 1 &middot;
+                Black&ndash;Scholes&ndash;Litterman</h3>
+              <p>Combines forward-looking option-implied volatility with historical correlations inside the Black&ndash;Litterman model.</p>
+            </div>
+            <div class="card c-cyan">
+              <h3><img class="card-ico" src="/assets/icons/balance-scale.png" alt="" />Contribution 2 &middot;
+                Bi-Objective Optimization</h3>
+              <p>Balances expected return and portfolio variance directly along a complete Pareto trade-off frontier.</p>
+            </div>
+            <div class="card c-navy">
+              <h3><img class="card-ico" src="/assets/icons/eagle-prey.png" alt="" />Contribution 3 &middot; Multi-Objective
+                Extension</h3>
+              <p>Extends single-objective Birds of Prey optimization with non-dominated sorting, crowding diversity, and elitism.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+            <!-- SECTION DIVIDER 02: BLACK&NDASH;SCHOLES&NDASH;LITTERMAN MODEL -->
+      <section class="slide sec-divider" data-slide="6" data-sec="BSL Model" data-title="Section 02: Black&ndash;Scholes&ndash;Litterman Model">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">07</div>
+          <div class="s-tit">
+            <div class="s-tag">Section 02 of 06 &middot; Chapter Transition</div>
+            <div class="s-h1">Black&ndash;Scholes&ndash;Litterman Model</div>
+          </div>
+          <div class="s-badge">BSL MODEL</div>
+        </div>
+        <div class="s-body">
+          <div class="sec-div-hero">
+            <div class="sec-div-wm">02</div>
+            <div class="sec-div-top">
+              <div class="sec-div-ico"><img src="/assets/icons/brain-fusion.png" alt="" /></div>
+            </div>
+            <div class="sec-div-mid">
+              <h2 class="sec-div-title">Black&ndash;Scholes&ndash;Litterman Model</h2>
+              <div class="sec-div-rule"></div>
+              <p class="sec-div-desc">Constructing forward-looking market expectations via option-implied volatility, a valid covariance matrix, investor views, and Bayesian return fusion.</p>
+            </div>
+            <div class="sec-div-foot">
+              <button type="button" class="sec-div-go" data-goto="7">Enter Section 02 &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+<!-- SLIDE 06: BSL 1 (IV) -->
+      <section class="slide" data-slide="7" data-sec="BSL Model" data-title="Black-Scholes Implied Volatility">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">08</div>
+          <div class="s-tit">
+            <div class="s-tag">BSL Model &middot; Option-Implied Risk</div>
+            <div class="s-h1">Black&ndash;Scholes Implied Volatility ($\sigma_{i,\mathrm{IV}}$)</div>
+          </div>
+          <div class="s-badge">BSL &middot; MO-BPBO</div>
+        </div>
+        <div class="s-body">
+          <div class="col-w">
+            <div class="card c-cyan">
+              <h3><img class="card-ico" src="/assets/icons/chart-up.png" alt="" />European Call Option Pricing</h3>
+              <div class="eq-box" style="font-size:19px">$$C_i^{\mathrm{BS}} = S_i e^{-q_i T_i}\Phi(d_{1,i}) - K_i
+                e^{-r_f T_i}\Phi(d_{2,i})$$</div>
+              <div class="eq-box" style="font-size:17px;margin-top:8px">$$d_{1,i} = \frac{\ln(S_i/K_i) + (r_f - q_i +
+                \sigma_i^2/2)T_i}{\sigma_i\sqrt{T_i}}, \quad d_{2,i} = d_{1,i} - \sigma_i\sqrt{T_i}$$</div>
+            </div>
+            <div class="card c-navy">
+              <h3><img class="card-ico" src="/assets/icons/math-sigma.png" alt="" />Extracting Forward-Looking Implied
+                Volatility</h3>
+              <div class="eq-box" style="font-size:19px">$$\sigma_{i,\mathrm{IV}} =
+                \underset{\sigma_i>0}{\operatorname{arg\,min}}\left[C_i^{\mathrm{BS}}(\sigma_i) -
+                C_i^{\mathrm{obs}}\right]^2$$</div>
+              <p>Solves each option contract numerically to obtain a vector of forward-looking implied volatilities.</p>
+            </div>
+            <div class="legend-bar">
+              <span><b>$S_i$</b>: Spot price</span>
+              <span><b>$K_i$</b>: Strike price</span>
+              <span><b>$T_i$</b>: Time to maturity</span>
+              <span><b>$r_f$</b>: Risk-free rate</span>
+              <span><b>$q_i$</b>: Dividend yield</span>
+              <span><b>$\Phi$</b>: Std. Normal CDF</span>
+            </div>
+          </div>
+          <div class="col" style="flex:0.88"><canvas id="cv3" class="anim-cv" width="490" height="540"></canvas></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 07: BSL 2 (COVARIANCE MATRIX) -->
+      <section class="slide" data-slide="8" data-sec="BSL Model" data-title="IV-Based Covariance Matrix">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">09</div>
+          <div class="s-tit">
+            <div class="s-tag">BSL Model &middot; Covariance Construction</div>
+            <div class="s-h1">IV-Based Covariance Matrix ($\boldsymbol{\Sigma}_{\mathrm{IV}}$)</div>
+          </div>
+          <div class="s-badge">BSL &middot; MO-BPBO</div>
+        </div>
+        <div class="s-body">
+          <div class="col" style="flex:0.95"><canvas id="cv4" class="anim-cv" width="540" height="540"></canvas></div>
+          <div class="col-w">
+            <div class="card c-cyan">
+              <h3><img class="card-ico" src="/assets/icons/math-sigma.png" alt="" />Combining IV &amp; Historical
+                Correlation ($\boldsymbol{\rho} \succeq 0$)</h3>
+              <div class="eq-box" style="font-size:19px">$$\mathbf{D}_{\mathrm{IV}} =
+                \operatorname{diag}(\sigma_{1,\mathrm{IV}},\ldots,\sigma_{N_{\mathrm{asset}},\mathrm{IV}})$$</div>
+              <div class="eq-box" style="font-size:20px;margin-top:8px">$$\boldsymbol{\Sigma}_{\mathrm{IV}} =
+                \mathbf{D}_{\mathrm{IV}}\boldsymbol{\rho}\mathbf{D}_{\mathrm{IV}}, \quad
+                (\boldsymbol{\Sigma}_{\mathrm{IV}})_{ij} = \sigma_{i,\mathrm{IV}}\rho_{ij}\sigma_{j,\mathrm{IV}}$$</div>
+            </div>
+            <div class="card c-navy">
+              <h3><img class="card-ico" src="/assets/icons/shield-risk.png" alt="" />Positive Semidefiniteness Guarantee
+              </h3>
+              <div class="eq-box" style="font-size:18px">$$\mathbf{y}^T\boldsymbol{\Sigma}_{\mathrm{IV}}\mathbf{y} =
+                (\mathbf{D}_{\mathrm{IV}}\mathbf{y})^T\boldsymbol{\rho}(\mathbf{D}_{\mathrm{IV}}\mathbf{y}) \geq 0,
+                \quad \forall \mathbf{y}\in\mathbb{R}^{N_{\mathrm{asset}}}$$</div>
+              <p>Preserves historical cross-asset co-movement while embedding forward-looking option-implied risk.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 08: BSL 3 (PRIOR & VIEWS) -->
+      <section class="slide" data-slide="9" data-sec="BSL Model" data-title="Market Equilibrium &amp; Investor Views">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">10</div>
+          <div class="s-tit">
+            <div class="s-tag">BSL Model &middot; Prior &amp; Investor Views</div>
+            <div class="s-h1">Market Equilibrium &amp; Investor Views</div>
+          </div>
+          <div class="s-badge">BSL &middot; MO-BPBO</div>
+        </div>
+        <div class="s-body">
+          <div class="col" style="flex:1.15">
+            <div class="card c-cyan">
+              <h3><img class="card-ico" src="/assets/icons/balance-scale.png" alt="" />1. Equilibrium Prior
+                ($\boldsymbol{\pi}_{\mathrm{IV}}$)</h3>
+              <div class="eq-box" style="font-size:19px">$$\boldsymbol{\pi}_{\mathrm{IV}} =
+                \delta\boldsymbol{\Sigma}_{\mathrm{IV}}\mathbf{w}^*, \qquad \boldsymbol{\mu}^* \sim
+                \mathcal{N}(\boldsymbol{\pi}_{\mathrm{IV}}, \tau\boldsymbol{\Sigma}_{\mathrm{IV}})$$</div>
+            </div>
+            <div class="card c-gold">
+              <h3><img class="card-ico" src="/assets/icons/target-view.png" alt="" />2. Linear Investor Views
+                ($\mathbf{Q}$)</h3>
+              <div class="eq-box" style="font-size:19px">$$\mathbf{Q} = \mathbf{P}\boldsymbol{\mu}^* +
+                \boldsymbol{\varepsilon}, \qquad \boldsymbol{\varepsilon} \sim \mathcal{N}(\mathbf{0},
+                \boldsymbol{\Omega})$$</div>
+              <p>Maps each investor view to its corresponding assets and models the confidence level of each view.</p>
+            </div>
+            <div class="legend-bar">
+              <span><b>$\mathbf{w}^*$</b>: Market-cap weights ($\sum w_i^* = 1$)</span>
+              <span><b>$\delta &gt; 0$</b>: Risk-aversion coeff.</span>
+              <span><b>$\tau &gt; 0$</b>: Prior uncertainty scalar</span>
+              <span><b>$\boldsymbol{\mu}^*$</b>: Latent returns</span>
+            </div>
+          </div>
+          <div class="col" style="flex:0.85"><canvas id="cv5" class="anim-cv" width="490" height="540"></canvas></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 09: BSL 4 (POSTERIOR) -->
+      <section class="slide" data-slide="10" data-sec="BSL Model" data-title="Black-Scholes-Litterman Posterior">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">11</div>
+          <div class="s-tit">
+            <div class="s-tag">BSL Model &middot; Bayesian Fusion</div>
+            <div class="s-h1">Black&ndash;Scholes&ndash;Litterman (BSL) Posterior</div>
+          </div>
+          <div class="s-badge">BSL &middot; MO-BPBO</div>
+        </div>
+        <div class="s-body">
+          <div class="col" style="flex:0.9"><canvas id="cv6" class="anim-cv" width="510" height="540"></canvas></div>
+          <div class="col-w">
+            <div class="card c-navy">
+              <h3><img class="card-ico" src="/assets/icons/brain-fusion.png" alt="" />Posterior Distribution:
+                $\boldsymbol{\mu}^*\mid\mathbf{Q} \sim \mathcal{N}(\boldsymbol{\mu}_{\mathrm{BSL}},
+                \mathbf{M}_{\mathrm{BSL}})$</h3>
+              <div class="eq-box" style="font-size:19px;margin-top:10px">$$\mathbf{M}_{\mathrm{BSL}} =
+                \left[(\tau\boldsymbol{\Sigma}_{\mathrm{IV}})^{-1} +
+                \mathbf{P}^T\boldsymbol{\Omega}^{-1}\mathbf{P}\right]^{-1}$$</div>
+              <div class="eq-box" style="font-size:18.5px;margin-top:10px">$$\boldsymbol{\mu}_{\mathrm{BSL}} =
+                \mathbf{M}_{\mathrm{BSL}}\left[(\tau\boldsymbol{\Sigma}_{\mathrm{IV}})^{-1}\boldsymbol{\pi}_{\mathrm{IV}}
+                + \mathbf{P}^T\boldsymbol{\Omega}^{-1}\mathbf{Q}\right]$$</div>
+              <p style="margin-top:10px">Bayesian updating blends market equilibrium returns with investor views, weighted by their respective confidence levels.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+            <!-- SECTION DIVIDER 03: MO-BPBO OPTIMIZATION ALGORITHM -->
+      <section class="slide sec-divider" data-slide="11" data-sec="MO-BPBO" data-title="Section 03: MO-BPBO Optimization Algorithm">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">12</div>
+          <div class="s-tit">
+            <div class="s-tag">Section 03 of 06 &middot; Chapter Transition</div>
+            <div class="s-h1">MO-BPBO Optimization Algorithm</div>
+          </div>
+          <div class="s-badge">MO-BPBO</div>
+        </div>
+        <div class="s-body">
+          <div class="sec-div-hero">
+            <div class="sec-div-wm">03</div>
+            <div class="sec-div-top">
+              <div class="sec-div-ico"><img src="/assets/icons/eagle-prey.png" alt="" /></div>
+            </div>
+            <div class="sec-div-mid">
+              <h2 class="sec-div-title">MO-BPBO Optimization Algorithm</h2>
+              <div class="sec-div-rule"></div>
+              <p class="sec-div-desc">Solving bi-objective portfolio optimization with Pareto dominance sorting, diversity-based leader guidance, four adaptive search operators, and elitist survival selection.</p>
+            </div>
+            <div class="sec-div-foot">
+              <button type="button" class="sec-div-go" data-goto="12">Enter Section 03 &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+<!-- SLIDE 10: MO-BPBO 1 (FORMULATION + CARDINALITY + INIT) -->
+      <section class="slide" data-slide="12" data-sec="MO-BPBO"
+        data-title="Bi-Objective MOOP, Constraints &amp; Initialization">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">13</div>
+          <div class="s-tit">
+            <div class="s-tag">MO-BPBO &middot; Problem Formulation</div>
+            <div class="s-h1">Bi-Objective Portfolio MOOP &amp; Initialization</div>
+          </div>
+          <div class="s-badge">BSL &middot; MO-BPBO</div>
+        </div>
+        <div class="s-body">
+          <div class="col-w">
+            <div class="card c-navy">
+              <h3><img class="card-ico" src="/assets/icons/balance-scale.png" alt="" />Bi-Objective BSL Optimization ($D
+                = N_{\mathrm{asset}}$)</h3>
+              <div class="eq-box" style="font-size:18px">$$\min_{\mathbf{w}\in\mathcal{W}} \mathbf{F}(\mathbf{w}) =
+                \begin{bmatrix} F_1(\mathbf{w}) = -\mathbf{w}^T\boldsymbol{\mu}_{\mathrm{BSL}} \\ F_2(\mathbf{w}) =
+                \mathbf{w}^T\boldsymbol{\Sigma}_{\mathrm{IV}}\mathbf{w} \end{bmatrix}$$</div>
+              <div class="eq-box" style="font-size:15.5px;margin-top:6px">$$\mathcal{W}_{\mathrm{simplex}} =
+                \left\{\sum_{j=1}^{N_{\mathrm{asset}}} w_j = 1,\; 0 \leq w_j \leq 1\right\} \quad \Big|\quad \text{MIQP:
+                }\sum_{j} z_j = N_{\mathrm{con}},\; l_b z_j \le w_j \le z_j,\; z_j \in \{0,1\}$$</div>
+            </div>
+            <div class="card c-cyan">
+              <h3><img class="card-ico" src="/assets/icons/swarm-network.png" alt="" />Uniform Agent Initialization
+                ($N_{\mathrm{pop}}$ Agents, $\mathbf{x}_i^0 \in \mathbb{R}^D$)</h3>
+              <div class="eq-box" style="font-size:17.5px">$$\mathbf{x}_i^0 = \mathbf{LB} + \mathbf{u}_i \odot
+                (\mathbf{UB} - \mathbf{LB}), \qquad \mathbf{u}_i \sim U([0,1]^D)$$</div>
+            </div>
+          </div>
+          <div class="col" style="flex:0.85"><canvas id="cv7" class="anim-cv" width="490" height="540"></canvas></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: MO-BPBO 2 (PARETO & CROWDING DISTANCE) -->
+      <section class="slide" data-slide="13" data-sec="MO-BPBO" data-title="Dominance Sorting &amp; Crowding Distance">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">14</div>
+          <div class="s-tit">
+            <div class="s-tag">MO-BPBO &middot; Representative Prey Selection</div>
+            <div class="s-h1">Dominance Sorting &amp; Crowding Distance</div>
+          </div>
+          <div class="s-badge">BSL &middot; MO-BPBO</div>
+        </div>
+        <div class="s-body">
+          <div class="col">
+            <div class="card c-navy">
+              <h3><img class="card-ico" src="/assets/icons/trophy-pareto.png" alt="" />Pareto Dominance ($\mathbf{x}_p^t
+                \prec \mathbf{x}_q^t$)</h3>
+              <div class="eq-box" style="font-size:17px">$$F_m(\mathbf{x}_p^t) \leq F_m(\mathbf{x}_q^t)\;\forall m
+                \;\land\; \exists\,m: F_m(\mathbf{x}_p^t) &lt; F_m(\mathbf{x}_q^t)$$</div>
+            </div>
+            <div class="card c-cyan">
+              <h3><img class="card-ico" src="/assets/icons/sliders-sens.png" alt="" />Crowding Distance ($\mathrm{CD}$)
+                on $\mathcal{F}_1^t$</h3>
+              <div class="eq-box" style="font-size:17.5px">$$\mathrm{CD}(\mathbf{x}_i) =
+                \sum_{m=1}^{M}\frac{F_m(\mathbf{x}_{i+1}^{(m)}) - F_m(\mathbf{x}_{i-1}^{(m)})}{F_m^{\max} -
+                F_m^{\min}}$$</div>
+              <p>Extreme boundary portfolios receive infinite priority so the full risk&ndash;return span is preserved.</p>
+            </div>
+            <div class="card c-gold">
+              <h3><img class="card-ico" src="/assets/icons/target-view.png" alt="" />Guiding Prey:
+                $\mathbf{x}_{\mathrm{prey}}^t = \arg\max_{\mathbf{x}_i^t\in\mathcal{F}_1^t}\mathrm{CD}(\mathbf{x}_i)$
+              </h3>
+              <p>Selects the least-crowded leader on the best Pareto front to steer the search into sparse regions.</p>
+            </div>
+          </div>
+          <div class="col" style="flex:1.05"><canvas id="cv8" class="anim-cv" width="600" height="540"></canvas></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: MO-BPBO 3A (SWITCHING + HUNTING OPERATORS) -->
+      <section class="slide" data-slide="14" data-sec="MO-BPBO"
+        data-title="Predatory Search (1/2): Switching &amp; Hunting">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">15</div>
+          <div class="s-tit">
+            <div class="s-tag">MO-BPBO &middot; Search Operators (1/2)</div>
+            <div class="s-h1">Switching Rule ($\Pi=0.7$) &amp; Hunting Operators</div>
+          </div>
+          <div class="s-badge">BSL &middot; MO-BPBO</div>
+        </div>
+        <div class="s-body col-flow">
+          <div class="legend-bar" style="justify-content:space-between;align-items:center">
+            <span><b>Operator Switching Rule (70% Hunting / 30% Relocation):</b> 70% probability of hunting &rarr;
+              <b>Individual</b> (35%), <b>Cooperative</b> (17.5%), or <b>Competition</b> (17.5%); otherwise 30%
+              <b>Relocation Jump</b>.</span>
+          </div>
+          <div class="op-split">
+            <div class="card c-cyan op-card-big">
+              <div>
+                <h3><img class="card-ico" src="/assets/icons/eagle-prey.png" alt="" />1. Individual Hunting ($\kappa_1
+                  \in \{1, 2\}$)</h3>
+                <div class="eq-box" style="font-size:19px">$$\widetilde{\mathbf{x}}_i^{t+1} = \mathbf{x}_i^t +
+                  \mathbf{u}_i \odot \left(\mathbf{x}_{\mathrm{prey}}^t - \kappa_1\mathbf{x}_i^t\right)$$</div>
+                <p>Takes a randomized step pulling each candidate portfolio toward the guiding leader portfolio.</p>
+              </div>
+              <canvas id="cv9a" class="op-cv-lg" width="560" height="220"></canvas>
+            </div>
+
+            <div class="card c-navy op-card-big">
+              <div>
+                <h3><img class="card-ico" src="/assets/icons/swarm-network.png" alt="" />2. Cooperative Hunting
+                  ($\kappa_2 \in \{1, 2\}$)</h3>
+                <div class="eq-box" style="font-size:18.5px">$$\widetilde{\mathbf{x}}_i^{t+1} = \overline{\mathbf{x}}^t
+                  + \mathbf{u}_i \odot \left(\mathbf{x}_{\mathrm{prey}}^t - \kappa_2\overline{\mathbf{x}}^t\right),
+                  \quad \overline{\mathbf{x}}^t =
+                  \frac{1}{N_{\mathrm{pop}}}\sum_{j=1}^{N_{\mathrm{pop}}}\mathbf{x}_j^t$$</div>
+                <p>Anchors the search at the population average, helping lagging portfolios move toward the leader.</p>
+              </div>
+              <canvas id="cv9b" class="op-cv-lg" width="560" height="220"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 13: MO-BPBO 3B (COMPETITION & RELOCATION) -->
+      <section class="slide" data-slide="15" data-sec="MO-BPBO"
+        data-title="Predatory Search (2/2): Competition &amp; Relocation">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">16</div>
+          <div class="s-tit">
+            <div class="s-tag">MO-BPBO &middot; Search Operators (2/2)</div>
+            <div class="s-h1">Diversity Operators: Competition &amp; Relocation</div>
+          </div>
+          <div class="s-badge">BSL &middot; MO-BPBO</div>
+        </div>
+        <div class="s-body col-flow">
+          <div class="op-split">
+            <div class="card c-gold op-card-big">
+              <div>
+                <h3><img class="card-ico" src="/assets/icons/warning-risk.png" alt="" />3. Competition ($\kappa_3 \in
+                  \{1, 2\}$, Prob. $17.5\%$)</h3>
+                <div class="eq-box" style="font-size:19px">$$\widetilde{\mathbf{x}}_i^{t+1} = \mathbf{x}_i^t + \kappa_3
+                  \mathbf{u}_i \odot \left(\mathbf{x}_i^t - \mathbf{x}_{N_{\mathrm{pop}}}^t\right)$$</div>
+                <p>Pushes each candidate away from the weakest portfolio to prevent premature convergence.</p>
+              </div>
+              <canvas id="cv9c" class="op-cv-lg" width="560" height="220"></canvas>
+            </div>
+
+            <div class="card c-cyan op-card-big">
+              <div>
+                <h3><img class="card-ico" src="/assets/icons/rocket-fast.png" alt="" />4. Relocation Jump ($s \sim
+                  U(0,1)$, Prob. $1-\Pi = 30\%$)</h3>
+                <div class="eq-box" style="font-size:18.5px">$$\widetilde{\mathbf{x}}_i^{t+1} = \mathbf{x}_i^t +
+                  s\left(\mathbf{LB} + \boldsymbol{\zeta}_i\odot(\mathbf{UB}-\mathbf{LB})\right), \quad
+                  \boldsymbol{\zeta}_i \sim U([0,1]^D)$$</div>
+                <p>Applies a global random jump to escape local optima before enforcing portfolio constraints.</p>
+              </div>
+              <canvas id="cv9d" class="op-cv-lg" width="560" height="220"></canvas>
+            </div>
+          </div>
+          <div class="legend-bar">
+            <span><b>Post-Update Pipeline:</b> Every new candidate is clipped to valid bounds, repaired to satisfy
+              portfolio constraints, evaluated for risk and return, and stored in the offspring pool.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 14: MO-BPBO 4 (ELITIST SELECTION) -->
+      <section class="slide" data-slide="16" data-sec="MO-BPBO"
+        data-title="Environmental Selection &amp; Leader Update">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">17</div>
+          <div class="s-tit">
+            <div class="s-tag">MO-BPBO &middot; Elitist Selection</div>
+            <div class="s-h1">Environmental Selection &amp; Leader Refresh</div>
+          </div>
+          <div class="s-badge">BSL &middot; MO-BPBO</div>
+        </div>
+        <div class="s-body">
+          <div class="col" style="flex:1.08">
+            <div class="card c-cyan">
+              <h3><img class="card-ico" src="/assets/icons/medal-rank.png" alt="" />1. Joint Pool &amp; Critical Front
+                Truncation ($\mathcal{J}^t = \mathcal{X}^t \cup \mathcal{O}^t$)</h3>
+              <div class="eq-box" style="font-size:17.5px">$$\mathcal{X}^{t+1} =
+                \left(\bigcup_{k=1}^{k^*-1}\mathcal{F}_k^t\right) \cup \mathcal{S}_{k^*}^t, \quad |\mathcal{S}_{k^*}^t|
+                = N_{\mathrm{pop}} - \sum_{k=1}^{k^*-1}|\mathcal{F}_k^t|$$</div>
+              <p>Fronts enter in rank order; the cutoff front is trimmed by keeping the most diverse portfolios.</p>
+            </div>
+            <div class="card c-navy">
+              <h3><img class="card-ico" src="/assets/icons/target-view.png" alt="" />2. Approximation Set &amp; Prey
+                Refresh ($t+1$)</h3>
+              <div class="eq-box" style="font-size:17px">$$\mathcal{A}^{t+1} = \left\{\mathbf{x}_q \in \mathcal{X}^{t+1}
+                \;\middle|\; \nexists\,\mathbf{x}_p \in \mathcal{X}^{t+1}: \mathbf{x}_p \prec \mathbf{x}_q\right\}$$
+              </div>
+              <div class="eq-box" style="font-size:16.5px;margin-top:6px">$$\mathbf{x}_{\mathrm{prey}}^{t+1} =
+                \begin{cases} \arg\max_{\mathbf{x}_i^{t+1}\in\mathcal{A}^{t+1}}\mathrm{CD}(\mathbf{x}_i^{t+1}), &amp;
+                |\mathcal{A}^{t+1}| &gt; 1, \\ \mathbf{x}_i^{t+1}, &amp; |\mathcal{A}^{t+1}| = 1. \end{cases}$$</div>
+            </div>
+          </div>
+          <div class="col" style="flex:0.92"><canvas id="cv10" class="anim-cv" width="540" height="540"></canvas></div>
+        </div>
+      </section>
+
+            <!-- SECTION DIVIDER 04: EMPIRICAL METHODOLOGY &AMP; SETUP -->
+      <section class="slide sec-divider" data-slide="17" data-sec="Methodology" data-title="Section 04: Empirical Methodology &amp; Setup">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">18</div>
+          <div class="s-tit">
+            <div class="s-tag">Section 04 of 06 &middot; Chapter Transition</div>
+            <div class="s-h1">Empirical Methodology &amp; Setup</div>
+          </div>
+          <div class="s-badge">METHODOLOGY</div>
+        </div>
+        <div class="s-body">
+          <div class="sec-div-hero">
+            <div class="sec-div-wm">04</div>
+            <div class="sec-div-top">
+              <div class="sec-div-ico"><img src="/assets/icons/database-filter.png" alt="" /></div>
+            </div>
+            <div class="sec-div-mid">
+              <h2 class="sec-div-title">Empirical Methodology &amp; Setup</h2>
+              <div class="sec-div-rule"></div>
+              <p class="sec-div-desc">Screening 4,465 FTSE-100 option contracts, applying exact portfolio constraint repair, and benchmarking against eight competing optimizers over 30 independent runs.</p>
+            </div>
+            <div class="sec-div-foot">
+              <button type="button" class="sec-div-go" data-goto="18">Enter Section 04 &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+<!-- SLIDE 15: METHODOLOGY 1 (DATA & SCREENING) -->
+      <section class="slide" data-slide="18" data-sec="Methodology"
+        data-title="FTSE-100 Option Data &amp; No-Arbitrage Screening">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">19</div>
+          <div class="s-tit">
+            <div class="s-tag">Methodology &middot; Data &amp; IV Estimation</div>
+            <div class="s-h1">FTSE-100 Option Data &amp; No-Arbitrage Screening</div>
+          </div>
+          <div class="s-badge">BSL &middot; MO-BPBO</div>
+        </div>
+        <div class="s-body">
+          <div class="col">
+            <div class="stat-row">
+              <div class="stat"><b>4,465</b><span>Call Option Contracts</span></div>
+              <div class="stat"><b>22</b><span>FTSE-100 US ADRs</span></div>
+              <div class="stat"><b>$&lt;10^{-10}$</b><span>ATM Squared Error</span></div>
+            </div>
+            <div class="card c-cyan">
+              <h3><img class="card-ico" src="/assets/icons/database-filter.png" alt="" />Source, Screening &amp; Near-ATM
+                Selection</h3>
+              <p>&bull; <b>Source:</b> Yahoo Finance (22 US-listed FTSE-100 stocks) with 1-year daily log-returns
+                (Nov 2025 &ndash; Nov 2026).</p>
+              <p>&bull; <b>Liquidity &amp; Selection Rule:</b> Active contracts with positive open interest, at least 7 days
+                to expiration, and strike price closest to current stock price.</p>
+            </div>
+            <div class="card c-navy">
+              <h3><img class="card-ico" src="/assets/icons/shield-risk.png" alt="" />No-Arbitrage Bounds &amp; Brent
+                Inversion</h3>
+              <div class="eq-box" style="font-size:17px">$$\max\!\left(S_i e^{-q_i T_i} - K_i e^{-r_f T_i},\, 0\right)
+                \leq C_i^{\mathrm{mkt}} &lt; S_i e^{-q_i T_i}$$</div>
+              <p>Option midpoint prices are inverted numerically within valid bounds to recover each stock&rsquo;s implied volatility.</p>
+            </div>
+          </div>
+          <div class="col" style="flex:0.9"><canvas id="cv11" class="anim-cv" width="540" height="540"></canvas></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 16: METHODOLOGY 2 (REPAIR OPERATORS) -->
+      <section class="slide" data-slide="19" data-sec="Methodology" data-title="Convex Simplex &amp; Exact MIQP Repair">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">20</div>
+          <div class="s-tit">
+            <div class="s-tag">Methodology &middot; Constraint Handling</div>
+            <div class="s-h1">Convex Simplex &amp; Exact $\mathcal{O}(N_{\mathrm{con}})$ MIQP Repair</div>
+          </div>
+          <div class="s-badge">BSL &middot; MO-BPBO</div>
+        </div>
+        <div class="s-body">
+          <div class="col">
+            <div class="card c-cyan">
+              <h3><img class="card-ico" src="/assets/icons/wrench-repair.png" alt="" />1. Long-Only Simplex Repair
+                ($\mathcal{W}_{\mathrm{simplex}}$)</h3>
+              <div class="eq-box" style="font-size:18.5px">$$w_{i,j} =
+                \frac{\max(x_{i,j},0)}{\sum_{k=1}^{N_{\mathrm{asset}}} \max(x_{i,k},0)}, \quad j =
+                1,\ldots,N_{\mathrm{asset}}$$</div>
+            </div>
+            <div class="card c-navy">
+              <h3><img class="card-ico" src="/assets/icons/sliders-sens.png" alt="" />2. Exact
+                $\mathcal{O}(N_{\mathrm{con}})$ Cardinality-Floor Repair ($l_b = 5\%$)</h3>
+              <div class="eq-box" style="font-size:17px">$$w_{i,j} = \begin{cases} l_b + (1 -
+                N_{\mathrm{con}}l_b)\dfrac{x_{i,j}}{\sum_{k\in\mathcal{I}_i} x_{i,k}}, &amp; j \in \mathcal{I}_i,\\[8pt]
+                0, &amp; j \notin \mathcal{I}_i.\end{cases}$$</div>
+              <p>Keeps only the top active stocks and scales their weights to guarantee a 5% minimum floor and 100% total allocation.</p>
+            </div>
+          </div>
+          <div class="col" style="flex:0.95"><canvas id="cv12" class="anim-cv" width="540" height="540"></canvas></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 17: METHODOLOGY 3 (EXPERIMENTAL DESIGN & PROTOCOL DIAGRAM) -->
+      <section class="slide" data-slide="20" data-sec="Methodology"
+        data-title="Experimental Setup, Benchmarks &amp; Statistical Protocol">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">21</div>
+          <div class="s-tit">
+            <div class="s-tag">Methodology &middot; Experimental Design</div>
+            <div class="s-h1">BSL Setup, 8 Benchmarks &amp; Evaluation Protocol</div>
+          </div>
+          <div class="s-badge">BSL &middot; MO-BPBO</div>
+        </div>
+        <div class="s-body">
+          <div class="col" style="flex:1.05">
+            <div class="card c-navy">
+              <h3><img class="card-ico" src="/assets/icons/sliders-sens.png" alt="" />BSL Parameters, Views &amp;
+                Sensitivity Grid</h3>
+              <div class="eq-box" style="font-size:16.5px">$$r_f=0.04,\; \delta=2.5,\; \tau=0.05,\quad
+                \boldsymbol{\Omega} = \mathrm{diag}(\mathbf{P}(\tau\boldsymbol{\Sigma}_{\mathrm{IV}})\mathbf{P}^T)$$
+              </div>
+              <p>&bull; <b>Investor Views:</b> AstraZeneca expected at 12% return (absolute); BP expected to outperform Vodafone by 4% (relative).</p>
+              <p>&bull; <b>Sensitivity &amp; Asset Limits:</b> Tested across multiple risk-aversion and view-confidence levels, plus active-stock limits of 3, 5, 8, 10, 15, and 20 (5% minimum weight).</p>
+            </div>
+            <div class="card c-cyan">
+              <h3><img class="card-ico" src="/assets/icons/trophy-pareto.png" alt="" />8 Competing MAs + Exact
+                $\mathcal{R}$ ($100\text{ Pop} \times 1{,}000\text{ Gen} \times 30\text{ Seeds}$)</h3>
+              <div class="pill-row">
+                <div class="pill">MO-BCO</div>
+                <div class="pill">MO-CCO</div>
+                <div class="pill">MO-CGO</div>
+                <div class="pill">MO-DRA</div>
+                <div class="pill">MO-ECO</div>
+                <div class="pill">MOEA/D</div>
+                <div class="pill">MOPSO</div>
+                <div class="pill">NSGA-II</div>
+                <div class="pill gold">$\varepsilon$-constraint + SLSQP ($\mathcal{R}$)</div>
+              </div>
+            </div>
+          </div>
+          <div class="col" style="flex:0.95"><canvas id="cv13" class="anim-cv" width="540" height="540"></canvas></div>
+        </div>
+      </section>
+
+            <!-- SECTION DIVIDER 05: INTERACTIVE RESULTS &AMP; DISCUSSION -->
+      <section class="slide sec-divider" data-slide="21" data-sec="Results" data-title="Section 05: Interactive Results &amp; Discussion">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">22</div>
+          <div class="s-tit">
+            <div class="s-tag">Section 05 of 06 &middot; Chapter Transition</div>
+            <div class="s-h1">Interactive Results &amp; Discussion</div>
+          </div>
+          <div class="s-badge">RESULTS</div>
+        </div>
+        <div class="s-body">
+          <div class="sec-div-hero">
+            <div class="sec-div-wm">05</div>
+            <div class="sec-div-top">
+              <div class="sec-div-ico"><img src="/assets/icons/trophy-pareto.png" alt="" /></div>
+            </div>
+            <div class="sec-div-mid">
+              <h2 class="sec-div-title">Interactive Results &amp; Discussion</h2>
+              <div class="sec-div-rule"></div>
+              <p class="sec-div-desc">Empirical results across 22 FTSE-100 stocks: Pareto frontiers, 30-run convergence, statistical rankings, portfolio weights, model ablation, asset-count limits, and investor risk profiles.</p>
+            </div>
+            <div class="sec-div-foot">
+              <button type="button" class="sec-div-go" data-goto="22">Enter Section 05 &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+<!-- SLIDE 18: RESULTS 1 (SINGLE-STOCK PARETO & 50K DIRICHLET CLOUD) -->
+      <section class="slide" data-slide="22" data-sec="Results"
+        data-title="Asset Universe &amp; Single-Stock Pareto Analysis">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">23</div>
+          <div class="s-tit">
+            <div class="s-tag">Results &amp; Discussion &middot; Asset Universe</div>
+            <div class="s-h1">Asset Universe &amp; Single-Stock Pareto Explorer</div>
+          </div>
+          <div class="s-badge">INTERACTIVE &middot; 22 ASSETS</div>
+        </div>
+        <div class="s-body">
+          <div class="col" style="flex:1.25">
+            <div class="ic-card" id="ic-card-s18">
+              <div class="ic-toolbar">
+                <div class="ic-group">
+                  <button type="button" class="ic-btn is-active" data-s18-rank="all">All 22</button>
+                  <button type="button" class="ic-btn" data-s18-rank="1">Rank 1 (4)</button>
+                  <button type="button" class="ic-btn" data-s18-rank="2">Rank 2</button>
+                  <button type="button" class="ic-btn" data-s18-rank="3">Rank 3</button>
+                  <button type="button" class="ic-btn" data-s18-rank="4">Rank 4+</button>
+                  <button type="button" class="ic-btn is-active" id="s18-toggle-cloud">50k Cloud</button>
+                  <button type="button" class="ic-btn is-active" id="s18-toggle-slsqp">SLSQP Front</button>
+                </div>
+                <button type="button" class="ic-btn expand-btn" data-expand-card="ic-card-s18"
+                  data-expand-title="Slide 23 — Single-Stock Pareto &amp; 50,000 Dirichlet Portfolios">Expand</button>
+              </div>
+              <div class="ic-cv-wrap"><canvas id="cv-s18"></canvas></div>
+            </div>
+          </div>
+          <div class="col" style="flex:0.88;gap:10px">
+            <div class="stat-row">
+              <div class="stat"><b>20.82%</b><span>Min $\sigma_{\mathrm{IV}}$ (NG.L)</span></div>
+              <div class="stat"><b>43.17%</b><span>Max $\sigma_{\mathrm{IV}}$ (LLOY.L)</span></div>
+              <div class="stat"><b>4 / 22</b><span>Rank-1 Stocks</span></div>
+            </div>
+            <div class="card c-navy" style="padding:12px 15px">
+              <h3 id="s18-tk">AZN.L (AstraZeneca)</h3>
+              <p id="s18-rk" style="color:#FFB703;font-weight:800;margin-top:2px">Pareto Rank 1 (Non-Dominated)</p>
+              <div class="grid2" style="gap:8px;margin-top:8px;font-size:13px">
+                <div><span style="color:#93C5FD">Implied Vol $\sigma_{\mathrm{IV}}$:</span> <b id="s18-iv">29.73%</b>
+                </div>
+                <div><span style="color:#93C5FD">$\pi_{\mathrm{IV}} \to \mu_{\mathrm{BSL}}$:</span> <b id="s18-pi">6.98%
+                    &rarr; 9.57%</b></div>
+                <div><span style="color:#93C5FD">Min-Var Weight:</span> <b id="s18-wmin">2.29%</b></div>
+                <div><span style="color:#93C5FD">Max-SR Weight:</span> <b id="s18-wmax">42.43%</b></div>
+              </div>
+            </div>
+            <div class="card c-cyan" style="padding:11px 15px">
+              <h3><img class="card-ico" src="/assets/icons/target-view.png" alt="" />Key Portfolio Insights</h3>
+              <p>A positive investor view raises <b>AstraZeneca</b> from 6.98% to 9.57%. Only four stocks are individually non-dominated, while combined portfolios shift risk far to the left.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 19: RESULTS 2 (9 METAHEURISTIC PARETO FRONTS VS SLSQP) -->
+      <section class="slide" data-slide="23" data-sec="Results"
+        data-title="Metaheuristic Pareto Front Comparison vs. SLSQP">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">24</div>
+          <div class="s-tit">
+            <div class="s-tag">Results &amp; Discussion &middot; Pareto Comparison</div>
+            <div class="s-h1">9 Metaheuristic Pareto Frontiers vs. Exact SLSQP</div>
+          </div>
+          <div class="s-badge">9 MAs &middot; SLSQP</div>
+        </div>
+        <div class="s-body">
+          <div class="col" style="flex:1.42">
+            <div class="ic-card" id="ic-card-s19">
+              <div class="ic-toolbar">
+                <div class="ic-group">
+                  <button type="button" class="ic-btn" data-s19-preset="all">All 9 + SLSQP</button>
+                  <button type="button" class="ic-btn" data-s19-preset="mobpbo">MO-BPBO vs SLSQP</button>
+                  <button type="button" class="ic-btn" data-s19-preset="top">Top Cluster</button>
+                  <button type="button" class="ic-btn" data-s19-preset="stagnant">Stagnant vs MO-BPBO</button>
+                  <button type="button" class="ic-btn" data-s19-preset="reset">Reset Zoom</button>
+                </div>
+                <button type="button" class="ic-btn expand-btn" data-expand-card="ic-card-s19"
+                  data-expand-title="Slide 24 — 9 Metaheuristic Pareto Frontiers vs. Exact SLSQP">Expand</button>
+              </div>
+              <div class="ic-cv-wrap"><canvas id="cv-s19"></canvas></div>
+            </div>
+          </div>
+          <div class="col" style="flex:0.72">
+            <div class="card c-navy">
+              <h3><img class="card-ico" src="/assets/icons/trophy-pareto.png" alt="" />Complete Frontier Coverage</h3>
+              <p><b>MO-BPBO</b>, NSGA-II, MOEA/D, MO-BCO, and MO-CGO trace the exact optimal Pareto boundary from end to end.</p>
+            </div>
+            <div class="card c-red">
+              <h3><img class="card-ico" src="/assets/icons/warning-risk.png" alt="" />Stagnant Baselines</h3>
+              <p><b>MO-CCO, MOPSO &amp; MO-DRA</b> stall along the upper-right tail and fail to reach the high-return, risk-efficient frontier.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 20: RESULTS 3 (30-RUN CONVERGENCE & DISTRIBUTIONS) -->
+      <section class="slide" data-slide="24" data-sec="Results"
+        data-title="30-Run Convergence Dynamics &amp; Metric Boxplots">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">25</div>
+          <div class="s-tit">
+            <div class="s-tag">Results &amp; Discussion &middot; Convergence Dynamics (30 Runs &times; 1,000 Iterations)</div>
+            <div class="s-h1">30-Run Convergence Trajectories &amp; Final Dispersions</div>
+          </div>
+          <div class="s-badge">INTERACTIVE &middot; 30 RUNS</div>
+        </div>
+        <div class="s-body col-flow">
+          <div class="ic-card" id="ic-card-s20">
+            <div class="ic-toolbar">
+              <div class="ic-group">
+                <button type="button" class="ic-btn is-active" data-s20-mode="bestSharpe">Best SR</button>
+                <button type="button" class="ic-btn" data-s20-mode="hypervolume">Hypervolume</button>
+              </div>
+              <button type="button" class="ic-btn expand-btn" data-expand-card="ic-card-s20"
+                data-expand-title="Slide 25 — 30-Run Convergence Trajectories &amp; Dispersions">Expand</button>
+            </div>
+            <div class="ic-cv-wrap"><canvas id="cv-s20"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 21: RESULTS 4 (INTERACTIVE 30-RUN BENCHMARK TABLE) -->
+      <section class="slide" data-slide="25" data-sec="Results"
+        data-title="Interactive 30-Run Statistical Benchmark Table">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">26</div>
+          <div class="s-tit">
+            <div class="s-tag">Results &amp; Discussion &middot; Multi-Metric Benchmark</div>
+            <div class="s-h1">Interactive 30-Run Multi-Metric Benchmark</div>
+          </div>
+          <div class="s-badge">30 RUNS &middot; 5 METRICS</div>
+        </div>
+        <div class="s-body col-flow" style="gap:10px">
+          <div class="ic-toolbar">
+            <div class="ic-group">
+              <span style="font:800 12.5px var(--fj);color:var(--navy)">30-Run Mean &plusmn; Std Benchmark
+                Comparison:</span>
+            </div>
+            <button type="button" class="ic-btn is-active" id="s21-toggle-stats" data-simple="1">MO-BPBO Win / Tie /
+              Lose</button>
+          </div>
+          <div style="overflow-x:auto;flex:1">
+            <table class="res-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Algorithm</th>
+                  <th class="num is-sorted" data-s21-sort="final_SR">Best SR ($\uparrow$) &#8645;</th>
+                  <th class="num" data-s21-sort="final_HV">Hypervolume ($\uparrow$) &#8645;</th>
+                  <th class="num" data-s21-sort="IGD">IGD ($\downarrow$) &#8645;</th>
+                  <th class="num" data-s21-sort="Spacing">Spacing ($\downarrow$) &#8645;</th>
+                  <th class="num" data-s21-sort="runtime_sec">Runtime s ($\downarrow$) &#8645;</th>
+                </tr>
+              </thead>
+              <tbody id="s21-tbody"></tbody>
+            </table>
+          </div>
+          <div class="stat-row">
+            <div class="stat"><b>$p &lt; 10^{-37}$</b><span>Omnibus Friedman (All 5 Metrics)</span></div>
+            <div class="stat"><b>$2.6\times$ Faster</b><span>vs. MOEA/D ($42.1\text{s}$ vs. $109.3\text{s}$)</span>
+            </div>
+            <div class="stat"><b>$7.1\times$ Faster</b><span>vs. MOPSO ($42.1\text{s}$ vs. $297.3\text{s}$)</span></div>
+            <div class="stat"><b>Top Clique</b><span>Statistically Equivalent Best SR, HV &amp; IGD</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 22: RESULTS 5A (FRIEDMAN AVERAGE RANKS HEATMAP) -->
+      <section class="slide" data-slide="26" data-sec="Results" data-title="Friedman Average Ranks Heatmap">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">27</div>
+          <div class="s-tit">
+            <div class="s-tag">Results &amp; Discussion &middot; Statistical Rankings</div>
+            <div class="s-h1">Friedman Mean &amp; Std Ranks Heatmap (30 Runs)</div>
+          </div>
+          <div class="s-badge">#1 COMBINED RANK</div>
+        </div>
+        <div class="s-body col-flow" style="gap:10px">
+          <div class="ic-card" id="ic-card-s22">
+            <div class="ic-toolbar">
+              <span style="font:700 12px var(--fj);color:var(--muted)">Friedman Mean &amp; Std Ranks across 10
+                Evaluation Criteria (1.0 = Best Rank):</span>
+              <button type="button" class="ic-btn expand-btn" data-expand-card="ic-card-s22"
+                data-expand-title="Slide 27 — Friedman Mean &amp; Std Ranks Heatmap">Expand</button>
+            </div>
+            <div class="ic-cv-wrap"><canvas id="cv-s22"></canvas></div>
+            <div class="legend-bar" id="s22-verdict" style="font-size:12.5px"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 23: RESULTS 6 (PORTFOLIO WEIGHTS HEATMAP) -->
+      <section class="slide" data-slide="27" data-sec="Results" data-title="Mean Best-SR Portfolio Weights Heatmap">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">28</div>
+          <div class="s-tit">
+            <div class="s-tag">Results &amp; Discussion &middot; Portfolio Allocations</div>
+            <div class="s-h1">Mean Best-SR Portfolio Weights vs. Exact SLSQP</div>
+          </div>
+          <div class="s-badge">10 SOLVERS &times; 22 STOCKS</div>
+        </div>
+        <div class="s-body col-flow" style="gap:10px">
+          <div class="ic-card" id="ic-card-s24">
+            <div class="ic-toolbar">
+              <div class="ic-group">
+                <button type="button" class="ic-btn" id="s24-core">Filter Active Stocks (&ge;1%)</button>
+                <span style="font:600 12px var(--fj);color:var(--muted)">Mean Best-SR Allocation (%): MO-BPBO
+                  concentrates on AZN.L, LLOY.L, BATS.L, HSBA.L, RIO.L.</span>
+              </div>
+              <button type="button" class="ic-btn expand-btn" data-expand-card="ic-card-s24"
+                data-expand-title="Slide 28 — Mean Best-SR Portfolio Weights Heatmap">Expand</button>
+            </div>
+            <div class="ic-cv-wrap"><canvas id="cv-s24"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 24: RESULTS 7 (MODEL ABLATION STUDY) -->
+      <section class="slide" data-slide="28" data-sec="Results"
+        data-title="Model Ablation Study: BSL vs. BL-Hist &amp; BS Equilibrium">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">29</div>
+          <div class="s-tit">
+            <div class="s-tag">Results &amp; Discussion &middot; Model Ablation</div>
+            <div class="s-h1">Model Ablation: Value of Option-IV &amp; Investor Views</div>
+          </div>
+          <div class="s-badge">INTERACTIVE &middot; ABLATION</div>
+        </div>
+        <div class="s-body">
+          <div class="col" style="flex:1.15">
+            <div class="ic-card" id="ic-card-s26">
+              <div class="ic-toolbar">
+                <div class="ic-group">
+                  <button type="button" class="ic-btn is-active" data-s26-model="Proposed BSL">Proposed BSL</button>
+                  <button type="button" class="ic-btn" data-s26-model="Black-Litterman (BL-Hist)">BL-Hist</button>
+                  <button type="button" class="ic-btn" data-s26-model="BS Equilibrium (No BL)">BS Equilibrium</button>
+                  <button type="button" class="ic-btn is-active" id="s26-cloud">Cloud</button>
+                </div>
+                <button type="button" class="ic-btn expand-btn" data-expand-card="ic-card-s26"
+                  data-expand-title="Slide 29 — Model Ablation Pareto Frontiers">Expand</button>
+              </div>
+              <div class="ic-cv-wrap"><canvas id="cv-s26"></canvas></div>
+            </div>
+          </div>
+          <div class="col" style="flex:0.95;gap:10px">
+            <table class="res-table compact">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th class="num">Ret%</th>
+                  <th class="num">Vol%</th>
+                  <th class="num">SR</th>
+                  <th class="num">$\mathrm{HHI}$</th>
+                  <th class="num">$N_{\mathrm{eff}}$</th>
+                  <th class="num">$\mathrm{CVaR}_{95\%}$</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-s26-row="BS Equilibrium (No BL)">
+                  <td>BS Equilibrium (No BL)</td>
+                  <td class="num">8.82</td>
+                  <td class="num">24.99</td>
+                  <td class="num">0.1929</td>
+                  <td class="num">0.2285</td>
+                  <td class="num">4.38</td>
+                  <td class="num">2.51%</td>
+                </tr>
+                <tr data-s26-row="Black-Litterman (BL-Hist)">
+                  <td>BL-Hist (Historical $\hat{\boldsymbol{\Sigma}}$)</td>
+                  <td class="num">8.58</td>
+                  <td class="num">21.29</td>
+                  <td class="num">0.2152</td>
+                  <td class="num">0.4428</td>
+                  <td class="num">2.26</td>
+                  <td class="num">2.62%</td>
+                </tr>
+                <tr class="hl-row" data-s26-row="Proposed BSL">
+                  <td>Proposed BSL</td>
+                  <td class="num">9.95</td>
+                  <td class="num">23.98</td>
+                  <td class="num">0.2484</td>
+                  <td class="num">0.3087</td>
+                  <td class="num">3.24</td>
+                  <td class="num">2.50%</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="card c-cyan" style="padding:11px 15px">
+              <h3 id="s26-focus-lbl">Max-Sharpe Holdings &mdash; Proposed BSL</h3>
+              <div id="s26-weights-bars"></div>
+            </div>
+            <div class="card c-gold" style="padding:10px 15px">
+              <h3><img class="card-ico" src="/assets/icons/shield-risk.png" alt="" />Synergy &amp; Lowest Tail Risk</h3>
+              <p>Historical Black&ndash;Litterman over-concentrates in a few stocks, whereas our integrated model achieves the highest Sharpe Ratio (0.2484) and the lowest downside tail risk (2.50%).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 25: RESULTS 9A (CARDINALITY & 5% FLOOR MIQP) -->
+      <section class="slide" data-slide="29" data-sec="Results"
+        data-title="Cardinality &amp; 5% Floor Constraints (NP-Hard MIQP)">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">30</div>
+          <div class="s-tit">
+            <div class="s-tag">Results &amp; Discussion &middot; Cardinality Constraints</div>
+            <div class="s-h1">Cardinality &amp; $5\%$ Floor Constraints ($N_{\mathrm{con}} \in \{3\ldots 20\}$)</div>
+          </div>
+          <div class="s-badge">SWEET SPOT K = 5</div>
+        </div>
+        <div class="s-body">
+          <div class="col" style="flex:1.2">
+            <div class="ic-card" id="ic-card-s29">
+              <div class="ic-toolbar">
+                <div class="ic-group" id="s29-chips"></div>
+                <div class="ic-group">
+                  <button type="button" class="ic-btn is-active" id="s29-cloud">Cloud</button>
+                  <button type="button" class="ic-btn expand-btn" data-expand-card="ic-card-s29"
+                    data-expand-title="Slide 30 — Cardinality &amp; 5% Floor MIQP Pareto Frontiers">Expand</button>
+                </div>
+              </div>
+              <div class="ic-cv-wrap"><canvas id="cv-s29"></canvas></div>
+            </div>
+          </div>
+          <div class="col" style="flex:0.9;gap:10px">
+            <table class="res-table compact">
+              <thead>
+                <tr>
+                  <th>Setting</th>
+                  <th class="num">Best SR</th>
+                  <th class="num">HV</th>
+                  <th class="num">Max $w$</th>
+                  <th class="num">$\mathrm{HHI}$</th>
+                  <th class="num">$N_{\mathrm{eff}}$</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-s29-row="Unconstrained">
+                  <td>Unconstrained (4)</td>
+                  <td class="num">0.2484</td>
+                  <td class="num">0.01689</td>
+                  <td class="num">43.1%</td>
+                  <td class="num">0.3087</td>
+                  <td class="num">3.24</td>
+                </tr>
+                <tr data-s29-row="K=3">
+                  <td>$N_{\mathrm{con}}=3,\; w_i\ge 5\%$</td>
+                  <td class="num">0.2462</td>
+                  <td class="num">0.01634</td>
+                  <td class="num">45.8%</td>
+                  <td class="num">0.3632</td>
+                  <td class="num">2.75</td>
+                </tr>
+                <tr class="hl-row" data-s29-row="K=5">
+                  <td>$N_{\mathrm{con}}=5,\; w_i\ge 5\%$</td>
+                  <td class="num">0.2492</td>
+                  <td class="num">0.01647</td>
+                  <td class="num">41.6%</td>
+                  <td class="num">0.2656</td>
+                  <td class="num">3.77</td>
+                </tr>
+                <tr data-s29-row="K=8">
+                  <td>$N_{\mathrm{con}}=8,\; w_i\ge 5\%$</td>
+                  <td class="num">0.2471</td>
+                  <td class="num">0.01604</td>
+                  <td class="num">39.1%</td>
+                  <td class="num">0.2177</td>
+                  <td class="num">4.59</td>
+                </tr>
+                <tr data-s29-row="K=10">
+                  <td>$N_{\mathrm{con}}=10,\; w_i\ge 5\%$</td>
+                  <td class="num">0.2439</td>
+                  <td class="num">0.01541</td>
+                  <td class="num">39.5%</td>
+                  <td class="num">0.2044</td>
+                  <td class="num">4.89</td>
+                </tr>
+                <tr data-s29-row="K=15">
+                  <td>$N_{\mathrm{con}}=15,\; w_i\ge 5\%$</td>
+                  <td class="num">0.2222</td>
+                  <td class="num">0.01234</td>
+                  <td class="num">23.5%</td>
+                  <td class="num">0.0976</td>
+                  <td class="num">10.24</td>
+                </tr>
+                <tr data-s29-row="K=20">
+                  <td>$N_{\mathrm{con}}=20,\; w_i\ge 5\%$</td>
+                  <td class="num">0.1678</td>
+                  <td class="num">0.00914</td>
+                  <td class="num">5.0%</td>
+                  <td class="num">0.0500</td>
+                  <td class="num">20.00</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="card c-gold" style="padding:11px 15px">
+              <h3><img class="card-ico" src="/assets/icons/wrench-repair.png" alt="" />Operational Sweet Spot
+                (5 Active Stocks)</h3>
+              <p>Attains the highest Sharpe Ratio (0.2492) while lowering single-stock concentration and eliminating tiny residual weights; forcing 15 or more stocks reduces efficiency.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 26: RESULTS 9B (INVESTOR RISK PROFILES) -->
+      <section class="slide" data-slide="30" data-sec="Results"
+        data-title="Investor Risk Profiles &amp; Institutional Mandates">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">31</div>
+          <div class="s-tit">
+            <div class="s-tag">Results &amp; Discussion &middot; Investor Risk Profiles</div>
+            <div class="s-h1">Single-Run Extraction of Investor Risk Profiles</div>
+          </div>
+          <div class="s-badge">3 MANDATES &middot; LIVE PARETO</div>
+        </div>
+        <div class="s-body col-flow" style="gap:10px">
+          <div class="ic-card" id="ic-card-s30">
+            <div class="ic-toolbar">
+              <div class="ic-group">
+                <button type="button" class="ic-btn" data-s30-btn="Conservative (Min-Risk)">Conservative
+                  (Min-Risk)</button>
+                <button type="button" class="ic-btn is-active" data-s30-btn="Balanced (Max-Sharpe)">Balanced
+                  (Max-Sharpe)</button>
+                <button type="button" class="ic-btn" data-s30-btn="Aggressive (Max-Return)">Aggressive
+                  (Max-Return)</button>
+              </div>
+              <button type="button" class="ic-btn expand-btn" data-expand-card="ic-card-s30"
+                data-expand-title="Slide 31 — Investor Risk Profiles &amp; Frontier Locator">Expand</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1.35fr 0.85fr;gap:12px;flex:1;min-height:0">
+              <div class="ic-cv-wrap"><canvas id="cv-s30-bar"></canvas></div>
+              <div class="ic-cv-wrap"><canvas id="cv-s30-pareto"></canvas></div>
+            </div>
+          </div>
+          <table class="res-table compact">
+            <thead>
+              <tr>
+                <th>Mandate</th>
+                <th class="num">Return %</th>
+                <th class="num">Vol %</th>
+                <th class="num">Sharpe</th>
+                <th class="num">Active</th>
+                <th class="num">$N_{\mathrm{eff}}$</th>
+                <th class="num">$\mathrm{CVaR}_{95\%}$</th>
+                <th>Top Holdings</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-s30-prof="Conservative (Min-Risk)">
+                <td>Conservative (Min-Risk)</td>
+                <td class="num">4.42%</td>
+                <td class="num">12.80%</td>
+                <td class="num">0.0325</td>
+                <td class="num">10</td>
+                <td class="num">7.61</td>
+                <td class="num">1.81%</td>
+                <td>HLN.L (18.4%), NG.L (15.1%), ULVR.L (14.4%)</td>
+              </tr>
+              <tr class="hl-row" data-s30-prof="Balanced (Max-Sharpe)">
+                <td>Balanced (Max-Sharpe)</td>
+                <td class="num">9.95%</td>
+                <td class="num">23.98%</td>
+                <td class="num">0.2484</td>
+                <td class="num">4</td>
+                <td class="num">3.24</td>
+                <td class="num">2.50%</td>
+                <td>AZN.L (43.1%), LLOY.L (23.7%), BATS.L (14.7%)</td>
+              </tr>
+              <tr data-s30-prof="Aggressive (Max-Return)">
+                <td>Aggressive (Max-Return)</td>
+                <td class="num">11.96%</td>
+                <td class="num">43.17%</td>
+                <td class="num">0.1844</td>
+                <td class="num">1</td>
+                <td class="num">1.00</td>
+                <td class="num">3.90%</td>
+                <td>LLOY.L (100.0%)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+            <!-- SECTION DIVIDER 06: CONCLUSIONS &AMP; FUTURE WORK -->
+      <section class="slide sec-divider" data-slide="31" data-sec="Conclusions" data-title="Section 06: Conclusions &amp; Future Work">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">32</div>
+          <div class="s-tit">
+            <div class="s-tag">Section 06 of 06 &middot; Chapter Transition</div>
+            <div class="s-h1">Conclusions &amp; Future Work</div>
+          </div>
+          <div class="s-badge">CONCLUSIONS</div>
+        </div>
+        <div class="s-body">
+          <div class="sec-div-hero">
+            <div class="sec-div-wm">06</div>
+            <div class="sec-div-top">
+              <div class="sec-div-ico"><img src="/assets/icons/lightbulb-future.png" alt="" /></div>
+            </div>
+            <div class="sec-div-mid">
+              <h2 class="sec-div-title">Conclusions &amp; Future Work</h2>
+              <div class="sec-div-rule"></div>
+              <p class="sec-div-desc">Synthesizing key empirical findings, practical portfolio implications of selecting 5 active stocks, and directions for future research.</p>
+            </div>
+            <div class="sec-div-foot">
+              <button type="button" class="sec-div-go" data-goto="32">Enter Section 06 &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+<!-- SLIDE 27: CONCLUSIONS, FUTURE WORK & Q&A -->
+      <section class="slide" data-slide="32" data-sec="Conclusions" data-title="Conclusions, Future Work &amp; Q&amp;A">
+        <div class="s-grid"></div>
+        <div class="s-head">
+          <div class="s-num">33</div>
+          <div class="s-tit">
+            <div class="s-tag">Conclusions &middot; Synthesis &amp; Outlook</div>
+            <div class="s-h1">Conclusions &amp; Future Research Directions</div>
+          </div>
+          <div class="s-badge">ICMA-MU &middot; Q&amp;A</div>
+        </div>
+        <div class="s-body col-flow" style="gap:14px">
+          <div class="grid2" style="gap:14px">
+            <div class="card c-navy" style="padding:13px 16px">
+              <h3><img class="card-ico" src="/assets/icons/rocket-fast.png" alt="" />1. Top-Tier Efficiency &amp;
+                Overall Rank</h3>
+              <p>Achieves top statistical equivalence in Sharpe Ratio, Hypervolume, and convergence accuracy with <b>#1 combined rank</b>, running <b>2.6 times faster</b> than MOEA/D and <b>7.1 times faster</b> than MOPSO.</p>
+            </div>
+            <div class="card c-cyan" style="padding:13px 16px">
+              <h3><img class="card-ico" src="/assets/icons/shield-risk.png" alt="" />2. Model Synergy &amp; Downside
+                Protection</h3>
+              <p>Ablation tests confirm our integrated model strictly outperforms historical and equilibrium baselines (Sharpe Ratio 0.2484) while delivering the lowest downside tail risk (2.50%).</p>
+            </div>
+            <div class="card c-gold" style="padding:13px 16px">
+              <h3><img class="card-ico" src="/assets/icons/medal-rank.png" alt="" />3. Practical 5-Stock
+                Sweet Spot</h3>
+              <p>A <b>5-stock portfolio with a 5% minimum weight</b> attains peak risk-adjusted efficiency (Sharpe Ratio 0.2492, 3.77 effective stocks) while eliminating tiny residual weights.</p>
+            </div>
+            <div class="card c-cyan" style="padding:13px 16px">
+              <h3><img class="card-ico" src="/assets/icons/lightbulb-future.png" alt="" />4. Future Research Directions
+              </h3>
+              <p>&bull; Multi-period dynamic rebalancing with transaction costs.<br>&bull; Higher-moment implied
+                skewness &amp; kurtosis.<br>&bull; Multi-market equity option universes.</p>
+            </div>
+          </div>
+
+          <div class="concl-banner">
+            <div style="display:flex;align-items:center;gap:16px">
+              <div class="logo-box" style="width:58px;height:58px;padding:6px"><img src="/assets/logo/Logo-UB.webp"
+                  alt="UB Logo" /></div>
+              <div>
+                <h2>Thank You &mdash; Questions &amp; Discussion</h2>
+                <p>Safrizal Ardana Ardiyansa., S. Mat., M. Mat. &middot; Prof. Drs. Mohamad Muslikh, M.Si., Ph.D.
+                  &middot; University of Brawijaya</p>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px">
+              <button type="button" class="start-btn" data-goto="1"
+                style="background:#FFB703;color:#0B2545;box-shadow:none;padding:12px 20px">
+                <span>Back to Outline</span>
+              </button>
+              <div class="logo-box" style="width:58px;height:58px;padding:6px"><img src="/assets/logo/Logo-ICMA-MU.png"
+                  alt="ICMA-MU Logo" /></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Integrated Left Section Navigation Rail (Visible on Slides 02-33) -->
+      <aside id="section-rail" aria-label="Section Navigation"></aside>
+
+    </main>
+  </div>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <!-- Floating Minimalist Presenter HUD -->
+  <nav id="hud" aria-label="Presentation Controls">
+    <button type="button" class="hud-btn" id="btn-prev" title="Previous Slide (Left Arrow)">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6" />
+      </svg>
+      <span class="hud-label">Prev</span>
+    </button>
+
+    <div class="hud-counter" title="Current Slide">
+      <span id="slide-counter">01 / 33</span>
+    </div>
+
+    <button type="button" class="hud-btn" id="btn-next" title="Next Slide (Right Arrow / Space)">
+      <span class="hud-label">Next</span>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6" />
+      </svg>
+    </button>
+
+    <div class="hud-sep"></div>
+
+    <button type="button" class="hud-btn" id="btn-outline" title="Jump to Outline (Slide 02)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <line x1="8" y1="6" x2="21" y2="6" />
+        <line x1="8" y1="12" x2="21" y2="12" />
+        <line x1="8" y1="18" x2="21" y2="18" />
+        <line x1="3" y1="6" x2="3.01" y2="6" />
+        <line x1="3" y1="12" x2="3.01" y2="12" />
+        <line x1="3" y1="18" x2="3.01" y2="18" />
+      </svg>
+      <span class="hud-label">Outline</span>
+    </button>
+
+    <button type="button" class="hud-btn" id="btn-anim" title="Pause / Play Slide Animations (P)">
+      <svg id="ico-anim-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+        <rect x="6" y="4" width="4" height="16" />
+        <rect x="14" y="4" width="4" height="16" />
+      </svg>
+      <svg id="ico-anim-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none">
+        <polygon points="6 4 20 12 6 20 6 4" />
+      </svg>
+      <span class="hud-label" id="lbl-anim">Pause</span>
+    </button>
+
+    <!-- Timer -->
+    <div class="timer-wrap" id="timer-wrap" title="Presentation Timer (T)">
+      <span class="timer-readout" id="timer-readout">00:00</span>
+      <button type="button" class="icon-mini" id="btn-timer-toggle" title="Play / Pause Timer">
+        <svg id="ico-timer-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="6 4 20 12 6 20 6 4" />
+        </svg>
+        <svg id="ico-timer-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="display:none">
+          <rect x="6" y="4" width="4" height="16" />
+          <rect x="14" y="4" width="4" height="16" />
+        </svg>
+      </button>
+      <button type="button" class="icon-mini" id="btn-timer-reset" title="Reset Timer">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="1 4 1 10 7 10" />
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+        </svg>
+      </button>
+    </div>
+
+    <button type="button" class="hud-btn" id="btn-edit"
+      title="Live Slide Editor: Edit Text, Font Size &amp; Box Size (E)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20h9" />
+        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+      </svg>
+      <span class="hud-label">Edit</span>
+    </button>
+
+    <button type="button" class="hud-btn" id="btn-notes" title="Presenter Notes (N)"><span class="hud-label">Notes</span></button>
+
+    <button type="button" class="hud-btn" id="btn-laser" title="Virtual Laser Pointer (L)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3" />
+        <path d="M12 2v4" />
+        <path d="M12 18v4" />
+        <path d="M4.93 4.93l2.83 2.83" />
+        <path d="M16.24 16.24l2.83 2.83" />
+        <path d="M2 12h4" />
+        <path d="M18 12h4" />
+      </svg>
+      <span class="hud-label">Laser</span>
+    </button>
+
+    <button type="button" class="hud-btn" id="btn-fs" title="Toggle Fullscreen (F)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 3 21 3 21 9" />
+        <polyline points="9 21 3 21 3 15" />
+        <line x1="21" y1="3" x2="14" y2="10" />
+        <line x1="3" y1="21" x2="10" y2="14" />
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Fullscreen Interactive Result Chart Modal -->
+  <div id="ic-expand-modal" role="dialog" aria-modal="true" aria-label="Expanded Interactive Chart">
+    <div class="ic-exp-head">
+      <h3 id="ic-expand-title">Interactive Result Explorer</h3>
+      <button type="button" class="grid-close" id="ic-expand-close">Close Fullscreen (Esc)</button>
+    </div>
+    <div id="ic-expand-body"></div>
+  </div>
+
+  <!-- Virtual Laser Pointer Layer -->
+  <canvas id="laser-trail"></canvas>
+  <div id="laser-dot"></div>
+
+  <aside id="notes-drawer" aria-label="Presenter Notes">
+    <div class="notes-head">
+      <span id="notes-slide-lbl">Presenter Notes &middot; Slide 01</span>
+      <span class="notes-status" id="notes-status">Cloud Ready</span>
+    </div>
+    <textarea id="notes-textarea" placeholder="Tulis catatan presenter untuk slide ini (tersimpan otomatis ke Neon DB)..."></textarea>
+  </aside>
